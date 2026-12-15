@@ -11,8 +11,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test": "playwright test",
     "visual": "playwright test --project=visual"
   },
   "dependencies": {
@@ -31,7 +30,6 @@
     "eslint-config-next": "16.5.1",
     "pixelmatch": "8.0.0",
     "pngjs": "7.0.0",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   }
 }
