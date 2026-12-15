@@ -29,22 +29,24 @@ Each phase ends with its gate run and a report before the next one starts.
 | 3 | Foundation: tokens, fonts, assets, layout, nav, footer, shared primitives | `typecheck`, `build` green; nav + footer diff at 3 widths |
 | 4 | Home, section by section | per-section visual diff at 3 widths; interactions e2e |
 | 5 | `/contact`, `/bookappointment` | same |
-| 6 | Forms: route handlers, validation, email | unit + e2e tests incl. L12 rows below |
-| 7 | Independence: export folder renamed, clean install, build, run, grep for leaks | zero references to the export, framer domains or the editor |
+| 6 | Forms, UI only (D6): validation, states, nothing sent | e2e tests incl. the L12 rows below |
+| 7 | Independence: export server stopped, build, run, grep source and `.next` for leaks | zero references to the export, framer domains or the editor |
 | 8 | Final: build, lint, typecheck, all tests, full-page diffs, discrepancy list | REPORT |
 
 ## L12 rows for the two forms
 
-T1 double submit sends one email (server dedupe on an idempotency key, button disabled as UI only) ·
-T2 abort mid-request leaves the form filled and retryable · T5 clumsy input (spaces, pasted newlines, emoji,
-max length+1, malformed email) trimmed/rejected with the field named · T6 slow network shows the loading state and
-surfaces a timeout · abuse: honeypot field + per-IP rate limit on the route handler.
-T3, T4, T7, T8, T10 do not apply (no accounts, no stored records, no money). T9: phone browser only, covered by
-the T2 behaviour.
+The forms send nothing (D6), so the rows are about what the person sees.
+T1 double click shows one pending state and one "Form Submitted!" (`tests/e2e/forms.spec.ts`) ·
+T5 a required field of only spaces counts as empty; a missing email keeps the form and shows nothing sent (same file).
+T2, T6 wait for a real send: today `lib/forms.ts` `deliver()` resolves after 800 ms locally and cannot fail or stall.
+T3, T4, T7, T8, T10 do not apply (no accounts, no stored records, no money). T9: phone browser only, nothing in flight
+to lose.
 
 ## Validation method
 
 `tests/visual/` captures the reference (served locally from the export) and the rebuild at identical viewport
 sizes after fonts load and after scrolling through the page, so in-view animations have finished. pixelmatch
-writes the diff images. The Framer badge region is masked. Animated regions (the hero carousel) are compared with
-the timer paused on a fixed slide.
+writes the diff images. The Framer badge region is masked. Both sites run on Playwright's virtual clock, but the
+original starts its timers after hydration, on real time, so the hero carousel and the Why Choose Us cycle can land
+on different slides in a capture. Those two were checked separately in real time, slide by slide
+(`.reference/cycle.mjs`). Run: `REFERENCE_URL=http://127.0.0.1:4810/ npm run visual` with the export served on 4810.
