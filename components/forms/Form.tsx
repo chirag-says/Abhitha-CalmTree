@@ -92,16 +92,18 @@ function Control({ field }: { field: FieldConfig }) {
   if (field.type === 'select') {
     const [prompt, ...options] = field.options ?? []
     return (
-      <select {...common} className={styles.select} defaultValue="">
-        <option value="" disabled>
-          {prompt}
-        </option>
-        {options.map(option => (
-          <option key={option} value={option}>
-            {option}
+      <span className={styles.selectWrap}>
+        <select {...common} className={styles.select} defaultValue="">
+          <option value="" disabled>
+            {prompt}
           </option>
-        ))}
-      </select>
+          {options.map(option => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </span>
     )
   }
   return <input {...common} type={field.type} className={styles.input} placeholder={field.placeholder} />
