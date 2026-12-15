@@ -1,0 +1,189 @@
+/* Home "Team", from .reference/home-css.txt (rule line numbers in brackets) and the home-1440/1000/390 dumps. */
+
+/* .framer-pchne9 [122, 146, 179] */
+.team {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 120px 40px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+/* .framer-6l8tzs [99, 147, 180] */
+.container {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  min-width: 0;
+  max-width: var(--container);
+}
+
+/* Text Container Wrapper .framer-1p7cmx [90, 144, 173] */
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  overflow: clip;
+}
+
+/* Top Text Content Wrapper .framer-r17uyy [69] */
+.introText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  overflow: clip;
+}
+
+.heading {
+  width: 100%;
+  text-align: center;
+}
+
+/* .framer-1gipu02 [86, 178]; preset 1jhtxer in rgba(0, 0, 0, 0.6) */
+.subtitle {
+  width: 100%;
+  max-width: 50%;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-60);
+}
+
+/* Grid 3x .framer-15x8oe8 [123, 148, 186] */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(50px, 1fr));
+  grid-auto-rows: min-content;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+/* .framer-12b3ujw-container [124] */
+.cell {
+  place-self: start;
+  width: 100%;
+}
+
+/* Variant 1 .framer-17gy6wc [387] + inline style: bg rgb(251, 253, 232), 1px #80bf41 border, radius 16 */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  --edge: 1px solid var(--green);
+  background: var(--cream);
+  overflow: hidden;
+}
+
+/* Top wrapper .framer-1dek141 [388] */
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+/* Image .framer-17llkld [389], 1px #80bf41 border drawn over the photo */
+.avatar {
+  flex: none;
+  width: 100px;
+  height: 100px;
+  border-radius: 999px;
+  --edge: 1px solid var(--green);
+  overflow: hidden;
+}
+
+.avatar::after {
+  z-index: 1;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Socials wrapper .framer-pazpjq [390] */
+.socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Text  wrapper .framer-14myaua [392]; its 1px green border is a data-border ::after in the original. */
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 18px;
+  border-radius: 14px;
+  --edge: 1px solid var(--green);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.center {
+  width: 100%;
+  text-align: center;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .team {
+    padding: 80px 20px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .intro {
+    gap: 16px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(50px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .team {
+    flex-direction: column;
+    padding: 60px 8px;
+  }
+
+  .container {
+    flex: none;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .intro {
+    gap: 12px;
+  }
+
+  .subtitle {
+    max-width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(1, minmax(50px, 1fr));
+  }
+}

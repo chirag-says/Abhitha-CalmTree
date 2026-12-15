@@ -1,0 +1,36 @@
+/* Team "Social" button, .reference/home-css.txt lines 396-400 (.framer-1lh95t3, .framer-1lyj0me, .framer-94qdks). */
+
+.button {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  --edge: 1px solid var(--green);
+  background: var(--white);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.out,
+.in {
+  position: absolute;
+  display: block;
+}
+
+/* Centred in the circle at rest. */
+.out {
+  top: 8px;
+  left: 8px;
+  width: 18px;
+  height: 18px;
+}
+
+/* bottom: -18px; left: calc(50% - 8px); z-index 1 */
+.in {
+  z-index: 1;
+  top: 36px;
+  left: 9px;
+  width: 16px;
+  height: 16px;
+}

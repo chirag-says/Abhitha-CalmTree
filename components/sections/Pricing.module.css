@@ -1,0 +1,305 @@
+/* Home Pricing, from .reference/home-css.txt (Pricing, Container, Text Container Wrapper, Text Content Wrapper,
+   Desktop Monthly Pricing, Switcher, Monthly/Annually, Variant 1 (Pricing Card), Top wrapper, Wrapper, Text wrapper,
+   Black (tag), Pricing wrapper, Bottom padding, Bottom wrapper, Features wrapper, Icon wrapper) and the
+   home-1440/1000/390 element dumps. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  padding: 120px 40px;
+  background: var(--pale);
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+  max-width: var(--container);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  overflow: clip;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  overflow: clip;
+}
+
+.title {
+  width: 100%;
+  text-align: center;
+}
+
+.intro {
+  width: 100%;
+  max-width: 50%;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-60);
+}
+
+/* ---- Switcher and cards ---- */
+
+.plans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--white);
+  border-radius: 9999px;
+  --edge: 1px solid var(--green);
+}
+
+/* Labels: the selected one is ink, the other the preset's ink-80, as in the desktop variants. */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 9999px;
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5em;
+  letter-spacing: -0.03em;
+  white-space: pre;
+  color: var(--ink-80);
+}
+
+.option[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.cards {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cardSlot {
+  flex: 1 0 0;
+  width: 1px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  background: var(--ink-10);
+  border-radius: 16px;
+  overflow: clip;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  width: 100%;
+  padding: 24px;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: clip;
+  --edge: 1px solid var(--green);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 0;
+  width: 1px;
+  overflow: clip;
+}
+
+.nameText {
+  flex: 1 0 0;
+  width: 1px;
+  color: var(--ink);
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 1.6px;
+  padding: 6px 12px;
+  background: var(--ink);
+  border-radius: 999px;
+  color: var(--white);
+  white-space: pre;
+}
+
+.price {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.amount {
+  white-space: pre;
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 9px;
+  overflow: clip;
+}
+
+.periodText {
+  font-family: var(--sauce);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.55em;
+  letter-spacing: -0.03em;
+  color: var(--ink-60);
+  text-align: center;
+  white-space: pre;
+}
+
+.cta {
+  width: 100%;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 28px 24px;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: clip;
+  --edge: 1px solid var(--green);
+}
+
+.featuresTitle {
+  width: 100%;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  overflow: clip;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  overflow: clip;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--ink);
+  border-radius: 999px;
+  overflow: clip;
+}
+
+.featureText {
+  flex: 1 0 0;
+  width: 1px;
+  text-wrap: balance;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .header {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    padding: 60px 8px;
+  }
+
+  .container {
+    gap: 32px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .intro {
+    max-width: 100%;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  .cardSlot {
+    flex: none;
+    width: 100%;
+  }
+
+  /* The phone variants never swap the label colours: Monthly stays ink, Annually stays ink-80. */
+  .monthly[aria-pressed] {
+    color: var(--ink);
+  }
+
+  .annual[aria-pressed] {
+    color: var(--ink-80);
+  }
+}

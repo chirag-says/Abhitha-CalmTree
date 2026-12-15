@@ -85,7 +85,9 @@ export function TextEffect({
   let index = 0
   const MotionTag = motion[Tag]
   return (
-    <MotionTag className={className} aria-label={text.replace(/\n/g, ' ')} {...container}>
+    <MotionTag className={className} {...container}>
+      {/* Read as one sentence: aria-label is ignored on <p>, so the full text sits in a hidden span instead. */}
+      <span className="visually-hidden">{text.replace(/\n/g, ' ')}</span>
       {lines.map((line, li) => (
         <span key={li} aria-hidden="true">
           {by === 'line'

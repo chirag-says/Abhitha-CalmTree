@@ -1,0 +1,180 @@
+/* Home "Process" section, from .reference/home-css.txt (framer-buh06a and children, card component framer-xoPcr)
+   and the q.py dumps (home-1440 4632-5615, home-1000 4338-5136, home-390 6482-8372). */
+
+.process {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 120px 40px;
+}
+
+.container {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  min-width: 0;
+  max-width: 1160px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  overflow: clip;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  overflow: clip;
+}
+
+.heading {
+  width: 100%;
+  text-align: center;
+}
+
+.subtitle {
+  width: 100%;
+  max-width: 50%;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-60);
+}
+
+.row {
+  width: 100%;
+}
+
+.cards {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+  padding: 10px 10px 20px;
+  border-radius: 16px;
+  --edge: 1px solid var(--green);
+  background: var(--white);
+}
+
+/* White ring with a 1px green outline around the step number, centred on the card's top edge.
+   Two classes so position: absolute wins over the global .edge { position: relative }. */
+.card .badge {
+  --edge: 1px solid var(--green);
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--white);
+  transform: translateX(-50%);
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--green);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: clip;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.title {
+  white-space: pre;
+}
+
+.description {
+  width: 100%;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0.8;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .process {
+    padding: 80px 20px;
+  }
+
+  .container {
+    gap: 40px;
+  }
+
+  .intro {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .process {
+    flex-direction: column;
+    padding: 60px 8px;
+  }
+
+  .container {
+    flex: none;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .intro {
+    gap: 12px;
+  }
+
+  .subtitle {
+    max-width: 100%;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card {
+    flex: none;
+    width: 100%;
+  }
+}

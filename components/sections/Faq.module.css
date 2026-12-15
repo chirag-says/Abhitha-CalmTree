@@ -1,0 +1,222 @@
+/* Home FAQ, from .reference/home-css.txt (FAQ Section, Container Wrapper, Text wrapper, Heading wrapper,
+   All closed, Closed, Content, Question, Icon, Answer) and the home-1440/1000/390 element dumps. */
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  padding: 120px 40px;
+  overflow: clip;
+}
+
+.container {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 60px;
+  flex: 1 0 0;
+  width: 1px;
+  max-width: var(--container);
+  overflow: clip;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1 0 0;
+  width: 1px;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  overflow: clip;
+}
+
+.title {
+  width: 100%;
+  text-wrap: balance;
+}
+
+.intro {
+  width: 80%;
+  color: var(--ink-60);
+  text-wrap: balance;
+}
+
+/* Desktop: equal halves with the text column. Tablet 1 : 1.5. */
+.listSlot {
+  flex: 1 0 0;
+  width: 1px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  background: var(--ink-10);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.item {
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  --edge: 1px solid var(--green);
+}
+
+.card:has(.trigger:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.question {
+  width: 100%;
+}
+
+/* The whole card is the hit area in the original; the button's ::before covers the card (the nearest positioned
+   ancestor, via .edge). */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  letter-spacing: inherit;
+  user-select: none;
+}
+
+.trigger::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.trigger:focus-visible {
+  outline: none;
+}
+
+.questionText {
+  flex: 1 0 0;
+  width: 1px;
+  text-wrap: balance;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.slot {
+  overflow: visible;
+}
+
+.answer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  translate: 0 calc((120px - 100%) * var(--shut, 1));
+  pointer-events: none;
+}
+
+.answerText {
+  width: 90%;
+  color: var(--ink-60);
+  text-wrap: balance;
+  user-select: none;
+}
+
+/* Closed state only (measured: 16px / 24.8px / -0.32px); open it takes .t-body (measured on the live original). */
+.answerShut {
+  font-family: var(--sauce);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.55em;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .container {
+    gap: 20px;
+  }
+
+  .text,
+  .heading {
+    gap: 16px;
+  }
+
+  .listSlot {
+    flex: 1.5 0 0;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    flex-direction: column;
+    padding: 60px 8px;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    flex: none;
+    width: 100%;
+  }
+
+  .text {
+    align-items: center;
+    gap: 12px;
+    flex: none;
+    width: 100%;
+  }
+
+  .heading {
+    align-items: center;
+  }
+
+  .title,
+  .intro {
+    text-align: center;
+  }
+
+  .intro {
+    width: 100%;
+  }
+
+  .listSlot {
+    flex: none;
+    width: 100%;
+  }
+}
