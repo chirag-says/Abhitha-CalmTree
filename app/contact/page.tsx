@@ -92,7 +92,7 @@ export default function ContactPage() {
 
           <div className={styles.left}>
             <div className={styles.leftTop}>
-              <Reveal from={{ y: 40 }} transition={RISE} className={styles.titleBlock}>
+              <Reveal from={{ y: 40 }} transition={RISE} className={`${styles.titleBlock} edge`}>
                 <h2 className={`t-h2 ${styles.infoHeading}`}>Contact Information</h2>
                 <p className={`t-body ${styles.muted}`}>Have a question? We’re here to listen and help. Reach out anytime.</p>
               </Reveal>
@@ -112,16 +112,19 @@ export default function ContactPage() {
             </div>
 
             <div className={styles.socials}>
-              <Reveal from={{ y: 40 }} transition={RISE} className={styles.socialsTitle}>
+              <Reveal from={{ y: 40 }} transition={RISE} className={`${styles.socialsTitle} edge`}>
                 <h3 className="t-h6">Follow us on Socials</h3>
               </Reveal>
               <ul className={styles.socialList}>
                 {SOCIALS.map(social => (
+                  // Two nested rises, as in the original: the button's container and the button root each enter from y 40.
                   <Reveal as="li" key={social.name} from={{ y: 40 }} transition={RISE}>
-                    <a href={social.href} target="_blank" rel="noopener noreferrer" className={`${styles.social} edge`}>
-                      <SocialIcon name={social.name} className={styles.socialIcon} />
-                      <span className="t-body">{social.label}</span>
-                    </a>
+                    <Reveal from={{ y: 40 }} transition={RISE}>
+                      <a href={social.href} target="_blank" rel="noopener noreferrer" className={`${styles.social} edge`}>
+                        <SocialIcon name={social.name} className={styles.socialIcon} />
+                        <span className="t-body">{social.label}</span>
+                      </a>
+                    </Reveal>
                   </Reveal>
                 ))}
               </ul>

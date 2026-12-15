@@ -158,7 +158,13 @@
   flex-direction: column;
   gap: 20px;
   padding-bottom: 20px;
-  border-bottom: 0.33px solid var(--ink-20);
+  --edge: 0.33px solid var(--ink-20);
+}
+
+/* Bottom divider only, drawn by the .edge ::after so it takes no layout space (the original's data-border). */
+.titleBlock:global(.edge)::after,
+.socialsTitle:global(.edge)::after {
+  border-width: 0 0 0.33px;
 }
 
 .infoHeading {
@@ -209,7 +215,7 @@
 
 .socialsTitle {
   padding-bottom: 12px;
-  border-bottom: 0.33px solid var(--ink-20);
+  --edge: 0.33px solid var(--ink-20);
 }
 
 .socialList {
@@ -226,6 +232,16 @@
   border-radius: 100px;
   --edge: 0.5px solid var(--ink-80);
   color: var(--ink);
+}
+
+/* Hover colours ease in and out over 1 s, the original's tween [.22, 1, .36, 1]. */
+.social,
+.social span,
+.social::after {
+  transition:
+    background-color 1s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 1s cubic-bezier(0.22, 1, 0.36, 1),
+    color 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .social span {
