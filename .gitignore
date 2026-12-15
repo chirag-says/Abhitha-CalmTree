@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local secrets
+.env
+.env.*
+!.env.example
+
+# visual-validation artefacts: reference captures of the original site and diff output
+.reference/
+test-results/
+playwright-report/
+visual-diff/
+
+*.log
+.DS_Store

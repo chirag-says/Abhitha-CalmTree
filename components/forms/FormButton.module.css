@@ -1,0 +1,47 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 100px;
+  height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--lime);
+  overflow: hidden;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5em;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.button:not([data-status='idle']) {
+  cursor: default;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.button[data-status='error'] .label {
+  color: var(--error);
+}
+
+/* 20px ring: a white conic gradient cut to a ring by the original's mask, one turn per second. */
+.spinner {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0) 7.2deg, rgb(255, 255, 255) 342deg);
+  mask: url('/images/spinner-mask.svg') center / 100% 100% no-repeat;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

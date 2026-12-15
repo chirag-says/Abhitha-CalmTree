@@ -1,0 +1,22 @@
+.clip {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+/* One line tall: the second copy hangs just below the first and rolls in on hover. */
+.stack {
+  position: relative;
+  display: block;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.line + .line {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}

@@ -1,0 +1,376 @@
+/* /contact, from the original's SSR CSS (.reference/contact-css.txt) and the element dumps. */
+
+/* ---- Get in touch ---- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160px 40px 120px;
+  overflow: hidden;
+}
+
+.heroWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+  max-width: var(--container);
+  overflow: hidden;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.heading {
+  width: 100%;
+  text-align: center;
+}
+
+.subtitle {
+  max-width: 70%;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-60);
+}
+
+.row {
+  width: 100%;
+}
+
+.formRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+  padding-bottom: 2px;
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+  max-width: 600px;
+  padding: 40px;
+  border-radius: 16px;
+  --edge: 1px solid var(--green);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.label {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6em;
+  color: var(--ink);
+}
+
+.right {
+  display: flex;
+  flex: 1 0 0;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.frame {
+  flex: 1 0 0;
+  border-radius: 16px;
+  --edge: 1px solid var(--green);
+  overflow: hidden;
+}
+
+/* The border sits above the illustration. */
+.frame::after {
+  z-index: 1;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.top {
+  object-position: 50% 0%;
+}
+
+/* ---- Contact information ---- */
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 40px;
+  overflow: hidden;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  width: 100%;
+  max-width: var(--container);
+  height: 514px;
+}
+
+.infoImage {
+  position: relative;
+  flex: none;
+  width: 47%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: clip;
+}
+
+.left {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 100%;
+}
+
+.leftTop {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 0.33px solid var(--ink-20);
+}
+
+.infoHeading {
+  white-space: pre;
+}
+
+.muted {
+  color: var(--ink-60);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contactRow svg {
+  flex: none;
+}
+
+.contactLink {
+  color: var(--ink-80);
+}
+
+.contactLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.socialsTitle {
+  padding-bottom: 12px;
+  border-bottom: 0.33px solid var(--ink-20);
+}
+
+.socialList {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  --edge: 0.5px solid var(--ink-80);
+  color: var(--ink);
+}
+
+.social span {
+  color: var(--ink-80);
+}
+
+.socialIcon {
+  flex: none;
+}
+
+@media (min-width: 810px) {
+  .social:hover {
+    --edge: 0.5px solid var(--green);
+    background: var(--green);
+    color: var(--white);
+  }
+
+  .social:hover span {
+    color: var(--white);
+  }
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .hero {
+    padding: 120px 20px 80px;
+  }
+
+  .heroWrap {
+    gap: 40px;
+  }
+
+  .intro,
+  .titleBlock {
+    gap: 16px;
+  }
+
+  .formRow {
+    gap: 20px;
+  }
+
+  .card {
+    padding: 16px;
+    --form-gap: 12px;
+    --field-gap: 8px;
+    --area-height: 160px;
+    --input-padding: 12px;
+    --input-radius: 6px;
+  }
+
+  .info {
+    padding: 80px 20px;
+  }
+
+  .infoRow {
+    gap: 40px;
+    height: auto;
+  }
+
+  .infoImage {
+    height: 440px;
+  }
+
+  .left {
+    justify-content: center;
+    gap: 40px;
+    height: auto;
+  }
+
+  .infoHeading {
+    white-space: normal;
+  }
+
+  .socialList {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    padding: 100px 8px 60px;
+  }
+
+  .heroWrap {
+    gap: 32px;
+  }
+
+  .intro,
+  .titleBlock {
+    gap: 12px;
+  }
+
+  .formRow {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    flex: none;
+    width: 100%;
+    padding: 12px;
+    --form-gap: 12px;
+    --field-gap: 8px;
+    --area-height: 160px;
+    --input-padding: 12px;
+    --input-radius: 6px;
+  }
+
+  .right {
+    flex: none;
+    align-self: auto;
+    width: 100%;
+    height: 320px;
+  }
+
+  .info {
+    padding: 60px 8px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+  }
+
+  .infoImage {
+    order: 1;
+    width: 100%;
+    height: 279px;
+  }
+
+  .left {
+    flex: none;
+    order: 0;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .infoHeading {
+    white-space: normal;
+  }
+
+  .socialList {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

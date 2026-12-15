@@ -1,0 +1,84 @@
+/* Shared form chrome (docs/audit/html-css.md §3 inputs). Pages tune it through these custom properties:
+   --form-gap, --field-gap, --area-height, --input-padding, --input-radius, --input-height. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-gap, 20px);
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap, 10px);
+  width: 100%;
+}
+
+.area {
+  height: var(--area-height, 200px);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  margin: 0;
+  padding: var(--input-padding, 16px 12px 15px 12px);
+  border: 0;
+  /* Framer draws input borders inside the box; an inset shadow keeps the original's heights. */
+  box-shadow: inset 0 0 0 1px var(--ink-20);
+  border-radius: var(--input-radius, 8px);
+  background: var(--white);
+  font-family: var(--input-font, var(--sans));
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: 0;
+  color: var(--ink);
+  outline: none;
+}
+
+.input,
+.select {
+  height: var(--input-height, auto);
+}
+
+.textarea {
+  flex: 1 0 0;
+  min-height: 0;
+  padding: var(--area-padding, 12px);
+  resize: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-60);
+  opacity: 1;
+}
+
+/* The original swaps the border colour to green on focus, with no transition. */
+.input:focus,
+.textarea:focus,
+.select:focus {
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.select {
+  appearance: none;
+  padding-right: 36px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.select:invalid {
+  color: var(--ink-60);
+}
+
+.select option {
+  color: #000;
+}
+
+.select option:disabled {
+  color: rgba(0, 0, 0, 0.4);
+}

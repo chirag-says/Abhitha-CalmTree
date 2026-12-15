@@ -1,0 +1,36 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  padding: 8px 24px;
+  border-radius: 1000px;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5em;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.green {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.black {
+  background: #000;
+  color: var(--white);
+  box-shadow:
+    0 12px 15px 0 rgba(0, 0, 0, 0.15),
+    inset 0 0.301px 0.662px 0 rgba(255, 255, 255, 0.02),
+    inset 0 1.144px 2.517px 0 rgba(255, 255, 255, 0.07),
+    inset 0 5px 11px 0 rgba(255, 255, 255, 0.3);
+}
+
+.white {
+  background: var(--white);
+  color: #000;
+  --edge: 1px solid rgba(0, 0, 0, 0.05);
+}

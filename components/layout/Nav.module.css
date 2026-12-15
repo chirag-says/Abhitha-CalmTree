@@ -1,0 +1,138 @@
+/* Navbar, docs/audit/shared-js.md §3. Desktop bar 1200 wide, tablet 810, phone fixed at min(95.8974vw, 1200px). */
+
+.container {
+  position: sticky;
+  top: 20px;
+  z-index: 10;
+  width: fit-content;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.nav {
+  --rest-w: 1200px;
+  --rest-px: 40px;
+  width: var(--rest-w);
+  padding: 0 var(--rest-px);
+}
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--container);
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--olive);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.hamburger {
+  display: none;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.bar {
+  position: absolute;
+  left: 5px;
+  width: 20px;
+  height: 1px;
+  margin-top: -0.5px;
+  background: var(--white);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  flex: 1;
+}
+
+.link {
+  display: block;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5em;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+
+.cta {
+  display: flex;
+  flex: none;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .nav {
+    --rest-w: 810px;
+    --rest-px: 20px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .container {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    right: 0;
+    width: min(95.8974vw, 1200px);
+  }
+
+  .nav {
+    width: 100%;
+    padding: 0 8px;
+    border-radius: 12px;
+  }
+
+  .wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .brandRow {
+    justify-content: space-between;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .wrapper[data-open='true'] .menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px 0;
+  }
+
+  .wrapper[data-open='true'] .links {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

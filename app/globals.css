@@ -1,0 +1,240 @@
+/* Design tokens and text presets. Values come from docs/audit/html-css.md §2 and §3.
+   Breakpoints: desktop >=1200px, tablet 810-1199.98px, phone <=809.98px. Text presets switch at 1199px / 809px,
+   as in the original. */
+
+:root {
+  --white: #fff;
+  --cream: #fbfde8;
+  --ink: #1a1a1a;
+  --ink-80: rgba(0, 0, 0, 0.8);
+  --ink-60: rgba(0, 0, 0, 0.6);
+  --ink-20: rgba(0, 0, 0, 0.2);
+  --ink-10: rgba(0, 0, 0, 0.1);
+  --green: #80bf41;
+  --lime: #b1d923;
+  --olive: #212c07;
+  --pale: #f3f9ce;
+  --pale-strong: #e6f3a3;
+  --white-80: rgba(255, 255, 255, 0.8);
+  --copyright: rgb(33, 37, 48);
+  --error: rgb(255, 0, 0);
+  --error-bg: rgba(255, 34, 68, 0.15);
+
+  --serif: var(--font-playfair), 'Playfair Display', serif;
+  --sans: var(--font-inter), 'Inter', sans-serif;
+  --sans-display: var(--font-inter-display), var(--font-inter), sans-serif;
+  --sauce: var(--font-open-sauce), var(--font-inter), sans-serif;
+  --clash: var(--font-clash), var(--font-inter), sans-serif;
+
+  /* Inter character variants every preset turns on. */
+  --type-features: 'blwf' on, 'cv09' on, 'cv03' on, 'cv04' on, 'cv11' on;
+
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-feature-settings: var(--type-features);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The original's inner borders: drawn over the box (Framer's [data-border]:after), so they take no layout space.
+   Set --edge to the border, e.g. `--edge: 1px solid var(--green)`. */
+.edge {
+  position: relative;
+}
+
+.edge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--edge);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Page frame: clips sideways overflow from entrance animations without breaking the sticky nav. */
+.page {
+  min-height: 100vh;
+  overflow: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Text presets (class names follow their HTML role in the original) ----
+   Wrapped in :where() so a component's own class (colour, alignment) always wins, whatever the stylesheet order. */
+
+:where(.t-h1) {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 1.1em;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+:where(.t-h2) {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.2em;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+:where(.t-h3) {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1.3em;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+:where(.t-h4) {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.3em;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+}
+
+:where(.t-h5) {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.4em;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+:where(.t-h6) {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.4em;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+:where(.t-lead) {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.4em;
+  letter-spacing: -0.03em;
+  color: var(--ink-80);
+}
+
+:where(.t-body) {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4em;
+  letter-spacing: -0.03em;
+  color: var(--ink-80);
+}
+
+:where(.t-small) {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5em;
+  letter-spacing: -0.03em;
+  color: var(--ink-80);
+}
+
+@media (max-width: 1199px) and (min-width: 810px) {
+  :where(.t-h1) { font-size: 48px; }
+  :where(.t-h4) { font-size: 28px; }
+  :where(.t-h5) { font-size: 26px; }
+  :where(.t-lead) { font-size: 24px; }
+  :where(.t-body) { font-size: 16px; }
+}
+
+@media (max-width: 809px) {
+  :where(.t-h1) { font-size: 40px; }
+  :where(.t-h2) { font-size: 32px; }
+  :where(.t-h4) { font-size: 24px; }
+  :where(.t-h5) { font-size: 22px; }
+  :where(.t-lead) { font-size: 20px; }
+  :where(.t-body) { font-size: 16px; }
+}
