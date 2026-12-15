@@ -18,7 +18,7 @@ Visual diff, last run (pixels differing, page height ref = ours at every width):
 | Nav: appear from y -150, links roll on hover, Contact Us button | done | visual, all pages |
 | Nav "On Scroll" pill 1200 → 700 on home past the hero, desktop and tablet only | done | e2e `site.spec.ts` nav tests |
 | Phone menu: hamburger morph, height FLIP, Escape closes and refocuses, link tap closes | done | e2e `site.spec.ts` phone menu |
-| Footer: logo, tagline, Links / Socials / Other info columns, info link roll, credit hover | done | visual |
+| Footer: logo, tagline, Links / Socials / Other info columns, info link roll, credit hover (colours swap at once, avatar zooms 0.5 s) | done | e2e `site.spec.ts` credit hover; `.reference/hover.mjs` |
 | Fonts local via `next/font/local`; all images local | done | e2e "loads every resource from this site only" ×3 |
 | 404 for unknown paths (Next default page; the export has none) | done | e2e `site.spec.ts` |
 
@@ -53,6 +53,23 @@ Visual diff, last run (pixels differing, page height ref = ours at every width):
 | Heading, form card, Services select with caret and six options | done | visual; e2e select test |
 | Required Name / Email / Message, whitespace-only counts as empty | done, UI only (D6) | e2e `forms.spec.ts` |
 
+## Animation audit (2026-12-15)
+
+Every element whose opacity or transform changes while scrolling, recorded on both sites (`.reference/trace.mjs`,
+instant scroll forced on both because ours sets `scroll-behavior: smooth`):
+
+| Page / width | Animating in original | In ours | Only in original |
+| --- | --- | --- | --- |
+| `/` 1440 | 83 | 73 | Framer promo (D7) and the nav's layout-transform children (ours animates `width`, same result) |
+| `/` 1000 | 79 | 71 | same as 1440 |
+| `/` 390 | 62 | 62 | Framer promo |
+| `/contact`, `/bookappointment` 1440 | 20, 4 | 18, 2 | Framer promo |
+
+Curves checked frame by frame (`.reference/curve.mjs`): FAQ item and compare table entrances, heading word trigger
+point (same scroll step on both), About counter (0 → 25 within 40 ms), nav drop-in on load (starts ~250 ms on both).
+Hover (`.reference/hover.mjs`, every pointer element at 1440 on `/` and `/contact`): all respond on both; the credit
+was the one mismatch and is fixed. Click (`.reference/click.mjs`): pricing switch, FAQ toggle, services tab.
+
 ## Intentional differences from the original
 
 D9 copy and pricing fixes; the Framer badge, editor bar and "Use for free" link not rebuilt (D7, D8); `tel:`/`mailto:`
@@ -68,3 +85,7 @@ screen readers.
 - Process illustrations are resampled by `next/image` from the 1024 px files; the original serves Framer's own
   scaled copy, so the glow in the artwork differs slightly at 390.
 - `/contact` Email placeholder reads "jane@framer.com", as in the original.
+- Section headings: the original shows the words at full opacity while the heading is under half on screen, then
+  blanks them and plays the blur-in at 50%; ours keeps them hidden until 50%. Open decision.
+- Roll-text buttons and links reach their hover state about one frame earlier than the original (Framer routes
+  hover through React state first).

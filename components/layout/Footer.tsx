@@ -16,6 +16,8 @@ import styles from './Footer.module.css'
 // docs/audit/shared-js.md §10.
 const LINK_ROLL = spring(50, 400)
 const CREDIT_HOVER = tween(0.5, [0.96, -0.02, 0.38, 1.01])
+// The original's credit colours are `var(--token, rgb())` strings that cannot be tweened, so they swap at once.
+const CREDIT_COLOR = { duration: 0 }
 
 export function Footer() {
   const isPhone = useMediaQuery(PHONE)
@@ -117,7 +119,7 @@ export function Footer() {
             <motion.span
               className={styles.creditLabel}
               variants={{ rest: { color: 'rgba(0, 0, 0, 0.6)' }, hover: { color: 'rgb(26, 26, 26)' } }}
-              transition={CREDIT_HOVER}
+              transition={CREDIT_COLOR}
             >
               Crafted By
             </motion.span>
@@ -133,7 +135,7 @@ export function Footer() {
             <motion.span
               className={`t-h6 ${styles.creditName}`}
               variants={{ rest: { color: 'rgb(26, 26, 26)' }, hover: { color: 'rgba(0, 0, 0, 0.6)' } }}
-              transition={CREDIT_HOVER}
+              transition={CREDIT_COLOR}
             >
               {CREDIT.name}
             </motion.span>

@@ -60,6 +60,23 @@ test('on the home page the nav bar shrinks to the 700px pill once the hero scrol
   await expect.poll(async () => Math.round((await nav.boundingBox())?.width ?? 0)).toBe(1200)
 })
 
+test('hovering the footer credit swaps its text colours at once while the avatar zooms over half a second', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/contact')
+  const credit = page.getByRole('link', { name: /Crafted By/ })
+  await credit.scrollIntoViewIfNeeded()
+  const label = credit.getByText('Crafted By', { exact: true })
+  const avatar = credit.getByRole('img').locator('..')
+  await expect(label).toHaveCSS('color', 'rgba(0, 0, 0, 0.6)')
+  await credit.hover()
+  // The original cannot tween its var() colours, so they change on the first frame; the avatar is still mid-zoom.
+  await page.waitForTimeout(60)
+  expect(await label.evaluate(el => getComputedStyle(el).color)).toBe('rgb(26, 26, 26)')
+  const scale = await avatar.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)
+  expect(scale).toBeLessThan(1.4)
+  await expect.poll(() => avatar.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)).toBeCloseTo(1.4, 2)
+})
+
 test('the nav keeps its full width on /contact while scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/contact')
