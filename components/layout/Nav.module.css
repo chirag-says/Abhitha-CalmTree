@@ -16,8 +16,9 @@
   transition: max-width 0.7s var(--ease-out);
 }
 
+/* Narrower once the page scrolls, but never narrower than its own contents. */
 .wrap[data-scrolled='true'] .frame {
-  max-width: 1040px;
+  max-width: 1112px;
 }
 
 .bar {
@@ -114,6 +115,7 @@
   font-size: 15px;
   font-weight: 500;
   color: var(--on-forest-soft);
+  white-space: nowrap;
   transition: color 0.2s var(--ease-out);
 }
 

@@ -1,0 +1,66 @@
+.marquee {
+  --gap: 40px;
+  display: flex;
+  gap: var(--gap);
+  padding-block: 28px;
+  border-block: 1px solid var(--ink-line);
+  overflow: hidden;
+  user-select: none;
+}
+
+.track {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  animation: drift 38s linear infinite;
+}
+
+@media (hover: hover) {
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+.word {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.leaf {
+  flex: none;
+  color: var(--lime-deep);
+}
+
+@media (max-width: 809.98px) {
+  .marquee {
+    --gap: 24px;
+    padding-block: 20px;
+  }
+
+  .leaf {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Still for visitors who ask for less motion: the first copy simply sits at the left edge. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

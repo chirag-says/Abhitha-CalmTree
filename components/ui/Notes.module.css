@@ -1,0 +1,75 @@
+.notes {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  border-top: 1px solid var(--ink-line);
+}
+
+:global(.on-forest) .notes {
+  border-top-color: var(--forest-line);
+}
+
+.note {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px 24px 8px 0;
+}
+
+.note + .note {
+  padding-left: 24px;
+  border-left: 1px solid var(--ink-line);
+}
+
+:global(.on-forest) .note + .note {
+  border-left-color: var(--forest-line);
+}
+
+.index {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--leaf);
+}
+
+:global(.on-forest) .index {
+  color: var(--lime);
+}
+
+@media (max-width: 1199.98px) {
+  .notes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .note:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .note:nth-child(n + 3) {
+    border-top: 1px solid var(--ink-line);
+  }
+
+  :global(.on-forest) .note:nth-child(n + 3) {
+    border-top-color: var(--forest-line);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .note,
+  .note + .note {
+    padding: 20px 0 16px;
+    border-left: 0;
+  }
+
+  .note + .note {
+    border-top: 1px solid var(--ink-line);
+  }
+
+  :global(.on-forest) .note + .note {
+    border-top-color: var(--forest-line);
+  }
+}

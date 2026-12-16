@@ -1,0 +1,120 @@
+.band {
+  margin-inline: calc(var(--gutter) / 2);
+  padding-block: clamp(96px, 11vw, 176px);
+  border-radius: var(--r-panel);
+}
+
+.inner {
+  position: relative;
+}
+
+/* The stem runs the height of the three lines; each line carries one leaf on it. */
+.stem {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  width: 60px;
+  height: 100%;
+  stroke: var(--lime);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+
+.lines {
+  display: grid;
+  gap: clamp(56px, 7vw, 112px);
+  padding-left: 120px;
+}
+
+.line {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 48px;
+  align-items: end;
+}
+
+.leaf {
+  position: absolute;
+  left: -92px;
+  top: 0.2em;
+  overflow: visible;
+}
+
+.phrase {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(44px, 7.4vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--on-forest);
+  font-variation-settings: 'SOFT' 60;
+}
+
+.phrase [data-word] {
+  display: inline-block;
+}
+
+.em {
+  font-style: italic;
+  color: var(--lime);
+}
+
+.note {
+  padding-bottom: 0.9em;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--on-forest-soft);
+}
+
+@media (max-width: 1199.98px) {
+  .lines {
+    padding-left: 88px;
+  }
+
+  .line {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .leaf {
+    left: -66px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .stem {
+    width: 44px;
+  }
+
+  .note {
+    max-width: 36ch;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .band {
+    margin-inline: 8px;
+  }
+
+  .lines {
+    padding-left: 52px;
+  }
+
+  .stem {
+    width: 32px;
+  }
+
+  .leaf {
+    left: -44px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .note {
+    font-size: 16px;
+  }
+}

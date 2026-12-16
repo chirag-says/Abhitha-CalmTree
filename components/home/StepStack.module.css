@@ -1,0 +1,176 @@
+.section {
+  --stick: 132px; /* where the first card stops, below the floating nav */
+  --peek: 26px; /* how much of each covered card stays visible */
+  padding-block: var(--section);
+}
+
+.deep {
+  background: var(--paper-deep);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.head {
+  position: sticky;
+  top: var(--stick);
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 28px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.of {
+  font-size: 22px;
+  color: var(--ink-soft);
+}
+
+.stack {
+  display: grid;
+  gap: 40px;
+}
+
+.step {
+  position: sticky;
+  top: calc(var(--stick) + var(--i) * var(--peek));
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  min-height: 380px;
+  padding: 40px 40px 0;
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  transform-origin: 50% 0;
+  will-change: transform;
+  /* A hairline of shade on the top edge separates a card from the one it covers. */
+  box-shadow: 0 -1px 0 rgba(20, 48, 31, 0.1), 0 -18px 40px -30px rgba(20, 48, 31, 0.4);
+}
+
+.sage {
+  background: var(--sage);
+}
+
+.blush {
+  background: var(--blush);
+}
+
+.butter {
+  background: var(--butter);
+}
+
+.mist {
+  background: var(--mist);
+}
+
+.text {
+  display: grid;
+  gap: 12px;
+  align-self: start;
+  max-width: 34ch;
+  padding-bottom: 40px;
+}
+
+.number {
+  margin-bottom: 44px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.body {
+  color: rgba(20, 48, 31, 0.8);
+}
+
+.art {
+  width: auto;
+  height: var(--art-height);
+  max-width: 300px;
+  object-fit: contain;
+  object-position: bottom;
+  margin-bottom: -6px;
+}
+
+@media (max-width: 1199.98px) {
+  .section {
+    --stick: 104px;
+    --peek: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .head {
+    position: static;
+    max-width: 640px;
+  }
+
+  .count {
+    display: none;
+  }
+
+  .card {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section {
+    --stick: 88px;
+    --peek: 14px;
+  }
+
+  .layout {
+    gap: 32px;
+  }
+
+  .stack {
+    gap: 24px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 24px 24px 0;
+  }
+
+  .text {
+    padding-bottom: 0;
+  }
+
+  .number {
+    margin-bottom: 20px;
+    font-size: 32px;
+  }
+
+  .art {
+    justify-self: end;
+    height: calc(var(--art-height) * 0.6);
+    margin-top: 8px;
+  }
+}

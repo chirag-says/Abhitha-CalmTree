@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // A stray bun.lock in D:\ otherwise makes Turbopack guess the wrong workspace root.
   turbopack: { root: __dirname },
+  // Human Signals article pictures (lib/content/signals.ts). They pass through the image optimiser, so the
+  // browser still loads them from this origin and the CSP's img-src stays 'self'.
+  images: { remotePatterns: [new URL('https://www.humansignals.in/images/**')] },
+  // calmtree.in's two pricing sub-pages are sections of /pricing here; their old addresses keep working.
+  async redirects() {
+    return [
+      { source: '/pricing/individuals', destination: '/pricing#individuals', permanent: true },
+      { source: '/pricing/organizations', destination: '/pricing#organisations', permanent: true },
+    ]
+  },
   async headers() {
     return [
       {

@@ -19,6 +19,8 @@
   padding: 24px 0;
   text-align: left;
   font-family: var(--display);
+  /* The button sits in an <h3>, whose bold would otherwise come through. */
+  font-weight: 400;
   font-size: clamp(20px, 1.9vw, 26px);
   line-height: 1.25;
   letter-spacing: -0.02em;

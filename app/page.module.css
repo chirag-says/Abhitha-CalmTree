@@ -1,0 +1,21 @@
+/* Home: the areas band's heading sits left with its link at the right edge of the same baseline. */
+.areasHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.areasTitle {
+  margin-bottom: 0;
+}
+
+@media (max-width: 809.98px) {
+  .areasHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+}

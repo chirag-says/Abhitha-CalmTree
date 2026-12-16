@@ -80,7 +80,12 @@ export function TextEffect({
         style={{ display: 'inline-block' }}
         variants={{
           hidden: preset.from,
-          shown: { ...shown, transition: { ...preset.transition, delay: preset.startDelay + index * preset.stagger } },
+          shown: {
+            ...shown,
+            transition: { ...preset.transition, delay: preset.startDelay + index * preset.stagger },
+            // A finished word keeps no filter, so it is not left on its own compositor layer.
+            transitionEnd: { filter: 'none' },
+          },
         }}
       >
         {emphasised ? `${emphasised[1]}${emphasised[2]}` : content}

@@ -1,0 +1,239 @@
+.section {
+  padding-block: var(--section);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+/* The year: a sage panel with the arc drawn across it. */
+.year {
+  position: relative;
+  aspect-ratio: 700 / 540;
+  border-radius: var(--r-panel);
+  background: var(--sage);
+}
+
+.arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.track {
+  stroke: rgba(20, 48, 31, 0.18);
+  stroke-width: 2;
+  stroke-dasharray: 2 8;
+  stroke-linecap: round;
+}
+
+.line {
+  stroke: var(--forest);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.stops {
+  position: absolute;
+  inset: 0;
+}
+
+.stop {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Each pin is centred on its point of the curve: the dot sits on the line, the label hangs below it. */
+.pin {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* The two upper stops carry their label above the curve, outside the dome. */
+.stop[data-level='high'] .pin {
+  flex-direction: column-reverse;
+  top: auto;
+  bottom: -22px;
+}
+
+.dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--forest);
+  background: var(--sage);
+  color: var(--forest);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), transform 0.5s var(--ease-out);
+}
+
+.pin[data-reached] .dot {
+  background: var(--forest);
+  color: var(--lime);
+}
+
+.pin[aria-pressed='true'] .dot {
+  transform: scale(1.18);
+}
+
+.label {
+  display: grid;
+  gap: 2px;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+.quarter {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(20, 48, 31, 0.7);
+}
+
+/* What the chosen round is, under the dome of the arc. */
+.detail {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(44%, 310px);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+  translate: -50% 0;
+}
+
+.step {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.detailName {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.detailText {
+  color: rgba(20, 48, 31, 0.8);
+  font-size: 16px;
+}
+
+.questions {
+  margin-top: 4px;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--forest);
+  color: var(--lime);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.list {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .copy {
+    max-width: 640px;
+  }
+
+  .year {
+    width: 100%;
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .year {
+    display: none;
+  }
+
+  .layout {
+    gap: 40px;
+  }
+
+  .list {
+    position: relative;
+    display: grid;
+    gap: 28px;
+  }
+
+  /* The line the four rounds hang on. */
+  .list::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    width: 2px;
+    background: var(--forest);
+    opacity: 0.2;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .row .dot {
+    background: var(--forest);
+    color: var(--lime);
+  }
+
+  .rowName {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding-top: 8px;
+    font-family: var(--display);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--forest);
+  }
+
+  .rowName .quarter {
+    font-family: var(--sans);
+  }
+}
