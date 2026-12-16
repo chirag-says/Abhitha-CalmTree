@@ -60,10 +60,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Decorative: the name set very large and cut by the bottom edge. The real name is in the brand block. */}
-      <p className={styles.wordmark} aria-hidden="true">
-        Calmtree
-      </p>
+      {/* Decorative: the name set very large and cut by the bottom edge. The real name is in the brand block.
+          Drawn from CSS `content`, so it is not page text: tone-on-tone by design and not something to read. */}
+      <div className={styles.wordmark} data-word={SITE.name} aria-hidden="true" />
     </footer>
   )
 }

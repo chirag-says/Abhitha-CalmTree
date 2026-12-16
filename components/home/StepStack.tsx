@@ -66,18 +66,19 @@ export function StepStack({
             },
           })
         })
-        // The count beside the heading follows whichever card is at the front.
-        const count = root.current?.querySelector('[data-count]')
-        if (count) {
-          cards.forEach((card, index) => {
-            ScrollTrigger.create({
-              trigger: card,
-              start: 'top 62%',
-              onEnter: () => (count.textContent = String(index + 1).padStart(2, '0')),
-              onLeaveBack: () => (count.textContent = String(Math.max(index, 1)).padStart(2, '0')),
-            })
-          })
-        }
+      })
+
+      // The count beside the heading follows whichever card is at the front. Not gated on motion: it is a label
+      // changing, and the cards stack with or without animation.
+      const count = root.current?.querySelector('[data-count]')
+      if (!count) return
+      gsap.utils.toArray<HTMLElement>('[data-step]', root.current).forEach((card, index) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'top 62%',
+          onEnter: () => (count.textContent = String(index + 1).padStart(2, '0')),
+          onLeaveBack: () => (count.textContent = String(Math.max(index, 1)).padStart(2, '0')),
+        })
       })
     },
     { scope: root },

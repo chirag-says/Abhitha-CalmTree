@@ -8,7 +8,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: max(100svh, 700px);
+  /* 61vw keeps the copy-to-landscape proportion of a 1440 × 880 window on wide, short screens, where the hills
+     (sized in vw) would otherwise climb behind the text. */
+  min-height: max(100svh, 700px, 61vw);
   padding: 138px var(--gutter) calc(var(--land) * 0.52);
   overflow: clip;
 }
@@ -181,7 +183,7 @@
 }
 
 .title {
-  max-width: 10.4em;
+  max-width: 11em;
   font-size: clamp(44px, 6.3vw, 100px);
 }
 
@@ -244,7 +246,7 @@
 }
 
 .tick:nth-child(2) {
-  right: 21vw;
+  right: 15vw;
   bottom: 19vw;
 }
 

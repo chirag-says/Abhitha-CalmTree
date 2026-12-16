@@ -86,9 +86,20 @@ export function Nav() {
     return () => desktop.removeEventListener('change', onChange)
   }, [])
 
+  // True while the panel is open because the mouse arrived over the button, with no click yet.
+  const openedByHover = useRef(false)
+
   const openPanel = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
+    if (!panelOpen) openedByHover.current = true
     setPanelOpen(true)
+  }
+  // The mouse reaches the button before it clicks it, so that first click must keep the hover-opened panel open;
+  // a keyboard press, a tap or a second click toggles as usual.
+  const togglePanel = () => {
+    const keep = openedByHover.current
+    openedByHover.current = false
+    setPanelOpen(open => keep || !open)
   }
   const closePanelSoon = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
@@ -110,7 +121,7 @@ export function Nav() {
                 data-active={inAssessments}
                 aria-expanded={panelOpen}
                 aria-controls="assessments-panel"
-                onClick={() => setPanelOpen(open => !open)}
+                onClick={togglePanel}
               >
                 Assessments
                 <Chevron open={panelOpen} />

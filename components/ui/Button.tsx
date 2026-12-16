@@ -29,9 +29,13 @@ function Arrow() {
   )
 }
 
-/** Pill link button with the label roll on hover. Links to other origins (the CalmTree app) are plain anchors. */
+/**
+ * Pill button with the label roll on hover. With `href` it is a link (other origins, such as the CalmTree app, are
+ * plain anchors); without one it is a `<button>` of the given `type`, for forms.
+ */
 export function Button({
   href,
+  type = 'button',
   children,
   variant = 'forest',
   size = 'md',
@@ -39,7 +43,8 @@ export function Button({
   className,
   onClick,
 }: {
-  href: string
+  href?: string
+  type?: 'button' | 'submit'
   children: React.ReactNode
   variant?: ButtonVariant
   size?: ButtonSize
@@ -47,19 +52,28 @@ export function Button({
   className?: string
   onClick?: () => void
 }) {
-  return (
-    <MotionLink
-      href={href}
-      onClick={onClick}
-      className={[styles.button, styles[variant], styles[size], arrow && styles.withArrow, className].filter(Boolean).join(' ')}
-      initial="rest"
-      animate="rest"
-      whileHover="hover"
-      whileTap={{ scale: 0.97 }}
-      transition={roll}
-    >
+  const shared = {
+    onClick,
+    className: [styles.button, styles[variant], styles[size], arrow && styles.withArrow, className].filter(Boolean).join(' '),
+    initial: 'rest',
+    animate: 'rest',
+    whileHover: 'hover',
+    whileTap: { scale: 0.97 },
+    transition: roll,
+  }
+  const content = (
+    <>
       <RollText transition={roll}>{children}</RollText>
       {arrow && <Arrow />}
+    </>
+  )
+  return href === undefined ? (
+    <motion.button type={type} {...shared}>
+      {content}
+    </motion.button>
+  ) : (
+    <MotionLink href={href} {...shared}>
+      {content}
     </MotionLink>
   )
 }

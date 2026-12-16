@@ -130,6 +130,10 @@
   user-select: none;
 }
 
+.wordmark::before {
+  content: attr(data-word);
+}
+
 @media (max-width: 1199.98px) {
   .top {
     grid-template-columns: 1fr;
