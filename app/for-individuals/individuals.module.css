@@ -1,0 +1,267 @@
+/* ---- Hero: the arch on the left with the four benefits floating round it, the name of the page on the right ---- */
+
+.hero {
+  padding-block: 156px 112px;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* Copy comes first in the document; on wide screens the art takes the left column. */
+.heroCopy {
+  order: 2;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.heroTitle {
+  font-size: clamp(56px, 8.4vw, 128px);
+  line-height: 0.96;
+}
+
+.heroLead {
+  max-width: 30ch;
+}
+
+.heroArt {
+  position: relative;
+  width: 100%;
+  padding-inline: 84px;
+}
+
+/* The same landscape as the About arch, seen from the other side and at another hour. */
+.arch {
+  --sky: var(--butter);
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-arch);
+  transform: scaleX(-1);
+}
+
+.benefit {
+  position: absolute;
+  z-index: 1;
+}
+
+.benefit:nth-child(1) {
+  top: 20%;
+  left: 0;
+}
+
+.benefit:nth-child(2) {
+  top: 36%;
+  right: 0;
+}
+
+.benefit:nth-child(3) {
+  top: 62%;
+  left: -12px;
+}
+
+.benefit:nth-child(4) {
+  top: 80%;
+  right: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 10px;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(20, 48, 31, 0.08),
+    0 14px 28px -14px rgba(20, 48, 31, 0.45);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  white-space: nowrap;
+  animation: float calc(5s + var(--i) * 0.8s) ease-in-out calc(var(--i) * -1.3s) infinite;
+}
+
+.chip svg {
+  flex: none;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(calc(-3deg + var(--i) * 2deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(-2deg + var(--i) * 1.4deg));
+  }
+}
+
+/* ---- What You Get: the four items beside the sample ---- */
+
+.included {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 72px;
+  align-items: center;
+}
+
+.items {
+  border-top: 1px solid var(--forest-line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--forest-line);
+}
+
+.itemNumber {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--lime);
+}
+
+.itemTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--on-forest);
+}
+
+/* ---- Closing: the one lime panel on the page ---- */
+
+.closing {
+  padding-bottom: var(--section);
+}
+
+.closingPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: end;
+  padding: 72px 64px;
+  border-radius: var(--r-panel);
+  background: var(--lime);
+}
+
+.closingTitle {
+  max-width: 11em;
+}
+
+.closingSide {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+
+.closingLead {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.5;
+  color: var(--forest);
+}
+
+@media (max-width: 1199.98px) {
+  .hero {
+    padding-block: 128px 88px;
+  }
+
+  .heroGrid {
+    gap: 24px;
+  }
+
+  .heroArt {
+    padding-inline: 56px;
+  }
+
+  .chip {
+    font-size: 13px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .included {
+    grid-template-columns: 1fr;
+    gap: 72px;
+  }
+
+  .closingPanel {
+    padding: 56px 40px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    padding-block: 112px 64px;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .heroCopy {
+    order: 0;
+    gap: 18px;
+  }
+
+  .heroLead {
+    max-width: none;
+  }
+
+  /* The arch keeps two chips overlapping its edges; the long ones would not fit beside it on a phone, so all four
+     sit in one column that overlaps the foot of the arch. */
+  .heroArt {
+    max-width: 320px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .benefits {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    margin-top: -56px;
+  }
+
+  .benefit,
+  .benefit:nth-child(n) {
+    position: static;
+  }
+
+  .chip {
+    font-size: 14px;
+    padding: 10px 16px 10px 10px;
+    animation: none;
+  }
+
+  .benefit:nth-child(odd) .chip {
+    transform: rotate(-2deg) translateX(-14px);
+  }
+
+  .benefit:nth-child(even) .chip {
+    transform: rotate(1.5deg) translateX(14px);
+  }
+
+  .included {
+    gap: 56px;
+  }
+
+  .item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding-block: 18px;
+  }
+
+  .closingPanel {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px 24px;
+  }
+}

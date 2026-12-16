@@ -1,0 +1,153 @@
+/* ---- Masthead: the headline runs wide, the standfirst sits low on the right ---- */
+
+.masthead {
+  padding-block: 168px 56px;
+}
+
+.mastheadGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 28px;
+  align-items: end;
+}
+
+.mastheadGrid > :first-child {
+  grid-column: 1 / -1;
+}
+
+.title {
+  grid-column: 1 / span 8;
+  font-size: clamp(40px, 5.6vw, 84px);
+}
+
+.lead {
+  grid-column: 9 / -1;
+  padding-bottom: 10px;
+  font-size: 18px;
+}
+
+/* ---- Feed unavailable: the topics, each linking out ---- */
+
+.fallback {
+  padding-bottom: var(--section);
+}
+
+.down {
+  max-width: 60ch;
+  padding: 16px 20px;
+  border-radius: var(--r-tile);
+  background: var(--butter);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.topics {
+  margin-top: 48px;
+  border-top: 1px solid var(--forest);
+}
+
+.topicRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 4fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.topicNumber {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--leaf);
+}
+
+.topicName {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--forest);
+  transition: transform 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .topicRow:hover .topicName {
+    transform: translateX(14px);
+  }
+}
+
+/* ---- Explore More Insights, and the closing ---- */
+
+.more,
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.moreHead,
+.closingHead {
+  margin-bottom: 0;
+}
+
+.moreAction {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+/* The last band is a centred sign-off, so the two bands do not repeat one layout. */
+.closing {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.closingHead {
+  justify-items: center;
+}
+
+@media (max-width: 1199.98px) {
+  .masthead {
+    padding-block: 136px 48px;
+  }
+
+  .title,
+  .lead {
+    grid-column: 1 / -1;
+  }
+
+  .lead {
+    max-width: 56ch;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .masthead {
+    padding-block: 112px 40px;
+  }
+
+  .mastheadGrid {
+    row-gap: 18px;
+  }
+
+  .topicRow {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px 0;
+    padding-block: 20px;
+  }
+
+  .topicRow :global(.t-body) {
+    grid-column: 2;
+  }
+
+  .more,
+  .closing {
+    gap: 28px;
+  }
+}

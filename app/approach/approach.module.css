@@ -1,0 +1,207 @@
+/* ---- Hero: the landscape as one wide window ---- */
+
+.panorama {
+  --sky: #f8ecd2;
+  width: 100%;
+  aspect-ratio: 21 / 8;
+  border-radius: var(--r-panel);
+  --far-x: -10cqw;
+  --far-b: 3cqw;
+  --far-w: 120cqw;
+  --mid-x: 14cqw;
+  --mid-b: -8cqw;
+  --mid-w: 86cqw;
+  --tree-x: 11cqw;
+  --tree-b: 7cqw;
+  --tree-w: 27cqw;
+  --meadow-x: -4cqw;
+  --meadow-b: -10cqw;
+  --meadow-w: 108cqw;
+  --birds-w: 7cqw;
+  --birds-y: 6cqw;
+  --birds-x: 30cqw;
+  --petal-fall: 18cqw;
+}
+
+/* ---- Four pillars: arch-topped columns of different heights, standing on one line ---- */
+
+.pillars {
+  padding-block: 32px var(--section);
+}
+
+.pillarRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+.pillar {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 12px;
+  min-height: 420px;
+  padding: 150px 28px 36px;
+  border-radius: var(--r-arch);
+  background: var(--sage);
+}
+
+.pillar[data-tint='blush'] {
+  min-height: 500px;
+  background: var(--blush);
+}
+
+.pillar[data-tint='butter'] {
+  min-height: 450px;
+  background: var(--butter);
+}
+
+.pillar[data-tint='mist'] {
+  min-height: 540px;
+  background: var(--mist);
+}
+
+.pillarNumber {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--forest);
+}
+
+.pillarText {
+  color: var(--ink);
+}
+
+/* ---- The Calmtree Difference: an index, the word then its sentence ---- */
+
+.index {
+  border-top: 1px solid var(--ink-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr);
+  gap: 24px;
+  align-items: baseline;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.rowNumber {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--leaf);
+}
+
+.rowWord {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--forest);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.rowText {
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .row:hover .rowWord {
+    transform: translateX(14px);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .pillarRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillar,
+  .pillar[data-tint] {
+    min-height: 380px;
+  }
+
+  /* The second column stands lower, so the pair still reads as uneven. */
+  .pillar:nth-child(even) {
+    margin-top: 56px;
+  }
+
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .panorama {
+    aspect-ratio: 5 / 4;
+    --far-x: -50cqw;
+    --far-b: 12cqw;
+    --far-w: 190cqw;
+    --mid-x: -40cqw;
+    --mid-b: -8cqw;
+    --mid-w: 150cqw;
+    --tree-x: 2cqw;
+    --tree-b: 13cqw;
+    --tree-w: 60cqw;
+    --meadow-x: -20cqw;
+    --meadow-b: -8cqw;
+    --meadow-w: 160cqw;
+    --birds-w: 14cqw;
+    --birds-y: 10cqw;
+    --birds-x: 12cqw;
+    --petal-fall: 40cqw;
+  }
+
+  .pillars {
+    padding-top: 8px;
+  }
+
+  .pillarRow {
+    gap: 12px;
+  }
+
+  .pillar,
+  .pillar[data-tint] {
+    min-height: 300px;
+    padding: 96px 16px 24px;
+  }
+
+  .pillar:nth-child(even) {
+    margin-top: 40px;
+  }
+
+  .pillarNumber {
+    top: 36px;
+    font-size: 40px;
+  }
+
+  .pillar :global(.t-h3) {
+    font-size: 21px;
+  }
+
+  .pillarText {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .row {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 8px 0;
+    padding-block: 20px;
+  }
+
+  .rowText {
+    grid-column: 2;
+  }
+}

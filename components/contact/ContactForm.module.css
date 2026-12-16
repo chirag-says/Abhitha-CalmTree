@@ -1,0 +1,448 @@
+/* Sits on a forest band: the reasons are light on dark, the form is a paper panel. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+
+/* ---- Reasons ---- */
+
+.reasons {
+  position: sticky;
+  top: 128px;
+  display: grid;
+  gap: 40px;
+}
+
+.options {
+  border-top: 1px solid var(--forest-line);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--forest-line);
+  cursor: pointer;
+}
+
+.optionMark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(251, 248, 241, 0.55);
+  color: transparent;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.option[data-checked='true'] .optionMark {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--forest);
+  transform: scale(1.08);
+}
+
+.option:has(:focus-visible) .optionMark {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.optionCopy {
+  display: grid;
+  gap: 4px;
+}
+
+.optionTitle {
+  font-family: var(--display);
+  font-size: clamp(21px, 1.9vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--on-forest-soft);
+  transition: color 0.25s var(--ease-out);
+}
+
+.option[data-checked='true'] .optionTitle {
+  color: var(--on-forest);
+}
+
+.optionText {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--on-forest-soft);
+}
+
+@media (hover: hover) {
+  .option:hover .optionTitle {
+    color: var(--on-forest);
+  }
+
+  .option:hover .optionMark {
+    border-color: var(--lime);
+  }
+}
+
+/* ---- Panel ---- */
+
+.panel {
+  padding: 48px;
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+
+.formHead,
+.wide {
+  grid-column: 1 / -1;
+}
+
+.formHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 8px;
+}
+
+/* Headings and focus rings in the panel sit on paper, not on the band. */
+.panel :global(.t-h3) {
+  color: var(--forest);
+}
+
+.panel :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--leaf);
+}
+
+.hint {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* Border at 55% ink: 3:1 against the paper panel, the minimum for a control's edge. */
+.field input,
+.field select,
+.field textarea,
+.preview {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out);
+}
+
+.field input,
+.field select {
+  height: 52px;
+  padding: 0 16px;
+}
+
+.field textarea,
+.preview {
+  display: block;
+  min-height: 150px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.field :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+  border-radius: 14px;
+  border-color: var(--forest);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+
+.select select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--forest);
+  pointer-events: none;
+}
+
+.error {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--error);
+}
+
+.error::before {
+  content: '!';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--error);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.under {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.count {
+  margin-left: auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.count[data-over='true'] {
+  font-weight: 600;
+  color: var(--error);
+}
+
+.consent {
+  display: grid;
+  gap: 8px;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-height: 44px;
+  padding-block: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check input {
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+.check a {
+  color: var(--leaf);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.send .hint {
+  flex: 1 1 220px;
+  max-width: 36ch;
+}
+
+.summary {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.summary:empty {
+  display: none;
+}
+
+/* ---- After the email app has been opened ---- */
+
+.done {
+  display: grid;
+  gap: 16px;
+}
+
+.step {
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.doneTitle:focus-visible {
+  outline: none;
+}
+
+.doneLead {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.fallback {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink-line);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.address {
+  font-weight: 700;
+  color: var(--forest);
+  user-select: all;
+}
+
+.preview {
+  font-family: var(--sans);
+  font-size: 15px;
+  background: var(--paper-deep);
+  border-color: var(--ink-line);
+  resize: none;
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: var(--r-pill);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+  /* The second click of a double click on "Send Message" lands here; it must not select the label. */
+  user-select: none;
+  transition: border-color 0.2s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .quiet:hover {
+    border-color: var(--forest);
+  }
+}
+
+.copyNote:empty {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .reasons {
+    position: static;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .layout {
+    gap: 40px;
+  }
+
+  .reasons {
+    gap: 28px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .option {
+    padding-block: 16px;
+  }
+
+  /* The panel runs to the edges of the band so the fields get the full width of the phone. */
+  .panel {
+    margin-inline: calc(var(--gutter) * -1 + 8px);
+    padding: 28px 20px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .submit {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quiet {
+    flex: 1 1 100%;
+  }
+}

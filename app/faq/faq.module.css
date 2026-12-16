@@ -1,0 +1,183 @@
+.body {
+  padding-bottom: var(--section);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+/* ---- Group index ---- */
+
+.index {
+  position: sticky;
+  top: 128px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.indexLink {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  min-height: 60px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ink-line);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition:
+    color 0.3s var(--ease-out),
+    padding-left 0.45s var(--ease-out);
+}
+
+/* The group being read moves in from the edge behind a lime bar. */
+.indexLink::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--lime-deep);
+  transform: translateY(-50%) scaleY(0);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.indexLink[aria-current='true'] {
+  padding-left: 22px;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.indexLink[aria-current='true']::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.indexNumber,
+.groupNumber {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--leaf);
+}
+
+.indexNumber {
+  font-size: 15px;
+}
+
+.indexCount {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  .indexLink:hover {
+    color: var(--forest);
+  }
+}
+
+/* ---- Groups ---- */
+
+.groups {
+  display: grid;
+  gap: 96px;
+}
+
+.group {
+  scroll-margin-top: 120px;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--forest);
+}
+
+.groupNumber {
+  font-size: 0.5em;
+}
+
+/* ---- Closing ---- */
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.closingTitle {
+  max-width: 9em;
+}
+
+@media (max-width: 1199.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .index {
+    position: static;
+  }
+
+  .index ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* Nothing is "current" before the questions are reached, so the marker is a desktop-only cue. */
+  .indexLink[aria-current='true'] {
+    padding-left: 0;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  .indexLink::before {
+    content: none;
+  }
+
+  .groups {
+    gap: 72px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .grid {
+    gap: 48px;
+  }
+
+  .index ol {
+    grid-template-columns: 1fr;
+  }
+
+  .indexLink {
+    font-size: 16px;
+  }
+
+  .groups {
+    gap: 56px;
+  }
+
+  .groupTitle {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .closing {
+    gap: 28px;
+  }
+}

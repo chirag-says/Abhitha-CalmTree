@@ -1,0 +1,170 @@
+/* Sits on the forest band; the card itself is paper. */
+
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+/* A second sheet under the card, turned the other way. */
+.sheet {
+  position: absolute;
+  inset: 14px -10px -14px 10px;
+  border-radius: var(--r-panel);
+  background: var(--forest-soft);
+  transform: rotate(-5deg);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding: 36px;
+  border-radius: var(--r-panel);
+  background: var(--paper);
+  color: var(--ink);
+  transform: rotate(3deg);
+  transition: transform 0.7s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: rotate(0deg) translateY(-6px);
+  }
+}
+
+.tag {
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--butter);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--leaf);
+}
+
+.name {
+  font-family: var(--display);
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--forest);
+}
+
+.area {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 18px;
+  padding-block: 18px;
+  border-block: 1px solid var(--ink-line);
+}
+
+.dial {
+  width: 56px;
+  height: 56px;
+  transform: rotate(-90deg);
+  fill: none;
+}
+
+.dialTrack {
+  stroke: var(--paper-deep);
+  stroke-width: 6;
+}
+
+.dialValue {
+  stroke: var(--gold);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.scoreText {
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.bars {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.percent {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--paper-deep);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--forest);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: underline;
+  text-decoration-color: var(--lime-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.card:focus-visible {
+  outline-color: var(--lime);
+  border-radius: var(--r-panel);
+}
+
+@media (max-width: 809.98px) {
+  .wrap {
+    max-width: 340px;
+  }
+
+  .card {
+    padding: 28px 24px;
+    transform: rotate(2deg);
+  }
+}

@@ -1,0 +1,109 @@
+/* One calm screen: the number and the way home over the meadow, with the blossom tree and its drifting petals.
+   The landscape uses the home hero's proportions (components/home/Hero.module.css) in container units. */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  min-height: max(100svh, 720px);
+  padding-top: 132px;
+  padding-bottom: 20vw;
+  overflow: clip;
+}
+
+.scene {
+  --sky: linear-gradient(180deg, var(--paper) 0%, var(--paper) 34%, #f9f0df 66%, #f7e7dc 100%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --far-x: -2cqw;
+  --far-b: -1cqw;
+  --far-w: 104cqw;
+  --mid-x: 9cqw;
+  --mid-b: -3cqw;
+  --mid-w: 92cqw;
+  --tree-x: 4cqw;
+  --tree-b: 11cqw;
+  --tree-w: 26cqw;
+  --meadow-x: -3cqw;
+  --meadow-b: -7cqw;
+  --meadow-w: 106cqw;
+  --birds-w: 8cqw;
+  --birds-y: 16cqw;
+  --birds-x: 9cqw;
+  --petal-fall: 30cqw;
+}
+
+.copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(120px, 19vw, 300px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  font-variation-settings: 'SOFT' 100;
+  color: var(--forest);
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.words :global(.t-lead) {
+  max-width: 30ch;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+@media (max-width: 1199.98px) {
+  .page {
+    padding-bottom: 34vw;
+  }
+
+  .scene {
+    --far-b: 7cqw;
+    --mid-x: 0cqw;
+    --mid-b: 5cqw;
+    --mid-w: 100cqw;
+    --tree-x: 2cqw;
+    --tree-b: 15cqw;
+    --tree-w: 31cqw;
+    --meadow-b: 0cqw;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .page {
+    min-height: max(100svh, 640px);
+    padding-top: 112px;
+    padding-bottom: 300px;
+  }
+
+  .scene {
+    --far-x: -30cqw;
+    --far-b: 7cqw;
+    --far-w: 154cqw;
+    --mid-x: -63cqw;
+    --mid-b: 12cqw;
+    --mid-w: 164cqw;
+    --tree-x: -16cqw;
+    --tree-b: 23cqw;
+    --tree-w: 64cqw;
+    --meadow-x: -5cqw;
+    --meadow-b: 0cqw;
+    --meadow-w: 167cqw;
+    --birds-w: 14cqw;
+    --birds-y: 126cqw;
+    --birds-x: 32cqw;
+    --petal-fall: 60cqw;
+  }
+}

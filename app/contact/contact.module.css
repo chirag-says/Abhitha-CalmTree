@@ -1,0 +1,194 @@
+/* ---- Hero: a postcard of the meadow ---- */
+
+.post {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  padding: 20px 12px 28px;
+}
+
+/* A second card underneath, turned the other way. */
+.under {
+  position: absolute;
+  inset: 28px 0 8px 28px;
+  border-radius: 18px;
+  background: var(--blush);
+  transform: rotate(5deg);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  aspect-ratio: 3 / 2;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow:
+    0 0 0 1px var(--ink-line),
+    0 32px 48px -32px rgba(20, 48, 31, 0.5);
+  transform: rotate(-4deg);
+  animation: arrive 1.2s var(--ease-out) 0.25s backwards;
+  transition: transform 0.7s var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(60px, -40px) rotate(9deg);
+  }
+}
+
+@media (hover: hover) {
+  .post:hover .card {
+    transform: rotate(-1deg) translateY(-6px);
+  }
+}
+
+.view {
+  border-radius: 10px;
+  --birds-w: 26cqw;
+  --birds-y: 12cqw;
+}
+
+.back {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  justify-items: end;
+}
+
+.stamp {
+  display: grid;
+  place-items: center;
+  width: 25%;
+  aspect-ratio: 4 / 5;
+  border: 2px dotted var(--paper);
+  outline: 1px solid var(--ink-line);
+  background: var(--blush);
+  color: var(--forest);
+}
+
+.stamp svg {
+  width: 56%;
+}
+
+.postmark {
+  position: absolute;
+  top: 9%;
+  right: 20%;
+  width: 46%;
+  color: var(--ink-soft);
+  opacity: 0.55;
+  transform: rotate(-9deg);
+}
+
+.lines {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  padding-bottom: 6%;
+}
+
+.lines i {
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+.lines i:last-child {
+  width: 62%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--sage);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.chip:last-child {
+  background: var(--butter);
+}
+
+/* ---- After the form: FAQ pointer, then the closing line ---- */
+
+.rest {
+  padding-block: 96px var(--section);
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.quick > div {
+  display: grid;
+  gap: 6px;
+}
+
+.closing {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  margin-top: var(--section);
+  text-align: center;
+}
+
+.closingTitle {
+  max-width: 17em;
+}
+
+@media (max-width: 1199.98px) {
+  .post {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .post {
+    max-width: 340px;
+    padding: 12px 8px 20px;
+  }
+
+  .card {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .under {
+    border-radius: 14px;
+  }
+
+  .lines {
+    gap: 10px;
+  }
+
+  .rest {
+    padding-top: 64px;
+  }
+
+  .closing {
+    gap: 28px;
+  }
+}
