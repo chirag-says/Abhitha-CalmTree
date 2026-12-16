@@ -85,6 +85,12 @@ export const ORG_INCLUDED: readonly string[] = [
   'Suggested Improvements (with practical next steps)',
 ] as const
 
+// §3.15 "What leaders see": the reporting rule, first two sentences.
+export const ORG_PRIVACY = {
+  fact: 'Results appear only for groups of at least 7 people who responded.',
+  detail: 'Smaller groups are combined, and any figure that could be worked out from the others is withheld too.',
+} as const
+
 // §3.15 "What it will not do".
 export const ORG_WILL_NOT: readonly string[] = [
   "Show any individual's answers, scores or comments, at any price.",

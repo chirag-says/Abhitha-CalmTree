@@ -1,0 +1,167 @@
+/* Two columns that read down, then across: 01 to 05 on the left, 06 to 10 on the right. */
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  column-gap: 72px;
+}
+
+.row {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.row:first-child,
+.row:nth-child(6) {
+  border-top: 1.5px solid var(--forest);
+}
+
+.heading {
+  margin: 0;
+  font-weight: 400;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 44px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 22px 0 8px;
+  text-align: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.number {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--leaf);
+}
+
+.name {
+  font-family: var(--display);
+  font-size: clamp(21px, 2.1vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--forest);
+}
+
+.plus {
+  justify-self: end;
+  box-sizing: content-box;
+  padding: 14px;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  color: var(--forest);
+  transition:
+    transform 0.5s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.row[data-open='true'] .plus {
+  transform: rotate(45deg);
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+/* Touch: the line opens in the flow when its row is tapped. */
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-left: 52px;
+  transition: grid-template-rows 0.45s var(--ease-out);
+}
+
+.line {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.5s var(--ease-out),
+    visibility 0s 0.45s;
+}
+
+.line::after {
+  content: '';
+  display: block;
+  height: 8px;
+}
+
+.row[data-open='true'] .body {
+  grid-template-rows: 1fr;
+}
+
+.row[data-open='true'] .line {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Pointer: every row keeps room for its line, so nothing below moves as the pointer travels down the list.
+   The name rests in the middle of the row and steps up when the line appears. */
+@media (hover: hover) {
+  .body {
+    grid-template-rows: 1fr;
+  }
+
+  .trigger {
+    transform: translateY(17px);
+  }
+
+  .line {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .row:is(:hover, :focus-within, [data-open='true']) .trigger {
+    transform: none;
+  }
+
+  .row:is(:hover, :focus-within, [data-open='true']) .line {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .row:is(:hover, :focus-within) .plus {
+    border-color: var(--forest);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .index {
+    column-gap: 40px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .index {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .row:nth-child(6) {
+    border-top: 0;
+  }
+
+  .trigger {
+    grid-template-columns: 40px minmax(0, 1fr) 44px;
+  }
+
+  .body {
+    padding-left: 40px;
+  }
+
+  .line {
+    font-size: 16px;
+  }
+}

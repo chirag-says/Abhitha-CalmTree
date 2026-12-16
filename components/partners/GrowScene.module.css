@@ -1,0 +1,91 @@
+/* The landscape is one picture cut into layers (see components/home/Hero.module.css). Here it sits in a frame,
+   so every size is a share of the frame's width: `--u` is one hundredth of it, doubled on phones where the frame
+   is narrow and the art is cropped to the tree and the cypresses. */
+
+.frame {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 1240 / 470;
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--paper-deep) 0%, #f9f0df 55%, #f7e7dc 100%);
+}
+
+.layer {
+  --u: 1cqw;
+  position: absolute;
+  bottom: 0;
+  will-change: transform;
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fit {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+.far {
+  left: -2%;
+  right: -2%;
+  bottom: calc(var(--u) * -1);
+  height: calc(var(--u) * 29.4);
+}
+
+.far .band {
+  object-position: 62% 0;
+}
+
+.mid {
+  right: -1%;
+  bottom: calc(var(--u) * -3);
+  width: calc(var(--u) * 92);
+}
+
+.tree {
+  left: calc(var(--u) * 6);
+  bottom: calc(var(--u) * 9.5);
+  width: calc(var(--u) * 23);
+  transform-origin: 50% 100%;
+}
+
+.meadow {
+  left: -3%;
+  right: -3%;
+  bottom: calc(var(--u) * -7);
+  height: calc(var(--u) * 20.4);
+}
+
+.meadow .band {
+  object-position: 0 0;
+}
+
+/* Nothing shows half-placed before the intro starts. Only when motion is allowed: otherwise all is visible at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .frame[data-intro='pending'] [data-art] {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .frame {
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .layer {
+    --u: 2cqw;
+  }
+
+  .tree {
+    left: calc(var(--u) * -1);
+    bottom: calc(var(--u) * 10.5);
+    width: calc(var(--u) * 25);
+  }
+}

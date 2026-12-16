@@ -1,0 +1,197 @@
+/* ---- Three benefits: a typographic list, each line starting further in ---- */
+
+.benefits {
+  --step: 13%;
+  padding-bottom: var(--section);
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: baseline;
+  margin-left: calc(var(--i) * var(--step));
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.benefitNumber {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--leaf);
+}
+
+.benefitTitle {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.9vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--forest);
+}
+
+.benefitText {
+  grid-column: 2;
+  max-width: 44ch;
+  margin-top: 12px;
+}
+
+/* ---- Pricing: the table beside the calculator ---- */
+
+.pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.rates {
+  display: grid;
+  gap: 24px;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.terms li {
+  padding: 6px 14px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+/* ---- Closing panel: the reporting rule, then the call to start ---- */
+
+/* A lime band, inset and rounded like the forest band; it is the last thing above the forest footer. */
+.close {
+  margin: var(--section) calc(var(--gutter) / 2) 96px;
+  padding-block: 96px;
+  border-radius: var(--r-panel);
+  background: var(--lime);
+  color: var(--forest);
+  overflow: hidden;
+}
+
+.closeInner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 48px;
+  align-items: center;
+}
+
+/* The number the sentence turns on, set as a single oversized figure. */
+.seven {
+  justify-self: center;
+  margin-block: -0.16em -0.1em;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(220px, 27vw, 400px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  font-variation-settings: 'SOFT' 100;
+  color: var(--forest);
+}
+
+.closeCopy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.closeDetail {
+  max-width: 46ch;
+  color: color-mix(in srgb, var(--forest) 82%, transparent);
+}
+
+.closeAction {
+  margin-top: 16px;
+}
+
+@media (max-width: 1199.98px) {
+  .benefits {
+    --step: 7%;
+  }
+
+  .pricing {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .close {
+    padding-block: 72px;
+  }
+
+  .closeInner {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 32px;
+  }
+
+  .seven {
+    font-size: clamp(180px, 24vw, 260px);
+  }
+}
+
+@media (max-width: 809.98px) {
+  /* No stagger at this width: 40px of indent costs the third title a whole line. */
+  .benefits {
+    --step: 0px;
+  }
+
+  .benefit {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 24px 0 28px;
+  }
+
+  .benefitNumber {
+    font-size: 16px;
+  }
+
+  .benefitText {
+    margin-top: 8px;
+  }
+
+  /* `a.` so these win over the Button's own size class. */
+  a.heroCta {
+    min-height: 56px;
+    padding-inline: 22px 8px;
+    font-size: 16px;
+  }
+
+  .close {
+    margin-inline: 8px;
+    margin-bottom: 56px;
+    padding-block: 40px 32px;
+  }
+
+  .closeInner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-inline: 20px;
+  }
+
+  .seven {
+    justify-self: start;
+    font-size: 168px;
+  }
+
+  /* The label is long: on a phone the button fills the panel and drops a size so it stays on one line. */
+  .closeAction,
+  .close .cta {
+    display: flex;
+    width: 100%;
+  }
+
+  .close .cta {
+    min-height: 56px;
+    padding-inline: 16px 8px;
+    font-size: 15px;
+  }
+}

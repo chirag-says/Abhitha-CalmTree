@@ -1,0 +1,367 @@
+/* The panel lays itself out by its own width (container query), because it sits in a 7-column slot on
+   /for-organizations and across the full container on /pricing. */
+
+.calc {
+  container-type: inline-size;
+  padding: 40px;
+  border-radius: var(--r-panel);
+  background: var(--sage);
+  color: var(--forest);
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.count {
+  width: 3.9ch;
+  min-height: 88px;
+  padding: 0 0.3ch;
+  border: 1.5px solid color-mix(in srgb, var(--forest) 55%, transparent);
+  border-radius: var(--r-tile);
+  background: var(--paper);
+  font-family: var(--display);
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'SOFT' 60;
+  text-align: center;
+  color: var(--forest);
+  transition: border-color 0.2s var(--ease-out);
+}
+
+.count:focus-visible {
+  border-color: var(--forest);
+  border-radius: var(--r-tile);
+}
+
+.limits {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---- Slider ---- */
+
+.range {
+  --thumb: 28px;
+  /* The empty part of the track: forest at 55% on the sage panel is 3:1, the floor for a control's outline. */
+  --rail: color-mix(in srgb, var(--forest) 55%, transparent);
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 8px 0 0;
+  background: none;
+  cursor: grab;
+}
+
+.range:active {
+  cursor: grabbing;
+}
+
+/* The filled part ends under the thumb's centre, which travels from half a thumb in to half a thumb short. */
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--forest) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
+    var(--rail) 0
+  );
+}
+
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--forest) calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
+    var(--rail) 0
+  );
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: -11px;
+  border: 3px solid var(--forest);
+  border-radius: 50%;
+  background: var(--lime);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 3px solid var(--forest);
+  border-radius: 50%;
+  background: var(--lime);
+  box-sizing: border-box;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.range:active::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
+.range:focus-visible {
+  outline-offset: 0;
+  border-radius: var(--r-pill);
+}
+
+/* One cell per tier, each the same length as its stretch of the track. */
+.bands {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-inline: 14px;
+}
+
+.band {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: 10px 2px;
+  border-top: 1.5px solid color-mix(in srgb, var(--forest) 18%, transparent);
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--forest) 72%, transparent);
+  transition:
+    color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.band + .band {
+  box-shadow: -1px 0 0 color-mix(in srgb, var(--forest) 14%, transparent);
+}
+
+.bandPrice {
+  font-weight: 600;
+}
+
+.band[data-active='true'] {
+  border-top-color: var(--forest);
+  color: var(--forest);
+}
+
+.band[data-active='true'] .bandSize {
+  font-weight: 600;
+}
+
+/* ---- Result ---- */
+
+.result {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: var(--r-tile);
+  background: var(--paper);
+}
+
+.total {
+  display: grid;
+  gap: 8px;
+}
+
+.totalLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tax {
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--paper-deep);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.annual {
+  font-family: var(--display);
+  font-size: clamp(52px, 13cqi, 92px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--forest);
+}
+
+/* The rupee sign is set small and raised, as a prefix, in the UI face. */
+.rupees {
+  white-space: nowrap;
+}
+
+.sign {
+  display: inline-block;
+  margin-right: 0.1em;
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.62em;
+}
+
+.note {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 1.2fr);
+  margin: 0;
+  border-top: 1px solid var(--ink-line);
+}
+
+.term {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px 12px 0 0;
+}
+
+.term + .term {
+  padding-left: 28px;
+}
+
+/* The multiplication signs of the formula sit between the three figures. */
+.term + .term::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  top: 20px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+.term dt {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.term dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+
+.discount {
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--forest);
+}
+
+.formula {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Wide slot: controls and result side by side. */
+@container (min-width: 820px) {
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .result {
+    margin-top: 0;
+    padding: 40px;
+  }
+}
+
+/* Narrow slot (phones): the tier cells keep only their range, the price is in the result. */
+@container (max-width: 420px) {
+  .band {
+    font-size: 11px;
+    letter-spacing: -0.02em;
+  }
+
+  .bandPrice {
+    display: none;
+  }
+
+  .result {
+    padding: 24px 20px;
+  }
+
+  .terms {
+    grid-template-columns: 1fr;
+  }
+
+  .term,
+  .term + .term {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 0;
+  }
+
+  .term + .term {
+    border-top: 1px solid var(--ink-line);
+  }
+
+  .term + .term::before {
+    content: none;
+  }
+
+  .term dd {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .calc {
+    padding: 24px 20px;
+  }
+
+  .count {
+    min-height: 76px;
+    font-size: 52px;
+  }
+}

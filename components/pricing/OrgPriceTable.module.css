@@ -1,0 +1,173 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* Three columns: fixed shares, so the last one has room for "Based on actual employee count" on one line. */
+.detailed {
+  table-layout: fixed;
+}
+
+.detailed thead th:nth-child(1) {
+  width: 28%;
+}
+
+.detailed thead th:nth-child(2) {
+  width: 30%;
+}
+
+.caption {
+  padding-bottom: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: var(--forest);
+}
+
+.table thead th {
+  padding: 0 24px 14px 0;
+  border-bottom: 1.5px solid var(--forest);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  vertical-align: bottom;
+  color: var(--ink-soft);
+}
+
+.table thead th:last-child,
+.table tbody td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: 20px 24px 20px 0;
+  border-bottom: 1px solid var(--ink-line);
+  vertical-align: baseline;
+}
+
+.size {
+  font-family: var(--display);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--forest);
+}
+
+.figure {
+  font-family: var(--display);
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+
+.discount {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--lime);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  vertical-align: 0.25em;
+  color: var(--forest);
+}
+
+.annual {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+
+/* Phones: the three-column table becomes one block per tier, so nothing scrolls sideways. */
+@media (max-width: 809.98px) {
+  .table thead th {
+    padding-right: 16px;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding-block: 16px;
+  }
+
+  .detailed thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* One block per tier: the size as its title, then each figure on a line with its column heading. */
+  .detailed tbody tr {
+    display: grid;
+    gap: 8px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--ink-line);
+  }
+
+  .detailed tbody tr:first-child {
+    border-top: 1.5px solid var(--forest);
+  }
+
+  .detailed tbody th,
+  .detailed tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .detailed .size {
+    margin-bottom: 4px;
+    font-size: 26px;
+  }
+
+  .detailed .price,
+  .detailed .annual {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: right;
+  }
+
+  .detailed .price::before,
+  .detailed .annual::before {
+    content: attr(data-label);
+    max-width: 19ch;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: left;
+    color: var(--ink-soft);
+  }
+
+  .detailed .value {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detailed .figure {
+    font-size: 20px;
+  }
+
+  .detailed .discount {
+    margin: 0;
+  }
+
+  .detailed .annual {
+    font-size: 15px;
+  }
+}

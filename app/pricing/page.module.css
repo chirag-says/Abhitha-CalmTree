@@ -1,0 +1,145 @@
+/* ---- Individuals: the two lines under the plans ---- */
+
+.planTerms {
+  display: grid;
+  gap: 4px;
+  max-width: 62ch;
+  margin-top: 48px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.link {
+  color: var(--leaf);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ---- Organisations: what the programme is, beside the price table ---- */
+
+.programme {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 88px;
+  align-items: start;
+}
+
+.about {
+  display: grid;
+  gap: 48px;
+}
+
+.facts {
+  display: grid;
+  align-content: start;
+}
+
+.facts li {
+  padding-block: 20px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.facts li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.included {
+  display: grid;
+  gap: 16px;
+}
+
+.includedList {
+  display: grid;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.includedList li {
+  display: flex;
+  gap: 10px;
+}
+
+.includedList svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--leaf);
+}
+
+.calculator {
+  margin-top: 88px;
+}
+
+.orgClose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: 48px;
+}
+
+.orgActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.orgTerms {
+  display: grid;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1199.98px) {
+  .programme {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .calculator {
+    margin-top: 64px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .planTerms {
+    margin-top: 32px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .calculator {
+    margin-top: 48px;
+  }
+
+  .orgClose {
+    margin-top: 32px;
+  }
+
+  .orgTerms {
+    text-align: left;
+  }
+}

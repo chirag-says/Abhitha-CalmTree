@@ -1,0 +1,249 @@
+/* Three plans, not three boxes: the bottoms line up, the tops step up to the bundle, and each has its own surface. */
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.28fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 36px;
+  border-radius: var(--r-panel);
+}
+
+.free {
+  min-height: 430px;
+  background: var(--butter);
+}
+
+.single {
+  min-height: 490px;
+  border: 1.5px solid var(--forest);
+}
+
+.bundle {
+  min-height: 580px;
+  padding: 44px;
+  box-shadow: 0 40px 60px -40px rgba(20, 48, 31, 0.55);
+}
+
+.title {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+.bundle .title {
+  color: var(--lime);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: auto;
+  font-family: var(--display);
+  font-size: clamp(60px, 6vw, 84px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--forest);
+}
+
+.free .price {
+  font-style: italic;
+}
+
+.bundle .price {
+  font-size: clamp(72px, 7.6vw, 112px);
+  color: var(--on-forest);
+}
+
+/* The rupee sign is set small and raised, as a prefix, in the UI face. */
+.amount {
+  white-space: nowrap;
+}
+
+.sign {
+  display: inline-block;
+  margin-right: 0.12em;
+  font-family: var(--sans);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.8em;
+}
+
+.tax {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.bundle .tax {
+  color: var(--on-forest-soft);
+}
+
+.text {
+  max-width: 34ch;
+}
+
+.free .text,
+.free .points {
+  color: color-mix(in srgb, var(--forest) 84%, transparent);
+}
+
+.points {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink-line);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.bundle .points {
+  border-top-color: var(--forest-line);
+  color: var(--on-forest-soft);
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points svg {
+  flex: none;
+  color: var(--leaf);
+}
+
+.bundle .points svg {
+  color: var(--lime);
+}
+
+.action {
+  margin-top: 12px;
+}
+
+/* The categories the bundle's line gives as examples, as three overlapping tiles. */
+.examples {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  display: flex;
+}
+
+.example {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--r-tile);
+  box-shadow: 0 0 0 4px var(--forest);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.example + .example {
+  margin-left: -18px;
+}
+
+.example:nth-child(1) {
+  transform: rotate(-8deg);
+}
+
+.example:nth-child(2) {
+  transform: translateY(10px) rotate(3deg);
+}
+
+.example:nth-child(3) {
+  transform: rotate(9deg);
+}
+
+@media (hover: hover) {
+  .bundle:hover .example:nth-child(1) {
+    transform: translate(-10px, -4px) rotate(-12deg);
+  }
+
+  .bundle:hover .example:nth-child(2) {
+    transform: translateY(2px) rotate(0deg);
+  }
+
+  .bundle:hover .example:nth-child(3) {
+    transform: translate(10px, -4px) rotate(13deg);
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .plans {
+    gap: 16px;
+  }
+
+  .plan {
+    padding: 28px;
+  }
+
+  .bundle {
+    padding: 32px;
+  }
+
+  .examples {
+    top: 28px;
+    right: 28px;
+  }
+
+  /* Smaller tiles, so they clear the plan's title in the narrower panel. */
+  .example {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .example + .example {
+    margin-left: -14px;
+  }
+
+  .example img {
+    transform: scale(0.68);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .plan,
+  .bundle {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .price {
+    margin-top: 8px;
+  }
+
+  .bundle {
+    padding-top: 112px;
+  }
+
+  .examples {
+    top: 24px;
+    left: 24px;
+    right: auto;
+  }
+}
