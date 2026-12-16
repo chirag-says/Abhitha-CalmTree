@@ -26,125 +26,21 @@
   transform-origin: 50% 100%;
 }
 
-.card {
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 20px;
-  height: 100%;
-  min-height: 480px;
-  padding: 28px;
-  border-radius: var(--r-panel);
-  color: var(--forest);
+/* The card itself is ui/TintCard; the hand adds the held-card shadow and the focus-cards softening. Two classes, so
+   these win over TintCard's own transition and hover lift (the hand lifts the card itself). */
+.lift > .card {
+  min-height: 470px;
   box-shadow: 0 1px 0 rgba(20, 48, 31, 0.08), 0 24px 48px -28px rgba(20, 48, 31, 0.35);
   transition: filter 0.45s var(--ease-out), opacity 0.45s var(--ease-out);
 }
 
-.card[data-dimmed] {
+.lift > .card:hover {
+  translate: none;
+}
+
+.lift > .card[data-dimmed] {
   filter: blur(2px) saturate(0.9);
   opacity: 0.9;
-}
-
-.sage {
-  background: var(--sage);
-}
-
-.blush {
-  background: var(--blush);
-}
-
-.butter {
-  background: var(--butter);
-}
-
-.mist {
-  background: var(--mist);
-}
-
-.lilac {
-  background: var(--lilac);
-}
-
-.peach {
-  background: var(--peach);
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.free {
-  padding: 6px 14px;
-  border-radius: var(--r-pill);
-  background: var(--forest);
-  color: var(--lime);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.area {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: rgba(20, 48, 31, 0.72);
-}
-
-.art {
-  display: grid;
-  place-items: center;
-}
-
-.art img {
-  transition: transform 0.7s var(--ease-out);
-}
-
-.text {
-  display: grid;
-  gap: 8px;
-}
-
-.name {
-  display: block;
-}
-
-.question {
-  font-size: 16px;
-  line-height: 1.45;
-  color: rgba(20, 48, 31, 0.78);
-}
-
-.start {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 18px;
-  border-top: 1px solid rgba(20, 48, 31, 0.16);
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.disc {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--lime);
-  transition: transform 0.5s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .card:hover .art img {
-    transform: scale(1.08) rotate(-4deg);
-  }
-
-  .card:hover .disc {
-    transform: rotate(-45deg);
-  }
 }
 
 .more {
@@ -159,9 +55,8 @@
     margin-inline: 2px;
   }
 
-  .card {
+  .lift > .card {
     min-height: 440px;
-    padding: 24px;
   }
 }
 
@@ -191,8 +86,8 @@
     scroll-snap-align: center;
   }
 
-  .card {
-    min-height: 420px;
+  .lift > .card {
+    min-height: 0;
   }
 
   .more {

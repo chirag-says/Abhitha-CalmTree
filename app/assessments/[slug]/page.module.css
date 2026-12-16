@@ -97,19 +97,21 @@
   margin-bottom: -64px;
 }
 
+/* The area's scene seen through an arched window: the picture is cropped to the arch, its people near the middle. */
 .arch {
-  display: grid;
-  place-items: end center;
-  min-height: 440px;
-  padding-bottom: 36px;
+  height: 440px;
+  overflow: hidden;
+  border: 6px solid var(--paper);
   border-radius: var(--r-arch);
   background: var(--paper);
-  box-shadow: 0 0 0 1px rgba(20, 48, 31, 0.06);
+  box-shadow: 0 30px 60px -36px rgba(20, 48, 31, 0.45);
 }
 
-.emblem {
-  width: 300px;
-  height: 300px;
+.arch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (hover: hover) {
@@ -261,7 +263,9 @@
 }
 
 .relatedList {
-  border-top: 1px solid var(--ink-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
 }
 
 .end {
@@ -291,12 +295,7 @@
   }
 
   .arch {
-    min-height: 340px;
-  }
-
-  .emblem {
-    width: 210px;
-    height: 210px;
+    height: 360px;
   }
 
   .benefits {
@@ -329,7 +328,7 @@
     padding-top: 112px;
   }
 
-  /* One column; the emblem leaves its arch and stands on the panel's top edge, as it does in the library. */
+  /* One column: copy, then the window. */
   .panel {
     position: relative;
     grid-template-columns: minmax(0, 1fr);
@@ -345,25 +344,15 @@
     margin-top: 28px;
   }
 
+  /* The window sits under the copy, wider than tall, and still hangs past the panel's foot. */
   .art {
-    position: absolute;
-    top: -30px;
-    right: 14px;
-    width: auto;
-    margin: 0;
+    width: 100%;
+    margin: 4px 0 -48px;
   }
 
   .arch {
-    display: block;
-    min-height: 0;
-    padding: 0;
-    background: none;
-    box-shadow: none;
-  }
-
-  .emblem {
-    width: 108px;
-    height: 108px;
+    height: auto;
+    aspect-ratio: 5 / 4;
   }
 
   .actions {

@@ -243,17 +243,26 @@
 .groupHead {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px 28px 16px 20px;
+  gap: 24px;
+  padding: 12px 28px 12px 12px;
   border-radius: var(--r-tile);
   background: var(--tint);
 }
 
-/* The emblem stands on the panel and rises out of its top edge. */
-.emblem {
+/* The area's scene, set into the panel like the cards' pictures. */
+.picture {
   flex: none;
-  align-self: flex-end;
-  margin-top: -36px;
+  width: 168px;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .groupTitle {
@@ -275,6 +284,10 @@
 
 .rows {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
 }
 
 .more {
@@ -401,7 +414,11 @@
 
   .groupHead {
     gap: 14px;
-    padding: 14px 18px 14px 12px;
+    padding: 10px 16px 10px 10px;
+  }
+
+  .picture {
+    width: 96px;
   }
 
   .groupCount {

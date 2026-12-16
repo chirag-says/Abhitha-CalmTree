@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AssessmentRow } from '@/components/assessments/AssessmentRow'
+import { AssessmentCard } from '@/components/assessments/AssessmentCard'
 import { ActionLine } from '@/components/result/ActionLine'
 import { DimensionBars } from '@/components/result/DimensionBars'
 import { ScoreDial } from '@/components/result/ScoreDial'
@@ -204,9 +204,9 @@ export default function SampleResultPage() {
                 <p className="t-body">{RESULT.related.note}</p>
               </div>
               <ul className={styles.rows}>
-                {RELATED.map((assessment, index) => (
+                {RELATED.map(assessment => (
                   <li key={assessment.slug}>
-                    <AssessmentRow assessment={assessment} index={index + 1} />
+                    <AssessmentCard assessment={assessment} />
                   </li>
                 ))}
               </ul>

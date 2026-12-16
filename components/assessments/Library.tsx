@@ -4,18 +4,18 @@ import { useDeferredValue, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { jumpTo } from '@/components/layout/SmoothScroll'
-import { AreaEmblem } from '@/components/ui/AreaEmblem'
+import { Illustration } from '@/components/ui/Illustration'
 import { AREAS, findArea, type Area, type AreaKey } from '@/lib/content/areas'
 import { ASSESSMENTS } from '@/lib/content/assessments'
 import { bouncy } from '@/lib/motion'
-import { AssessmentRow } from './AssessmentRow'
+import { AssessmentCard } from './AssessmentCard'
 import styles from './Library.module.css'
 
 type Price = 'all' | 'free' | 'paid'
 
 const PATH = '/assessments'
-/** Rows shown per area while every area is listed; the rest open with "Show all". */
-const PREVIEW = 5
+/** Cards shown per area while every area is listed (two rows of three); the rest open with "Show all". */
+const PREVIEW = 6
 const FREE_COUNT = ASSESSMENTS.filter(assessment => assessment.free).length
 
 // Labels and counts: CONTENT.md §3.11. The live site's links are `?free=true` and `?paid=true`.
@@ -25,12 +25,11 @@ const PRICES: readonly { key: Price; label: string; count: number }[] = [
   { key: 'paid', label: 'Paid Assessments', count: ASSESSMENTS.length - FREE_COUNT },
 ]
 
-/** Each area with its assessments, their number within the area and the text a search runs against. */
+/** Each area with its assessments and the text a search runs against. */
 const SHELVES = AREAS.map(area => ({
   area,
-  entries: ASSESSMENTS.filter(assessment => assessment.area === area.key).map((assessment, index) => ({
+  entries: ASSESSMENTS.filter(assessment => assessment.area === area.key).map(assessment => ({
     assessment,
-    number: index + 1,
     text: [assessment.name, assessment.tagline, assessment.description, area.name, area.fullName].join(' ').toLowerCase(),
   })),
 }))
@@ -239,7 +238,9 @@ function LibraryView({
                   transition={MOVE}
                 >
                   <header className={styles.groupHead}>
-                    <AreaEmblem area={key} size={96} className={styles.emblem} />
+                    <span className={styles.picture}>
+                      <Illustration name={key} sizes="(max-width: 809px) 96px, 168px" />
+                    </span>
                     <div className={styles.groupTitle}>
                       <h3 className="t-h3">{group.area.name}</h3>
                       {group.area.fullName !== group.area.name && <p className="t-small">{group.area.fullName}</p>}
@@ -250,7 +251,7 @@ function LibraryView({
                   </header>
                   <ul id={listId} className={styles.rows}>
                     <AnimatePresence initial={false} mode="popLayout">
-                      {rows.map(({ assessment, number }) => (
+                      {rows.map(({ assessment }) => (
                         <motion.li
                           key={assessment.slug}
                           layout="position"
@@ -259,7 +260,7 @@ function LibraryView({
                           exit={{ opacity: 0 }}
                           transition={MOVE}
                         >
-                          <AssessmentRow assessment={assessment} index={number} />
+                          <AssessmentCard assessment={assessment} />
                         </motion.li>
                       ))}
                     </AnimatePresence>

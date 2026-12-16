@@ -17,7 +17,7 @@ const CARDS: FreeCard[] = FREE.flatMap(({ slug, tint }) => {
   const assessment = ASSESSMENTS.find(item => item.slug === slug)
   if (!assessment) return []
   const area = AREA_BY_KEY[assessment.area]
-  return [{ slug, name: assessment.name, tagline: assessment.tagline, area: area.key, areaName: area.name, tint }]
+  return [{ slug, name: assessment.name, tagline: assessment.tagline, areaName: area.name, tint }]
 })
 
 /** The free-assessment band: a heading over three illustrated cards held like a hand of cards. */

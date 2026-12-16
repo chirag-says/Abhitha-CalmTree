@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { AssessmentRow } from '@/components/assessments/AssessmentRow'
+import { AssessmentCard } from '@/components/assessments/AssessmentCard'
 import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
+import { Illustration, sceneFor } from '@/components/ui/Illustration'
 import { Magnet } from '@/components/ui/Magnet'
 import { Notes, type Note } from '@/components/ui/Notes'
 import { Reveal } from '@/components/ui/Reveal'
@@ -36,7 +37,7 @@ const REASSURANCE: readonly Note[] = [
 ]
 
 /** Other assessments of the same area listed under the page. */
-const RELATED = 5
+const RELATED = 4
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -127,7 +128,7 @@ export default async function AssessmentPage({ params }: Props) {
 
             <Reveal on="load" from={{ y: 70, scale: 0.92 }} transition={bouncy(0.2, 1.2, 0.15)} className={styles.art} aria-hidden="true">
               <div className={styles.arch}>
-                <AreaEmblem area={area.key} size={300} fluid className={styles.emblem} />
+                <Illustration name={sceneFor(assessment.slug, area.key)} sizes="(max-width: 809px) 92vw, 380px" preload />
               </div>
             </Reveal>
           </div>
@@ -208,7 +209,7 @@ export default async function AssessmentPage({ params }: Props) {
           <ul className={styles.relatedList}>
             {related.map(item => (
               <li key={item.slug}>
-                <AssessmentRow assessment={item} index={siblings.indexOf(item) + 1} />
+                <AssessmentCard assessment={item} />
               </li>
             ))}
           </ul>

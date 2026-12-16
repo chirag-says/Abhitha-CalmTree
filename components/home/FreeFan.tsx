@@ -1,15 +1,15 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import Link from 'next/link'
 import { motion } from 'motion/react'
-import { AreaEmblem } from '@/components/ui/AreaEmblem'
-import type { AreaKey, Tint } from '@/lib/content/areas'
+import { Illustration, type IllustrationName } from '@/components/ui/Illustration'
+import { TintCard } from '@/components/ui/TintCard'
+import type { Tint } from '@/lib/content/areas'
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
 import { spring } from '@/lib/motion'
 import styles from './FreeAssessments.module.css'
 
-export type FreeCard = { slug: string; name: string; tagline: string; area: AreaKey; areaName: string; tint: Tint }
+export type FreeCard = { slug: IllustrationName; name: string; tagline: string; areaName: string; tint: Tint }
 
 const lift = spring(26, 260)
 
@@ -63,35 +63,22 @@ export function FreeFan({ cards }: { cards: readonly FreeCard[] }) {
               }}
               transition={lift}
             >
-              <Link
+              <TintCard
                 href={`/assessments/${card.slug}`}
-                className={`${styles.card} ${styles[card.tint]}`}
+                tint={card.tint}
+                title={card.name}
+                badge="Free"
+                text={card.tagline}
+                meta={card.areaName}
+                action="Start Free"
+                art={<Illustration name={card.slug} sizes="(max-width: 809px) 78vw, (max-width: 1199px) 30vw, 360px" />}
+                className={styles.card}
                 data-dimmed={(active !== null && !isActive) || undefined}
                 onPointerEnter={event => event.pointerType === 'mouse' && setActive(index)}
                 onPointerLeave={() => setActive(null)}
                 onFocus={() => setActive(index)}
                 onBlur={() => setActive(null)}
-              >
-                <span className={styles.top}>
-                  <span className={styles.free}>Free</span>
-                  <span className={styles.area}>{card.areaName}</span>
-                </span>
-                <span className={styles.art}>
-                  <AreaEmblem area={card.area} size={190} />
-                </span>
-                <span className={styles.text}>
-                  <span className={`t-h3 ${styles.name}`}>{card.name}</span>
-                  <span className={styles.question}>{card.tagline}</span>
-                </span>
-                <span className={styles.start}>
-                  Start Free
-                  <span className={styles.disc} aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M1.5 7h11M8 2.5 12.5 7 8 11.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </span>
-              </Link>
+              />
             </motion.div>
           </li>
         )
