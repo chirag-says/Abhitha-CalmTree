@@ -1,0 +1,38 @@
+.list {
+  border-left: 1px solid var(--ink-line);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 0 6px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  transition: color 0.25s var(--ease-out);
+}
+
+/* The current section is told by weight and colour; the gold bar is the accent on top of that. */
+.link[aria-current] {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.mark {
+  position: absolute;
+  left: -2px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--forest);
+  }
+}

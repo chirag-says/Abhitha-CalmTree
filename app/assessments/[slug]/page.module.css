@@ -1,0 +1,425 @@
+/* `--tint` is the area's colour, set on <main>. */
+
+/* ---- Opening: a panel in the area's tint, its emblem in a paper arch that hangs below the panel ---- */
+
+.hero {
+  padding-top: 104px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: end;
+  padding: 56px 72px 0;
+  border-radius: var(--r-panel);
+  background: var(--tint);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding-bottom: 72px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.back svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.area {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  margin-bottom: -12px;
+}
+
+.title {
+  font-size: clamp(40px, 5vw, 76px);
+}
+
+.tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.description {
+  max-width: 46ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.unlock {
+  display: grid;
+  gap: 12px;
+  max-width: 540px;
+  margin-top: 12px;
+  padding: 28px;
+  border-radius: var(--r-tile);
+  background: var(--paper);
+}
+
+.unlock h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The arch keeps one size and stands at the foot of the panel, hanging past it; a taller copy column (the paid page's
+   unlock block) leaves tint above it and never stretches it into an empty tower. */
+.art {
+  align-self: end;
+  justify-self: center;
+  display: grid;
+  width: min(100%, 380px);
+  margin-top: 72px;
+  margin-bottom: -64px;
+}
+
+.arch {
+  display: grid;
+  place-items: end center;
+  min-height: 440px;
+  padding-bottom: 36px;
+  border-radius: var(--r-arch);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(20, 48, 31, 0.06);
+}
+
+.emblem {
+  width: 300px;
+  height: 300px;
+}
+
+@media (hover: hover) {
+  .back:hover svg {
+    transform: translateX(-4px);
+  }
+
+  .area:hover,
+  .all:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ---- Three benefits as an index ---- */
+
+.benefits {
+  padding-top: 176px;
+  padding-bottom: 120px;
+}
+
+.benefit {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 5fr) minmax(0, 6fr);
+  align-items: baseline;
+  column-gap: 32px;
+  padding: 36px 0;
+  border-top: 1px solid var(--ink-line);
+}
+
+.benefit:last-child {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.benefitIndex {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--leaf);
+}
+
+/* ---- About: heading beside the facts ---- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.aboutHead {
+  margin-bottom: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 48px 32px;
+}
+
+.fact {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--forest-line);
+}
+
+.fact dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.figure {
+  font-family: var(--display);
+  font-size: clamp(64px, 7vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: 'SOFT' 60;
+  color: var(--on-forest);
+}
+
+.figure span {
+  font-style: italic;
+  font-size: 0.3em;
+  letter-spacing: -0.01em;
+}
+
+.gets {
+  grid-column: 1 / -1;
+}
+
+.gets ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 36px;
+}
+
+.gets li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--on-forest);
+}
+
+.gets svg {
+  flex: none;
+}
+
+/* ---- Reassurance ---- */
+
+.reassurance {
+  padding-block: 120px;
+}
+
+/* ---- Related: the area stays beside the list ---- */
+
+.related {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.relatedHead {
+  position: sticky;
+  top: 120px;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.relatedHead img {
+  margin-bottom: 8px;
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--leaf);
+}
+
+.relatedList {
+  border-top: 1px solid var(--ink-line);
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 96px;
+  padding-top: 32px;
+  border-top: 1px solid var(--ink-line);
+}
+
+@media (max-width: 1199.98px) {
+  .hero {
+    padding-top: 96px;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 32px;
+    padding: 40px 40px 0;
+  }
+
+  .copy {
+    padding-bottom: 56px;
+  }
+
+  .arch {
+    min-height: 340px;
+  }
+
+  .emblem {
+    width: 210px;
+    height: 210px;
+  }
+
+  .benefits {
+    padding-top: 152px;
+    padding-bottom: 96px;
+  }
+
+  .benefit {
+    grid-template-columns: 64px minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 24px;
+  }
+
+  .about,
+  .related {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .relatedHead {
+    position: static;
+  }
+
+  .reassurance {
+    padding-block: 96px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    padding-top: 112px;
+  }
+
+  /* One column; the emblem leaves its arch and stands on the panel's top edge, as it does in the library. */
+  .panel {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 20px 0;
+  }
+
+  .copy {
+    gap: 16px;
+    padding-bottom: 28px;
+  }
+
+  .area {
+    margin-top: 28px;
+  }
+
+  .art {
+    position: absolute;
+    top: -30px;
+    right: 14px;
+    width: auto;
+    margin: 0;
+  }
+
+  .arch {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .emblem {
+    width: 108px;
+    height: 108px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  /* The magnet wrapper and the buttons fill the column. */
+  .actions > span,
+  .actions a {
+    display: flex;
+    width: 100%;
+  }
+
+  .unlock {
+    padding: 20px;
+  }
+
+  .benefits {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .benefit {
+    grid-template-columns: 40px minmax(0, 1fr);
+    row-gap: 8px;
+    column-gap: 12px;
+    padding: 24px 0;
+  }
+
+  .benefit p {
+    grid-column: 2;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 36px 20px;
+  }
+
+  /* "minutes" sits under the figure in the narrow column. */
+  .figure span {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.2;
+  }
+
+  .gets ul {
+    flex-direction: column;
+  }
+
+  .reassurance {
+    padding-block: 64px;
+  }
+
+  .end {
+    margin-top: 56px;
+  }
+}

@@ -1,0 +1,104 @@
+/* Per stop: `--lit` (0 or 1) is whether the line has reached it, `--drawn` (0 to 1) is how much of the stretch to
+   the next stop is gold. Both default to 1, so the finished state is what shows without the scroll animation. */
+
+.line {
+  --label: 148px;
+  --gap: 28px;
+  --between: 56px;
+  display: grid;
+  gap: var(--between);
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--label) 16px minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+
+/* The stretch from this dot to the next: a hairline, with the gold part growing down it. */
+.stop:not(:last-child)::before,
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: calc(var(--label) + var(--gap) + 7px);
+  width: 2px;
+  height: calc(100% + var(--between));
+}
+
+.stop::before {
+  background: var(--ink-line);
+}
+
+.stop::after {
+  background: var(--gold);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: 50% 0;
+}
+
+.when {
+  padding-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-align: right;
+  color: var(--forest);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) calc(var(--lit, 1) * 100%), var(--paper-deep));
+  transform: scale(calc(0.7 + var(--lit, 1) * 0.3));
+}
+
+.text {
+  max-width: 34em;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@media (max-width: 809.98px) {
+  .line {
+    --between: 36px;
+  }
+
+  .stop {
+    grid-template-columns: 16px minmax(0, 1fr);
+    grid-template-areas:
+      'dot when'
+      '. text';
+    column-gap: 18px;
+    row-gap: 8px;
+  }
+
+  .stop:not(:last-child)::before,
+  .stop:not(:last-child)::after {
+    left: 7px;
+  }
+
+  .when {
+    grid-area: when;
+    padding-top: 2px;
+    text-align: left;
+  }
+
+  .dot {
+    grid-area: dot;
+  }
+
+  .text {
+    grid-area: text;
+    font-size: 17px;
+  }
+}

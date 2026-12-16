@@ -1,0 +1,70 @@
+.bars {
+  border-top: 1px solid var(--ink-line);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 44px;
+  align-items: center;
+  column-gap: 20px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+
+/* Quarter marks behind every bar, so nine equal bars still read as measurements. */
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent calc(25% - 1px), var(--ink-line) 0 25%, transparent 0) 0 0 / 100% 100%,
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--ink-line) 0 50%, transparent 0) 0 0 / 100% 100%,
+    linear-gradient(90deg, transparent calc(75% - 1px), var(--ink-line) 0 75%, transparent 0) 0 0 / 100% 100%,
+    var(--paper-deep);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--forest);
+  transform-origin: 0 50%;
+}
+
+.value {
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+
+@media (max-width: 809.98px) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name value'
+      'track track';
+    row-gap: 8px;
+    padding: 12px 0 16px;
+  }
+
+  .name {
+    grid-area: name;
+  }
+
+  .track {
+    grid-area: track;
+  }
+
+  .value {
+    grid-area: value;
+  }
+}
