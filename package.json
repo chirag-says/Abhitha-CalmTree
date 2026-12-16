@@ -1,5 +1,5 @@
 {
-  "name": "mindcare",
+  "name": "calmtree",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -11,8 +11,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "test": "playwright test",
-    "visual": "playwright test --project=visual"
+    "test": "playwright test"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
@@ -24,15 +23,13 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.0",
     "@types/node": "26.6.12",
-    "@types/pngjs": "6.0.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
-    "pixelmatch": "8.0.0",
-    "pngjs": "7.0.0",
     "typescript": "6.0.3"
   }
 }
