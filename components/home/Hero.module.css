@@ -1,0 +1,371 @@
+/* Sizes of the landscape follow the viewport width (the art is one picture cut into layers), so every offset
+   below is in vw with pixel floors for phones. */
+
+.hero {
+  --land: clamp(250px, 34vw, 560px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(100svh, 700px);
+  padding: 138px var(--gutter) calc(var(--land) * 0.52);
+  overflow: clip;
+}
+
+/* ---- Landscape ---- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 34%, #f9f0df 66%, #f7e7dc 100%);
+}
+
+.layer {
+  position: absolute;
+  bottom: 0;
+  will-change: transform;
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.far {
+  left: -2%;
+  right: -2%;
+  bottom: var(--far-bottom, -1vw);
+  height: max(29.4vw, 170px);
+}
+
+.far .band {
+  object-position: 62% 0;
+}
+
+.mid {
+  right: -1%;
+  bottom: var(--mid-bottom, -3vw);
+  width: var(--mid-width, 92vw);
+  max-width: 1512px;
+}
+
+.midArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tree {
+  left: clamp(-56px, 1.2vw, 44px);
+  bottom: var(--tree-bottom, 11vw);
+  width: var(--tree-width, clamp(230px, 26vw, 480px));
+}
+
+.treeArt {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+.sway {
+  transform-origin: 50% 100%;
+  animation: sway 9s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-0.5deg);
+  }
+  50% {
+    transform: rotate(0.6deg);
+  }
+}
+
+.meadow {
+  left: -3%;
+  right: -3%;
+  bottom: var(--meadow-bottom, -7vw);
+  height: max(20.4vw, 128px);
+}
+
+.meadow .band {
+  object-position: 0 0;
+}
+
+/* Blossom drifting off the tree. */
+.petal {
+  position: absolute;
+  top: 34%;
+  left: calc(22% + var(--i) * 11%);
+  width: 9px;
+  height: 7px;
+  border-radius: 80% 20% 70% 30%;
+  background: #f6a9bd;
+  opacity: 0;
+  animation: petal calc(7s + var(--i) * 1.3s) linear calc(2.6s + var(--i) * 1.7s) infinite;
+}
+
+@keyframes petal {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(60px + var(--i) * 14px), 46vh) rotate(420deg);
+  }
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.bird {
+  position: absolute;
+  width: clamp(26px, 3.4vw, 58px);
+  color: #3b3528;
+}
+
+.birdOne {
+  right: 12.5%;
+  top: 27%;
+}
+
+.birdTwo {
+  right: 8%;
+  top: 21%;
+  width: clamp(20px, 2.6vw, 44px);
+}
+
+.wing {
+  transform-origin: 50% 80%;
+  animation: flap 1.5s ease-in-out infinite;
+}
+
+.birdTwo .wing {
+  animation-duration: 1.8s;
+}
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+/* ---- Copy ---- */
+
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.title {
+  max-width: 10.4em;
+  font-size: clamp(44px, 6.3vw, 100px);
+}
+
+.word {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, filter;
+}
+
+.self {
+  position: relative;
+}
+
+.stroke {
+  position: absolute;
+  left: -2%;
+  bottom: -0.06em;
+  width: 100%;
+  height: 0.2em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--lime-deep);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  z-index: -1;
+}
+
+.lead {
+  max-width: 34em;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Sits over the hills, so it keeps a paper fill and a hairline ring. */
+.second {
+  box-shadow: 0 0 0 1.5px var(--ink-line);
+}
+
+/* The three ticks float over the hills on wide screens and sit in a row under the buttons on narrow ones. */
+.ticks {
+  display: contents;
+}
+
+.tick {
+  position: absolute;
+  z-index: 1;
+}
+
+.tick:nth-child(1) {
+  left: 28vw;
+  bottom: 14.5vw;
+}
+
+.tick:nth-child(2) {
+  right: 21vw;
+  bottom: 19vw;
+}
+
+.tick:nth-child(3) {
+  left: 53vw;
+  bottom: 5.5vw;
+}
+
+.float {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px 9px 10px;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px rgba(20, 48, 31, 0.08),
+    0 14px 28px -14px rgba(20, 48, 31, 0.45);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  white-space: nowrap;
+  animation: float calc(5s + var(--i) * 0.9s) ease-in-out calc(var(--i) * -1.4s) infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(calc(-2deg + var(--i) * 2deg));
+  }
+  50% {
+    transform: translateY(-9px) rotate(calc(-1deg + var(--i) * 1.5deg));
+  }
+}
+
+/* Nothing shows half-styled before the intro starts. Only when motion is allowed: otherwise all is visible at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-intro='pending'] :is([data-word], [data-fade], [data-cta], [data-tick], [data-art], [data-bird]) {
+    visibility: hidden;
+  }
+
+  .hero[data-intro='pending'] .scene {
+    clip-path: inset(20% 31% 9% 31% round 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal {
+    display: none;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .hero {
+    --far-bottom: 7vw;
+    --mid-bottom: max(5.2vw, 46px);
+    --mid-width: max(100.5vw, 640px);
+    --tree-bottom: max(11.4vw, 92px);
+    --tree-width: clamp(250px, 31vw, 560px);
+    --meadow-bottom: 0px;
+    padding-top: 124px;
+    padding-bottom: calc(var(--land) * 0.86);
+  }
+
+  .ticks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .tick {
+    position: static;
+  }
+
+  .float {
+    animation: none;
+    box-shadow: 0 0 0 1px rgba(20, 48, 31, 0.1);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero {
+    padding-top: 104px;
+    padding-bottom: 300px;
+    min-height: 0;
+  }
+
+  .copy {
+    gap: 18px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* The magnet wrapper and the buttons fill the column. */
+  .actions > div > span,
+  .actions a {
+    display: flex;
+    width: 100%;
+  }
+
+  .tree {
+    left: -64px;
+  }
+
+  /* Between the tree and the cypresses, clear of the headline. */
+  .birdOne {
+    top: auto;
+    right: 42%;
+    bottom: 214px;
+  }
+
+  .birdTwo {
+    top: auto;
+    right: 33%;
+    bottom: 240px;
+  }
+}

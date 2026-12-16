@@ -1,0 +1,70 @@
+.list {
+  border-top: 1px solid var(--ink-line);
+}
+
+.item {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.question {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  text-align: left;
+  font-family: var(--display);
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-line);
+  color: var(--forest);
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.item[data-open='true'] .icon {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+@media (hover: hover) {
+  .trigger:hover .icon {
+    border-color: var(--forest);
+  }
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.answer {
+  max-width: 62ch;
+  padding: 0 68px 28px 0;
+}
+
+@media (max-width: 809.98px) {
+  .trigger {
+    padding: 20px 0;
+  }
+
+  .answer {
+    padding-right: 0;
+  }
+}

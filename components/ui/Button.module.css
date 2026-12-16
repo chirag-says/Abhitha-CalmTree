@@ -2,35 +2,115 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 40px;
-  padding: 8px 24px;
-  border-radius: 1000px;
+  gap: 10px;
+  border-radius: var(--r-pill);
   font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.5em;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
 }
 
-.green {
+.sm {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.md {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.lg {
+  min-height: 64px;
+  padding: 0 34px;
+  font-size: 18px;
+}
+
+.withArrow.sm {
+  padding-right: 8px;
+}
+
+.withArrow.md {
+  padding-right: 10px;
+}
+
+.withArrow.lg {
+  padding-right: 12px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--btn-disc);
+  color: var(--btn-disc-ink);
+}
+
+.lg .arrow {
+  width: 40px;
+  height: 40px;
+}
+
+.forest {
+  background: var(--forest);
+  color: var(--on-forest);
+  --btn-disc: var(--lime);
+  --btn-disc-ink: var(--forest);
+}
+
+.lime {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--forest);
+  --btn-disc: var(--forest);
+  --btn-disc-ink: var(--lime);
 }
 
-.black {
-  background: #000;
-  color: var(--white);
-  box-shadow:
-    0 12px 15px 0 rgba(0, 0, 0, 0.15),
-    inset 0 0.301px 0.662px 0 rgba(255, 255, 255, 0.02),
-    inset 0 1.144px 2.517px 0 rgba(255, 255, 255, 0.07),
-    inset 0 5px 11px 0 rgba(255, 255, 255, 0.3);
+.paper {
+  background: var(--paper);
+  color: var(--forest);
+  --btn-disc: var(--forest);
+  --btn-disc-ink: var(--paper);
 }
 
-.white {
-  background: var(--white);
-  color: #000;
-  --edge: 1px solid rgba(0, 0, 0, 0.05);
+.outline {
+  border: 1.5px solid var(--ink-line);
+  color: var(--forest);
+  --btn-disc: var(--forest);
+  --btn-disc-ink: var(--paper);
+}
+
+.outlineOnForest {
+  border: 1.5px solid var(--forest-line);
+  color: var(--on-forest);
+  --btn-disc: var(--lime);
+  --btn-disc-ink: var(--forest);
+}
+
+@media (hover: hover) {
+  .forest:hover {
+    background: var(--forest-soft);
+  }
+
+  .lime:hover {
+    background: var(--lime-deep);
+  }
+
+  .outline:hover {
+    border-color: var(--forest);
+  }
+
+  .outlineOnForest:hover {
+    border-color: var(--lime);
+  }
 }

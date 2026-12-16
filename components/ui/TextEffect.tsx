@@ -14,13 +14,12 @@ type Preset = {
   amount: number
 }
 
-// The three text effects the original uses (docs/audit/html-css.md §5c).
 export const TEXT_EFFECTS = {
-  /** Section headings: each word fades up out of a 3px blur when half the heading is visible. */
+  /** Section headings: each word fades up out of a blur when half the heading is visible. */
   headingBlur: {
-    from: { opacity: 0.001, y: 10, filter: 'blur(3px)' },
-    transition: { type: 'spring', bounce: 0, duration: 0.7 },
-    stagger: 0.075,
+    from: { opacity: 0.001, y: 14, filter: 'blur(8px)' },
+    transition: { type: 'spring', bounce: 0, duration: 0.9 },
+    stagger: 0.06,
     startDelay: 0,
     trigger: 'view',
     amount: 0.5,
@@ -45,9 +44,12 @@ export const TEXT_EFFECTS = {
   },
 } satisfies Record<string, Preset>
 
+/** A word written `*like this*` is set in the display italic (`.t-em`); trailing punctuation stays upright-attached. */
+const EMPHASIS = /^\*(.+)\*([.,!?]?)$/
+
 /**
  * Splits text into words (or explicit lines) and animates each token in sequence.
- * `text` uses `\n` for the original's hard line breaks; with `by="line"` each line is one token.
+ * `text` uses `\n` for hard line breaks; with `by="line"` each line is one token.
  */
 export function TextEffect({
   as: Tag = 'p',
@@ -69,25 +71,29 @@ export function TextEffect({
     preset.trigger === 'view'
       ? { initial: 'hidden', whileInView: 'shown', viewport: { once: true, amount: preset.amount } }
       : { initial: 'hidden', animate: 'shown' }
-  const token = (content: string, index: number) => (
-    <motion.span
-      key={index}
-      style={{ display: 'inline-block' }}
-      variants={{
-        hidden: preset.from,
-        shown: { ...shown, transition: { ...preset.transition, delay: preset.startDelay + index * preset.stagger } },
-      }}
-    >
-      {content}
-    </motion.span>
-  )
+  const token = (content: string, index: number) => {
+    const emphasised = EMPHASIS.exec(content)
+    return (
+      <motion.span
+        key={index}
+        className={emphasised ? 't-em' : undefined}
+        style={{ display: 'inline-block' }}
+        variants={{
+          hidden: preset.from,
+          shown: { ...shown, transition: { ...preset.transition, delay: preset.startDelay + index * preset.stagger } },
+        }}
+      >
+        {emphasised ? `${emphasised[1]}${emphasised[2]}` : content}
+      </motion.span>
+    )
+  }
 
   let index = 0
   const MotionTag = motion[Tag]
   return (
     <MotionTag className={className} {...container}>
       {/* Read as one sentence: aria-label is ignored on <p>, so the full text sits in a hidden span instead. */}
-      <span className="visually-hidden">{text.replace(/\n/g, ' ')}</span>
+      <span className="visually-hidden">{text.replace(/\n/g, ' ').replace(/\*/g, '')}</span>
       {lines.map((line, li) => (
         <span key={li} aria-hidden="true">
           {by === 'line'

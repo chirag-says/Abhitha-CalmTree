@@ -1,33 +1,45 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import styles from './Logo.module.css'
 
-// The original's Logo component is 3.1579:1 and fits the 340×80 mark inside it, so the image runs slightly wider
-// than the box its parent reserves (107.4 in a 106 slot in the nav, 151.6 in 150 in the footer).
-const LOGO_ASPECT = 3.1578947368421053
+/** The tree mark: a round canopy of three overlapping leaves on a short trunk. Drawn in code so it takes any colour. */
+export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 29.500V20" stroke="var(--logo-trunk, var(--forest))" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="16" cy="11.500" r="8.500" fill="var(--logo-canopy, var(--lime))" />
+      <circle cx="9.500" cy="16" r="5.500" fill="var(--logo-canopy, var(--lime))" />
+      <circle cx="22.500" cy="16" r="5.500" fill="var(--logo-canopy, var(--lime))" />
+      <path
+        d="M16 22.500V14.500M16 20l-4.200-3.600M16 17.600l3.800-3.200"
+        stroke="var(--logo-vein, var(--forest))"
+        strokeWidth="1.800"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
-/** The white MindCare mark, linked home. */
+/** Mark and wordmark, linked home. `tone` sets the colours for the surface it sits on. */
 export function Logo({
-  width,
-  height,
+  tone = 'forest',
   className,
   onClick,
 }: {
-  width: number
-  height: number
+  /** `forest`: on a dark surface. `paper`: on a light one. */
+  tone?: 'forest' | 'paper'
   className?: string
   onClick?: () => void
 }) {
-  const imageWidth = height * LOGO_ASPECT
   return (
-    <Link href="/" className={className} onClick={onClick} aria-label="MindCare home" style={{ display: 'block', width, height }}>
-      <Image
-        src="/images/logo.svg"
-        alt=""
-        width={Math.round(imageWidth)}
-        height={height}
-        priority
-        style={{ objectFit: 'contain', width: imageWidth, height, maxWidth: 'none' }}
-      />
+    <Link
+      href="/"
+      className={[styles.logo, styles[tone], className].filter(Boolean).join(' ')}
+      onClick={onClick}
+      aria-label="Calmtree home"
+    >
+      <LogoMark />
+      <span className={styles.word}>Calmtree</span>
     </Link>
   )
 }

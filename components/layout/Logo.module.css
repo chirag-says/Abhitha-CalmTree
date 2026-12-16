@@ -1,0 +1,30 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.word {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'SOFT' 100;
+}
+
+/* On a dark surface the trunk takes the canopy colour so it shows below the leaves. */
+.forest {
+  color: var(--on-forest);
+  --logo-canopy: var(--lime);
+  --logo-trunk: var(--lime);
+  --logo-vein: var(--forest);
+}
+
+.paper {
+  color: var(--forest);
+  --logo-canopy: var(--lime-deep);
+  --logo-trunk: var(--forest);
+  --logo-vein: var(--forest);
+}

@@ -1,0 +1,45 @@
+.section {
+  position: relative;
+  padding-block: var(--section);
+}
+
+.flush {
+  padding-top: 0;
+}
+
+.deep {
+  background: var(--paper-deep);
+}
+
+.forest {
+  border-radius: var(--r-panel);
+  margin-inline: calc(var(--gutter) / 2);
+}
+
+.head {
+  display: grid;
+  gap: 20px;
+  max-width: 780px;
+  margin-bottom: 64px;
+}
+
+.center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lead {
+  max-width: 58ch;
+}
+
+@media (max-width: 809.98px) {
+  .head {
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .forest {
+    margin-inline: 8px;
+  }
+}
