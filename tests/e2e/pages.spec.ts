@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { ASSESSMENTS, PRICE } from '../../lib/content/assessments'
 import { visit } from './helpers'
 
 const APP = 'https://www.calmtree.in'
@@ -112,6 +113,20 @@ test.describe('assessment library', () => {
     await visit(page,'/assessments?category=gen-z')
     await expect(found(page)).toHaveText('10 of 100 assessments')
     await expect(page.getByRole('button', { name: /Gen Z & Digital Life/ })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('every one of the hundred assessments has its own picture, and a row shows it with its price', async ({ page }) => {
+    for (const { slug } of ASSESSMENTS) {
+      const response = await page.request.get(`/art/assessments/${slug}.webp`)
+      expect(response.status(), slug).toBe(200)
+    }
+    await visit(page, '/assessments?free=true')
+    const burnout = page.getByRole('link', { name: /Burnout Risk Check/ })
+    await expect(burnout).toContainText('Free')
+    await expect(burnout.locator('img')).toHaveJSProperty('complete', true)
+    expect(await burnout.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+    await visit(page, '/assessments?category=emotional-strength')
+    await expect(page.getByRole('link', { name: /Stress Level Check/ })).toContainText(PRICE.single)
   })
 
   test('searching ignores capitals and stray spaces, and a search with no match offers a way back', async ({ page }) => {

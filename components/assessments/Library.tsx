@@ -8,7 +8,7 @@ import { Illustration } from '@/components/ui/Illustration'
 import { AREAS, findArea, type Area, type AreaKey } from '@/lib/content/areas'
 import { ASSESSMENTS } from '@/lib/content/assessments'
 import { bouncy } from '@/lib/motion'
-import { AssessmentCard } from './AssessmentCard'
+import { AssessmentRow, assessmentListClass } from './AssessmentRow'
 import styles from './Library.module.css'
 
 type Price = 'all' | 'free' | 'paid'
@@ -249,7 +249,7 @@ function LibraryView({
                       {group.items.length === group.total ? group.total : `${group.items.length} of ${group.total}`} assessments
                     </p>
                   </header>
-                  <ul id={listId} className={styles.rows}>
+                  <ul id={listId} className={`${assessmentListClass} ${styles.rows}`}>
                     <AnimatePresence initial={false} mode="popLayout">
                       {rows.map(({ assessment }) => (
                         <motion.li
@@ -260,7 +260,7 @@ function LibraryView({
                           exit={{ opacity: 0 }}
                           transition={MOVE}
                         >
-                          <AssessmentCard assessment={assessment} />
+                          <AssessmentRow assessment={assessment} />
                         </motion.li>
                       ))}
                     </AnimatePresence>

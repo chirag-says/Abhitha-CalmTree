@@ -2,6 +2,7 @@ import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { AREA_BY_KEY, type AreaKey } from '@/lib/content/areas'
+import { PRICE } from '@/lib/content/assessments'
 import { EASE_OUT_QUINT, tween } from '@/lib/motion'
 import styles from './Plans.module.css'
 
@@ -22,7 +23,7 @@ const PLANS = [
     key: 'single',
     title: 'Single Assessment',
     text: 'Choose any assessment from our library of 100.',
-    price: '₹299',
+    price: PRICE.single,
     tax: 'GST extra',
     points: ['One assessment of your choice', 'Personal insights and next steps'],
     cta: 'Buy Assessment',
@@ -32,7 +33,7 @@ const PLANS = [
     key: 'bundle',
     title: 'Category Bundle',
     text: 'Get all 9–11 assessments in a category (e.g., Relationships, Workplace, Leadership).',
-    price: '₹1,999',
+    price: PRICE.bundle,
     tax: 'GST extra',
     points: ['One full assessment category', 'Approx. 9–11 assessments'],
     cta: 'Buy Category',

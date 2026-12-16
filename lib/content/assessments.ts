@@ -13,6 +13,9 @@ export type Assessment = {
   free: boolean
 }
 
+/** calmtree.in /pricing (CONTENT.md §3.6): one paid assessment, and every assessment in one area. GST extra on both. */
+export const PRICE = { single: '₹299', bundle: '₹1,999' } as const
+
 export const ASSESSMENTS: readonly Assessment[] = [
   // Emotional Strength (10)
   {

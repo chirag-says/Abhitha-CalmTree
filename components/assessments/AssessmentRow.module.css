@@ -1,0 +1,165 @@
+/* The list the rows sit in: two across where there is room, one on a phone. */
+.list {
+  display: grid;
+  /* 470px keeps a name on one or two lines beside its picture and price. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr));
+  align-items: start;
+  gap: 36px 48px;
+}
+
+/* `--tint` is the assessment's area colour, from the component's inline style. */
+.row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  border-radius: 24px;
+  color: var(--forest);
+}
+
+/* The picture sits in a paper-ringed oval, lifted a little off the page. */
+.picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 150 / 96;
+  border: 3px solid var(--paper);
+  border-radius: var(--r-pill);
+  background: var(--tint);
+  box-shadow: 0 6px 18px rgba(20, 48, 31, 0.12);
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s var(--ease-out);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: auto minmax(20px, 1fr) auto;
+  grid-template-areas:
+    'name rule price'
+    'tagline tagline tagline'
+    'pills pills pills';
+  align-items: center;
+  gap: 6px 14px;
+  min-width: 0;
+}
+
+.name {
+  grid-area: name;
+  font-family: var(--display);
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'SOFT' 60;
+}
+
+/* The rule runs from the name to the price; it darkens on hover. */
+.rule {
+  grid-area: rule;
+  height: 1px;
+  background: color-mix(in srgb, var(--forest), transparent 82%);
+  transition: background-color 0.4s var(--ease-out);
+}
+
+.price {
+  grid-area: price;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 18px;
+  font-variation-settings: 'SOFT' 60;
+}
+
+.free {
+  font-style: italic;
+}
+
+.tagline {
+  grid-area: tagline;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pills {
+  grid-area: pills;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.pill {
+  padding: 3px 11px;
+  border: 1px solid color-mix(in srgb, var(--forest), transparent 80%);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.tinted {
+  border-color: color-mix(in srgb, var(--tint), var(--forest) 16%);
+  background: var(--tint);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .row:hover .picture img {
+    scale: 1.07;
+  }
+
+  .row:hover .rule {
+    background: var(--forest);
+  }
+}
+
+@media (max-width: 809.98px) {
+  .row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  }
+
+  .pills {
+    gap: 6px;
+  }
+
+  .pill {
+    padding: 2px 9px;
+    font-size: 11px;
+  }
+
+  /* The name gets the whole width; the price closes the pills line. */
+  .body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name name'
+      'tagline tagline'
+      'pills price';
+    column-gap: 10px;
+  }
+
+  .rule {
+    display: none;
+  }
+
+  .name {
+    font-size: 19px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { AssessmentCard } from '@/components/assessments/AssessmentCard'
+import { AssessmentRow, assessmentListClass } from '@/components/assessments/AssessmentRow'
 import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
 import { Illustration, sceneFor } from '@/components/ui/Illustration'
@@ -11,7 +11,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section, SectionHead } from '@/components/ui/Section'
 import { TextEffect } from '@/components/ui/TextEffect'
 import { AREA_BY_KEY, areaHref } from '@/lib/content/areas'
-import { ASSESSMENTS } from '@/lib/content/assessments'
+import { ASSESSMENTS, PRICE } from '@/lib/content/assessments'
 import { bouncy } from '@/lib/motion'
 import { app } from '@/lib/site'
 import styles from './page.module.css'
@@ -111,7 +111,7 @@ export default async function AssessmentPage({ params }: Props) {
                     Unlock this assessment
                   </h2>
                   <p className="t-body">
-                    ₹299 + GST for this one, or ₹1,999 + GST for every assessment in its area, for 12 months. Sign in
+                    {PRICE.single} + GST for this one, or {PRICE.bundle} + GST for every assessment in its area, for 12 months. Sign in
                     first, so your result has somewhere to live.
                   </p>
                   <div className={styles.actions}>
@@ -206,10 +206,10 @@ export default async function AssessmentPage({ params }: Props) {
               All {siblings.length} in {area.name}
             </Link>
           </div>
-          <ul className={styles.relatedList}>
+          <ul className={assessmentListClass}>
             {related.map(item => (
               <li key={item.slug}>
-                <AssessmentCard assessment={item} />
+                <AssessmentRow assessment={item} />
               </li>
             ))}
           </ul>

@@ -402,11 +402,8 @@
   margin-bottom: 28px;
 }
 
-/* Three cards per list: auto-fit lets them share the width instead of leaving an empty fourth track. */
 .rows {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  border-top: 1px solid var(--ink-line);
 }
 
 .read {
