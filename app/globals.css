@@ -268,6 +268,39 @@ button {
   font-weight: 400;
 }
 
+/* The stand-in next/font generates for Fraunces (Times New Roman at 115.45%) fits the upright cut, but the italic cut
+   is narrower: measured on this site's headings, Fraunces italic is 1.05 to 1.14 times Times italic at phone sizes.
+   Without an italic stand-in a heading with an emphasised word wrapped onto an extra line until the font arrived, and
+   the page jumped when it did (layout shift 0.197 on /assessments at 390px on a slow connection). */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  size-adjust: 108%;
+  ascent-override: 90.56%;
+  descent-override: 23.61%;
+  line-gap-override: 0%;
+}
+
+/* A page's main heading arrives word by word (TextEffect `headingMount`). In CSS so it starts with the first paint
+   and never waits for the script; `--n` is the word's position. */
+.word-in {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-in {
+    animation: word-in 0.6s var(--ease-out) calc(0.1s + var(--n) * 0.05s) backwards;
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0.001;
+    translate: 0 7px;
+  }
+}
+
 .on-forest {
   background: var(--forest);
   color: var(--on-forest);

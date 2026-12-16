@@ -57,7 +57,7 @@ export default function ApproachPage() {
         eyebrow="Our Approach"
         title="A Human-Centred, *Evidence-Informed* Approach"
         lead={LEAD}
-        art={<Scene className={styles.panorama} frame={1240} priority birds />}
+        art={<Scene className={styles.panorama} frame={1240} preload birds />}
       />
 
       <section className={styles.pillars}>

@@ -31,7 +31,7 @@ const BUNDLES: readonly AreaKey[] = ['emotional-strength', 'self-awareness', 'wo
 
 export default function AssessmentsPage() {
   return (
-    <main id="main">
+    <main id="main" className={styles.page}>
       <PageHero
         eyebrow="Individuals"
         title="Assessment *Library*"

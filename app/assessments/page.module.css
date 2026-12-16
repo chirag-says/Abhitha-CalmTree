@@ -161,6 +161,12 @@
 }
 
 @media (max-width: 809.98px) {
+  /* "Assessment Library" is as wide as a 390px phone's column, give or take the font: it sat on one line in Fraunces
+     and on two in the stand-in face, so the page jumped when the font arrived. On a phone it always takes two. */
+  .page h1 {
+    max-width: 7em;
+  }
+
   .figure {
     padding: 0 0 0 14px;
   }

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Page not found' }
 export default function NotFound() {
   return (
     <main id="main" className={styles.page}>
-      <Scene className={styles.scene} frame={1440} priority birds />
+      <Scene className={styles.scene} frame={1440} preload birds />
       <div className={`container ${styles.copy}`}>
         <Reveal as="p" className={styles.code} on="load" from={{ opacity: 0, y: 40 }} transition={tween(1.1, EASE_OUT_QUINT, 0.1)}>
           404

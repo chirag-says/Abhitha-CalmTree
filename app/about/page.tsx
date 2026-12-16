@@ -105,7 +105,7 @@ export default function AboutPage() {
           eyebrow="About Calmtree"
           title="A Platform for Self-Understanding, Growth and *Healthier* *Workplaces.*"
           lead={LEAD}
-          art={<Scene className={styles.arch} frame={460} priority birds />}
+          art={<Scene className={styles.arch} frame={460} preload birds />}
         >
           <Magnet>
             <Button href={SIGNUP_HREF} arrow>

@@ -37,7 +37,7 @@ export default async function ContactPage({
           <div className={styles.post} aria-hidden="true">
             <div className={styles.under} />
             <div className={styles.card}>
-              <Scene className={styles.view} frame={300} priority birds />
+              <Scene className={styles.view} frame={300} preload birds />
               <div className={styles.back}>
                 <div className={styles.stamp}>
                   <svg viewBox="0 0 14 14" fill="none">

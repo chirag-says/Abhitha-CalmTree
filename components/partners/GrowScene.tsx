@@ -51,16 +51,16 @@ export function GrowScene() {
         <style>{`[data-intro] [data-art]{visibility:visible!important}`}</style>
       </noscript>
       <div className={`${styles.layer} ${styles.far}`} data-depth="far">
-        <Image src={far} alt="" data-art="far" sizes="(max-width: 1320px) 100vw, 1240px" priority className={styles.band} />
+        <Image src={far} alt="" data-art="far" sizes="(max-width: 1320px) 100vw, 1240px" preload className={styles.band} />
       </div>
       <div className={`${styles.layer} ${styles.mid}`} data-depth="mid">
-        <Image src={mid} alt="" data-art="mid" sizes="(max-width: 809px) 170vw, 1140px" priority className={styles.fit} />
+        <Image src={mid} alt="" data-art="mid" sizes="(max-width: 809px) 170vw, 1140px" preload className={styles.fit} />
       </div>
       <div className={`${styles.layer} ${styles.tree}`} data-depth="tree">
-        <Image src={tree} alt="" data-art="tree" sizes="(max-width: 809px) 50vw, 300px" priority className={styles.fit} />
+        <Image src={tree} alt="" data-art="tree" sizes="(max-width: 809px) 50vw, 300px" preload className={styles.fit} />
       </div>
       <div className={`${styles.layer} ${styles.meadow}`}>
-        <Image src={meadow} alt="" data-art="meadow" sizes="(max-width: 1320px) 100vw, 1240px" priority className={styles.band} />
+        <Image src={meadow} alt="" data-art="meadow" sizes="(max-width: 1320px) 100vw, 1240px" preload className={styles.band} />
       </div>
     </div>
   )

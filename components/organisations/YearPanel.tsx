@@ -35,7 +35,7 @@ export function YearPanel() {
             />
           ))}
         </svg>
-        <Image src={tree} alt="" sizes="(max-width: 809px) 150px, 220px" priority className={styles.tree} />
+        <Image src={tree} alt="" sizes="(max-width: 809px) 150px, 220px" preload className={styles.tree} />
       </div>
 
       <ol className={styles.stops}>

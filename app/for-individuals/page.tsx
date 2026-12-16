@@ -32,7 +32,7 @@ export default function ForIndividualsPage() {
             <p className={`t-lead ${styles.heroLead}`}>{LEAD}</p>
           </div>
           <div className={styles.heroArt}>
-            <Scene className={styles.arch} frame={420} priority birds />
+            <Scene className={styles.arch} frame={420} preload birds />
             <ul className={styles.benefits}>
               {BENEFITS.map((benefit, index) => (
                 <Reveal

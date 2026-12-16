@@ -16,22 +16,27 @@ const PETALS = [0, 1, 2, 3, 4]
 export function Scene({
   className,
   frame,
-  priority = false,
+  preload = false,
   birds = false,
 }: {
   /** The frame's shape. Optional only because a CSS-module class is typed `string | undefined`. */
   className?: string
   /** Widest the frame gets, in px; picks the image candidates. */
   frame: number
-  priority?: boolean
+  /** For a scene in the first view: its pictures are fetched ahead of the rest of the page. */
+  preload?: boolean
   birds?: boolean
 }) {
-  // The layers are drawn wider than the frame and cropped by it.
-  const wide = `${Math.round(frame * 2.2)}px`
+  // The layers are drawn 2.2 times wider than the frame and cropped by it. On a phone the candidates are capped per
+  // layer: the hills are soft and take a small picture, the meadow has grass in it, the tree is the sharp subject.
+  // The caps are chosen for the candidate they select at 2x and 3x screens (640w/828w for 276px, 750w/1080w for 360px),
+  // which takes a first-view scene from 498 kB to about 180 kB on a phone.
+  const sized = (px: number, phoneCap: number) => `(max-width: 809px) ${Math.min(px, phoneCap)}px, ${px}px`
+  const wide = Math.round(frame * 2.2)
   return (
     <div className={[styles.scene, className].filter(Boolean).join(' ')} aria-hidden="true">
       <div className={`${styles.layer} ${styles.far}`}>
-        <Image src={far} alt="" sizes={wide} priority={priority} />
+        <Image src={far} alt="" sizes={sized(wide, 276)} preload={preload} />
       </div>
       {birds && (
         <svg className={styles.birds} viewBox="0 0 120 60" fill="currentColor">
@@ -40,18 +45,18 @@ export function Scene({
         </svg>
       )}
       <div className={`${styles.layer} ${styles.mid}`}>
-        <Image src={mid} alt="" sizes={wide} priority={priority} />
+        <Image src={mid} alt="" sizes={sized(wide, 276)} preload={preload} />
       </div>
       <div className={`${styles.layer} ${styles.tree}`}>
         <div className={styles.sway}>
-          <Image src={tree} alt="" sizes={`${frame}px`} priority={priority} />
+          <Image src={tree} alt="" sizes={sized(frame, 276)} preload={preload} />
         </div>
         {PETALS.map(index => (
           <i key={index} className={styles.petal} style={{ '--i': index } as React.CSSProperties} />
         ))}
       </div>
       <div className={`${styles.layer} ${styles.meadow}`}>
-        <Image src={meadow} alt="" sizes={wide} priority={priority} />
+        <Image src={meadow} alt="" sizes={sized(wide, 360)} preload={preload} />
       </div>
     </div>
   )

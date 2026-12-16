@@ -105,18 +105,31 @@ export function SignalsBrowser({ signals, initialTopic }: { signals: readonly Si
             Featured Reads
           </h2>
           <div className={styles.features}>
-            {featured.map(signal => (
+            {featured.map((signal, index) => (
               <article key={signal.slug} className={styles.feature}>
                 {signal.image && (
                   // The frame is what is watched: a box clipped to nothing never counts as in view.
-                  <motion.div className={styles.featureArt} initial="covered" whileInView="shown" viewport={{ once: true, amount: 0.2 }}>
+                  // The first picture can be on screen when the page opens (it is on a phone), so it is preloaded and
+                  // shown at once; the wipe is for the ones a reader scrolls to.
+                  <motion.div
+                    className={styles.featureArt}
+                    initial={index === 0 ? false : 'covered'}
+                    whileInView="shown"
+                    viewport={{ once: true, amount: 0.2 }}
+                  >
                     <motion.div
                       className={styles.featureWipe}
                       variants={{ covered: { clipPath: 'inset(0% 0% 100% 0%)' }, shown: { clipPath: 'inset(0% 0% 0% 0%)' } }}
                       transition={tween(1.1, EASE_OUT_QUINT)}
                     >
                       {/* The picture's only alt text in the feed is the title, which is printed beside it. */}
-                      <Image src={signal.image.src} alt="" fill sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 700px" />
+                      <Image
+                        src={signal.image.src}
+                        alt=""
+                        fill
+                        sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 700px"
+                        preload={index === 0}
+                      />
                     </motion.div>
                   </motion.div>
                 )}
