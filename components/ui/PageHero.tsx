@@ -25,6 +25,7 @@ export function PageHero({
   image,
   focus,
   strip,
+  stack = false,
   children,
 }: {
   /** The small label over the heading. `cover` has none: its heading and picture name the page (Chirag, 2026-12-17). */
@@ -39,12 +40,14 @@ export function PageHero({
   focus?: string
   /** `cover`: short points along the foot. */
   strip?: readonly string[]
+  /** `cover`: heading, lead and buttons in one column on the left at every width, none on the right (Partners). */
+  stack?: boolean
   /** Buttons, chips or figures under the lead. */
   children?: React.ReactNode
 }) {
   if (layout === 'cover') {
     return (
-      <section className={`on-forest ${styles.cover} ${title.length > LONG_TITLE ? styles.coverLong : ''}`}>
+      <section className={`on-forest ${styles.cover} ${title.length > LONG_TITLE ? styles.coverLong : ''} ${stack ? styles.coverStack : ''}`}>
         {image && (
           <HeldMedia className={styles.media}>
             <Image src={image} alt="" fill preload sizes="100vw" className={styles.image} style={{ objectPosition: focus }} />
@@ -58,7 +61,7 @@ export function PageHero({
         </div>
         {strip && (
           <div className={styles.strip}>
-            <ul className={`container ${styles.points}`}>
+            <ul className={`container ${styles.points}`} style={{ '--points': strip.length } as React.CSSProperties}>
               {strip.map(point => (
                 <li key={point} className={styles.point}>
                   <span className={styles.pointIcon} aria-hidden="true">

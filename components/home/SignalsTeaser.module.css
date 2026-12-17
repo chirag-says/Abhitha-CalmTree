@@ -23,7 +23,6 @@
 }
 
 .rows {
-  position: relative;
   border-top: 1px solid var(--ink-line);
 }
 
@@ -58,7 +57,7 @@
   transition: background-color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
 }
 
-/* Capped so a long headline wraps before the place where the hover picture appears. */
+/* Capped to a reading measure, so a long headline wraps instead of running to the reading time. */
 .words {
   display: grid;
   gap: 4px;
@@ -98,43 +97,6 @@
   transition: transform 0.5s var(--ease-out);
 }
 
-/* The in-row picture is for touch screens; with a mouse the floating preview takes over. */
-.thumb {
-  display: none;
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-}
-
-.thumb img,
-.previewImage {
-  object-fit: cover;
-}
-
-.preview {
-  position: absolute;
-  top: -105px;
-  right: 104px;
-  z-index: 2;
-  width: 280px;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--r-tile);
-  overflow: hidden;
-  background: var(--paper-deep);
-  box-shadow: 0 30px 60px -30px rgba(20, 48, 31, 0.5);
-  pointer-events: none;
-  opacity: 0;
-}
-
-.previewImage {
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-out);
-}
-
-.previewImage[data-on] {
-  opacity: 1;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .link:hover .words {
     transform: translateX(18px);
@@ -147,45 +109,6 @@
 
   .link:hover .meta svg {
     transform: translate(3px, -3px);
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .preview {
-    display: none;
-  }
-
-  .link {
-    grid-template-columns: 56px minmax(0, 1fr) 120px;
-    grid-template-areas:
-      'number chip thumb'
-      'number words thumb'
-      'number meta thumb';
-    gap: 10px 24px;
-    align-items: start;
-  }
-
-  .number {
-    grid-area: number;
-  }
-
-  .topicChip {
-    grid-area: chip;
-  }
-
-  .words {
-    grid-area: words;
-  }
-
-  .meta {
-    grid-area: meta;
-  }
-
-  .thumb {
-    grid-area: thumb;
-    display: block;
-    width: 120px;
-    aspect-ratio: 1;
   }
 }
 
@@ -222,42 +145,14 @@
 }
 
 @media (max-width: 809.98px) {
-  .link,
-  .link:hover {
-    grid-template-columns: minmax(0, 1fr) 84px;
-    grid-template-areas:
-      'chip thumb'
-      'words thumb'
-      'meta meta';
-    gap: 10px 16px;
+  /* One column: topic, headline, reading time. */
+  .link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
     align-items: start;
-    padding-block: 18px;
   }
 
   .number {
-    display: none;
-  }
-
-  .topicChip {
-    grid-area: chip;
-  }
-
-  .words {
-    grid-area: words;
-  }
-
-  .meta {
-    grid-area: meta;
-  }
-
-  .thumb {
-    grid-area: thumb;
-    display: block;
-    width: 84px;
-    aspect-ratio: 1;
-  }
-
-  .preview {
     display: none;
   }
 

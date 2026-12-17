@@ -1,17 +1,18 @@
 /* `--tint` is the area's colour, set on <main>. */
 
-/* ---- Opening: a panel in the area's tint, its emblem in a paper arch that hangs below the panel ---- */
+/* ---- Opening: a panel in the area's tint with the scene in a paper arch inside it. The whole panel, picture and
+   start button included, fits the first screen of a 1440 × 900 desktop (Chirag, 2026-12-17). ---- */
 
 .hero {
-  padding-top: 104px;
+  padding-top: 96px;
 }
 
 .panel {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 48px;
-  align-items: end;
-  padding: 56px 72px 0;
+  align-items: center;
+  padding: 36px 56px;
   border-radius: var(--r-panel);
   background: var(--tint);
 }
@@ -19,8 +20,7 @@
 .copy {
   display: grid;
   justify-items: start;
-  gap: 20px;
-  padding-bottom: 72px;
+  gap: 14px;
 }
 
 .back {
@@ -41,18 +41,19 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 16px;
   margin-bottom: -12px;
 }
 
+/* 40px floor: at 36px a phone heading such as "Burnout Risk Check" took one line in Fraunces and two in the stand-in
+   face, so the page jumped when the font arrived (site.spec.ts, slow connection). */
 .title {
-  font-size: clamp(40px, 5vw, 76px);
+  font-size: clamp(40px, 4.2vw, 62px);
 }
 
 .tagline {
   font-family: var(--display);
   font-style: italic;
-  font-size: clamp(24px, 2.5vw, 34px);
+  font-size: clamp(20px, 2vw, 28px);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--forest);
@@ -94,15 +95,15 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .unlock {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   max-width: 540px;
-  margin-top: 12px;
-  padding: 28px;
+  margin-top: 6px;
+  padding: 20px 24px;
   border-radius: var(--r-tile);
   background: var(--paper);
 }
@@ -113,20 +114,16 @@
   gap: 10px;
 }
 
-/* The arch keeps one size and stands at the foot of the panel, hanging past it; a taller copy column (the paid page's
-   unlock block) leaves tint above it and never stretches it into an empty tower. */
+/* The arch keeps one size, centred beside the copy and inside the panel. */
 .art {
-  align-self: end;
   justify-self: center;
   display: grid;
-  width: min(100%, 380px);
-  margin-top: 72px;
-  margin-bottom: -64px;
+  width: min(100%, 340px);
 }
 
 /* The area's scene seen through an arched window: the picture is cropped to the arch, its people near the middle. */
 .arch {
-  height: 440px;
+  height: 400px;
   overflow: hidden;
   border: 6px solid var(--paper);
   border-radius: var(--r-arch);
@@ -153,13 +150,14 @@
   }
 }
 
-/* ---- Related: the area stays beside the list. The section's top padding clears the arch hanging below the panel. ---- */
+/* ---- Related: the area stays beside the list, a short step under the panel (the section is `flush`). ---- */
 
 .related {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 64px;
   align-items: start;
+  margin-top: 64px;
 }
 
 .relatedHead {
@@ -190,15 +188,11 @@
   .panel {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 32px;
-    padding: 40px 40px 0;
-  }
-
-  .copy {
-    padding-bottom: 56px;
+    padding: 32px;
   }
 
   .arch {
-    height: 360px;
+    height: 340px;
   }
 
   .related {
@@ -220,22 +214,13 @@
   .panel {
     position: relative;
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 20px 0;
+    gap: 24px;
+    padding: 20px;
   }
 
-  .copy {
-    gap: 16px;
-    padding-bottom: 28px;
-  }
-
-  .area {
-    margin-top: 28px;
-  }
-
-  /* The window sits under the copy, wider than tall, and still hangs past the panel's foot. */
+  /* The window sits under the copy, wider than tall. */
   .art {
     width: 100%;
-    margin: 4px 0 -48px;
   }
 
   .arch {
@@ -249,8 +234,7 @@
     width: 100%;
   }
 
-  /* The magnet wrapper and the buttons fill the column. */
-  .actions > span,
+  /* The buttons fill the column. */
   .actions a {
     display: flex;
     width: 100%;

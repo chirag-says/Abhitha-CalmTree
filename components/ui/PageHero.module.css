@@ -163,6 +163,33 @@
   margin-top: 0;
 }
 
+/* `stack`: the tablet's single column at every width, the lead kept to its 420px measure. Two classes beat the
+   one-class-plus-`:has` areas rule above; row gaps stay the per-width ones. */
+.coverStack .coverInner {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.coverStack .coverInner > * {
+  grid-area: auto;
+}
+
+.coverStack .coverLead {
+  max-width: 420px;
+}
+
+/* On a desktop the stack is a two-line heading, the lead and the buttons: two lines of lead and 24px rows keep it
+   inside the 640px every cover picture shares. */
+@media (min-width: 1200px) {
+  .coverStack .coverInner {
+    row-gap: 24px;
+  }
+
+  .coverStack .coverLead {
+    max-width: 540px;
+  }
+}
+
 .coverTitle :global(.t-em) {
   color: var(--sage);
 }
@@ -188,7 +215,7 @@
 
 .points {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--points, 4), minmax(0, 1fr));
   gap: 24px;
 }
 

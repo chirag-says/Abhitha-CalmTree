@@ -38,12 +38,17 @@ test('on a desktop the picture on every page opening ends where the Individuals 
   const individuals = await paperTop()
   const openings = [
     { path: '/for-organizations', button: 'Explore Workplace Programme' },
-    { path: '/partners', button: 'Become a Partner' },
+    { path: '/partners', button: 'Become a Partner', leadLeft: true },
     { path: '/humansignals' },
   ]
-  for (const { path, button } of openings) {
+  for (const { path, button, leadLeft } of openings) {
     await visit(page, path)
     expect(await paperTop(), `${path} paper starts where Individuals' does`).toBe(individuals)
+    // Partners stacks everything on the left: the intro starts on the heading's left edge too (Chirag, 2026-12-17).
+    if (leadLeft) {
+      const [heading, lead] = await Promise.all([page.locator('main h1').boundingBox(), page.locator('main h1 + p').boundingBox()])
+      expect(Math.round(lead!.x - heading!.x), `${path}: the intro starts under the heading`).toBe(0)
+    }
     if (!button) continue
     // The first button starts on the heading's left edge and sits below it. Polled: the page opens with motion.
     await expect
@@ -53,6 +58,32 @@ test('on a desktop the picture on every page opening ends where the Individuals 
         return box && heading ? [Math.round(box.x - heading.x), box.y > heading.y] : null
       }, { message: `${path}: "${button}" under the heading, on the left` })
       .toEqual([0, true])
+  }
+})
+
+test('on a desktop an assessment page shows all of its opening, picture and the way to start in the first screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const longest = (list: typeof ASSESSMENTS) => [...list].sort((a, b) => b.name.length - a.name.length)[0]!
+  const cases = [
+    { assessment: longest(ASSESSMENTS.filter(item => item.free)), start: 'Start Assessment' },
+    { assessment: longest(ASSESSMENTS.filter(item => !item.free)), start: 'Sign in to continue' },
+  ]
+  for (const { assessment, start } of cases) {
+    await visit(page, `/assessments/${assessment.slug}`)
+    // Polled: the picture rises into place as the page opens.
+    await expect
+      .poll(
+        () =>
+          page.locator('main h1').evaluate(heading => {
+            const panel = heading.closest('section')!.getBoundingClientRect()
+            const picture = heading.closest('section')!.querySelector('img')!.getBoundingClientRect()
+            return { panelInScreen: panel.bottom <= innerHeight, pictureInPanel: picture.bottom <= panel.bottom }
+          }),
+        { message: `${assessment.slug}: panel and picture inside the first screen` },
+      )
+      .toEqual({ panelInScreen: true, pictureInPanel: true })
+    const button = await page.locator('main').getByRole('link', { name: start }).boundingBox()
+    expect(button!.y + button!.height, `${assessment.slug}: "${start}" without scrolling`).toBeLessThanOrEqual(900)
   }
 })
 

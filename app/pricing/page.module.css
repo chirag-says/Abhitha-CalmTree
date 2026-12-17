@@ -1,17 +1,9 @@
 /* ---- Individuals: a one-line heading so the plans and their prices sit in the first screen ---- */
 
 .groupHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
   margin-bottom: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--ink-line);
-}
-
-.groupHead p {
-  color: var(--ink-soft);
 }
 
 /* ---- Individuals: the two lines under the plans ---- */

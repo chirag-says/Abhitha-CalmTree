@@ -43,7 +43,6 @@ export default function PricingPage() {
       <Section id="individuals" flush>
         <header className={styles.groupHead}>
           <h2 className="t-h3">For Individuals</h2>
-          <p className="t-body">Explore, reflect and gain insights into what matters to you.</p>
         </header>
         <Plans />
         <div className={styles.planTerms}>

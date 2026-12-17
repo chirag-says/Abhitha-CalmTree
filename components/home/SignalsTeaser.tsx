@@ -2,11 +2,11 @@ import { Button } from '@/components/ui/Button'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { TextEffect } from '@/components/ui/TextEffect'
 import { getSignals, SIGNAL_TOPICS } from '@/lib/content/signals'
-import { SignalRows } from './SignalRows'
 import styles from './SignalsTeaser.module.css'
 
 /**
- * Human Signals on the home page: the feed's featured reads as an editorial index. If the feed cannot be read,
+ * Human Signals on the home page: the feed's featured reads as a numbered editorial index, text only (no pictures,
+ * Chirag 2026-12-17). With a mouse the row under the pointer slides its title aside. If the feed cannot be read,
  * the five topics are listed instead, so the section never shows an empty list or invented articles.
  */
 export async function SignalsTeaser() {
@@ -37,7 +37,29 @@ export async function SignalsTeaser() {
         </header>
 
         {featured.length > 0 ? (
-          <SignalRows signals={featured} />
+          <ol className={styles.rows}>
+            {featured.map((signal, index) => (
+              <li key={signal.slug} className={styles.row}>
+                <a href={signal.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  <span className={styles.number} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.topicChip}>{signal.category}</span>
+                  <span className={styles.words}>
+                    <span className={`t-h3 ${styles.headline}`}>{signal.title}</span>
+                    {signal.dek && <span className={styles.dek}>{signal.dek}</span>}
+                  </span>
+                  <span className={styles.meta}>
+                    {signal.readingMinutes} min read
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M3 11 11 3M4.500 3H11v6.500" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="visually-hidden">(opens on HumanSignals.in in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         ) : (
           <ul className={styles.topics}>
             {SIGNAL_TOPICS.map(topic => (

@@ -262,6 +262,15 @@ test.describe('home page', () => {
     await expect(first).toHaveAttribute('aria-expanded', 'false')
     await expect(page.getByText('Three to five minutes.')).toBeVisible()
   })
+
+  test('the Human Signals reads are a text list: moving the mouse over a read shows no picture', async ({ page }) => {
+    await visit(page, '/')
+    const reads = page.locator('section').filter({ has: page.getByRole('heading', { name: /Ideas, Insights and Perspectives/ }) })
+    const first = reads.getByRole('listitem').first()
+    await first.hover()
+    await expect(first.getByRole('link')).toContainText('min read')
+    await expect(reads.locator('img')).toHaveCount(0)
+  })
 })
 
 test.describe('arriving on a slow connection', () => {

@@ -30,9 +30,9 @@ export default function ForOrganisationsPage() {
       <PageHero
         layout="cover"
         title="Understand your workplace. Build stronger *teams*."
-        lead={INTRO}
         image={cover}
         focus="65% 45%"
+        strip={ORG_BENEFITS.map(benefit => benefit.title)}
       >
         <Button href="#programme" variant="lime" size="lg" arrow className={styles.heroCta}>
           Explore Workplace Programme

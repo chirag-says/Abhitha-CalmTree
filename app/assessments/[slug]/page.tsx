@@ -6,7 +6,6 @@ import rowStyles from '@/components/assessments/AssessmentRow.module.css'
 import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
 import { Illustration, sceneFor } from '@/components/ui/Illustration'
-import { Magnet } from '@/components/ui/Magnet'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { TextEffect } from '@/components/ui/TextEffect'
@@ -93,11 +92,9 @@ export default async function AssessmentPage({ params }: Props) {
 
               {assessment.free ? (
                 <div className={styles.actions}>
-                  <Magnet>
-                    <Button href={app(`/assessments/${assessment.slug}`)} size="lg" arrow>
-                      Start Assessment
-                    </Button>
-                  </Magnet>
+                  <Button href={app(`/assessments/${assessment.slug}`)} size="lg" arrow>
+                    Start Assessment
+                  </Button>
                   <Button href="/sample-result" variant="paper" size="lg">
                     See a Sample Result
                   </Button>
@@ -136,7 +133,7 @@ export default async function AssessmentPage({ params }: Props) {
         </div>
       </section>
 
-      <Section>
+      <Section flush>
         <div className={styles.related}>
           <div className={styles.relatedHead}>
             <AreaEmblem area={area.key} size={112} />

@@ -27,7 +27,6 @@ export default function ForIndividualsPage() {
       <PageHero
         layout="cover"
         title={'For\n*Individuals*'}
-        lead={LEAD}
         image={cover}
         focus="62% 40%"
         strip={BENEFITS}
