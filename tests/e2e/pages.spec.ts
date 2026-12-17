@@ -23,7 +23,7 @@ test('on a desktop the three individual prices show in the first screen of the p
   }
 })
 
-test('on a desktop the picture on every page opening ends where the Individuals one does, with its buttons under the heading on the left', async ({ page }) => {
+test('on a desktop the picture on every page opening ends where the Individuals one does, with no intro text and its buttons under the heading on the left', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   // Where the page's paper starts over the picture: the strip of points, or the rounded cap drawn as `::after`.
   const paperTop = () =>
@@ -37,18 +37,16 @@ test('on a desktop the picture on every page opening ends where the Individuals 
   await visit(page, '/for-individuals')
   const individuals = await paperTop()
   const openings = [
+    { path: '/for-individuals' },
     { path: '/for-organizations', button: 'Explore Workplace Programme' },
-    { path: '/partners', button: 'Become a Partner', leadLeft: true },
+    { path: '/partners', button: 'Become a Partner' },
     { path: '/humansignals' },
   ]
-  for (const { path, button, leadLeft } of openings) {
+  for (const { path, button } of openings) {
     await visit(page, path)
     expect(await paperTop(), `${path} paper starts where Individuals' does`).toBe(individuals)
-    // Partners stacks everything on the left: the intro starts on the heading's left edge too (Chirag, 2026-12-17).
-    if (leadLeft) {
-      const [heading, lead] = await Promise.all([page.locator('main h1').boundingBox(), page.locator('main h1 + p').boundingBox()])
-      expect(Math.round(lead!.x - heading!.x), `${path}: the intro starts under the heading`).toBe(0)
-    }
+    // The heading names the page; no intro paragraph beside or under it (Chirag, 2026-12-17).
+    await expect(page.locator('main h1 ~ p'), `${path} has no intro text in its opening`).toHaveCount(0)
     if (!button) continue
     // The first button starts on the heading's left edge and sits below it. Polled: the page opens with motion.
     await expect
@@ -85,6 +83,35 @@ test('on a desktop an assessment page shows all of its opening, picture and the 
     const button = await page.locator('main').getByRole('link', { name: start }).boundingBox()
     expect(button!.y + button!.height, `${assessment.slug}: "${start}" without scrolling`).toBeLessThanOrEqual(900)
   }
+})
+
+test('every assessment page opens with one layout: the picture in the same place, two buttons in a row, a paid price as a tag', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const free = ASSESSMENTS.filter(item => item.free)
+  const pages = [
+    { assessment: free.find(item => item.slug === 'burnout-risk-check')!, start: 'Start Assessment' },
+    { assessment: [...free].sort((a, b) => b.name.length - a.name.length)[0]!, start: 'Start Assessment' },
+    { assessment: ASSESSMENTS.find(item => !item.free)!, start: 'Sign in to continue' },
+  ]
+  const pictureTops = new Set<number>()
+  for (const { assessment, start } of pages) {
+    await visit(page, `/assessments/${assessment.slug}`)
+    const main = page.locator('main')
+    // Polled: the picture rises into place as the page opens.
+    await expect
+      .poll(() => main.locator('section').first().locator('img').evaluate(picture => Math.round(picture.getBoundingClientRect().top)))
+      .toBeLessThan(400)
+    pictureTops.add(await main.locator('section').first().locator('img').evaluate(picture => Math.round(picture.getBoundingClientRect().top)))
+    const [first, second] = await Promise.all([
+      main.getByRole('link', { name: start }).boundingBox(),
+      main.getByRole('link', { name: 'See a Sample Result' }).boundingBox(),
+    ])
+    expect(Math.round(first!.y), `${assessment.slug}: both buttons in one row`).toBe(Math.round(second!.y))
+    const priceTag = page.getByRole('list', { name: 'About this assessment' }).getByText(`${PRICE.single} + GST`)
+    await expect(priceTag).toHaveCount(assessment.free ? 0 : 1)
+    await expect(main.getByRole('heading', { name: 'Unlock this assessment' })).toHaveCount(0)
+  }
+  expect([...pictureTops], 'the picture stands at the same height on every page').toHaveLength(1)
 })
 
 test.describe('organisation price calculator', () => {

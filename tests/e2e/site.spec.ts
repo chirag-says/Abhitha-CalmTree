@@ -263,6 +263,23 @@ test.describe('home page', () => {
     await expect(page.getByText('Three to five minutes.')).toBeVisible()
   })
 
+  test('arriving at About for the first time, its picture opens from the bottom up and is never cut from the side', async ({ page }) => {
+    await visit(page, '/')
+    const frame = page.locator('#about [data-window]')
+    await frame.scrollIntoViewIfNeeded()
+    // Samples the window's clip through the opening wipe: the right-hand inset (the second number) must stay at 0.
+    const rightInsets = await frame.evaluate(async element => {
+      const seen: number[] = []
+      for (let tick = 0; tick < 14; tick++) {
+        const sides = getComputedStyle(element).clipPath.match(/inset\(([^r)]*)/)?.[1]?.trim().split(/\s+/).map(parseFloat) ?? [0]
+        seen.push(sides[1] ?? sides[0]!)
+        await new Promise(done => setTimeout(done, 100))
+      }
+      return seen
+    })
+    expect(Math.max(...rightInsets)).toBe(0)
+  })
+
   test('the Human Signals reads are a text list: moving the mouse over a read shows no picture', async ({ page }) => {
     await visit(page, '/')
     const reads = page.locator('section').filter({ has: page.getByRole('heading', { name: /Ideas, Insights and Perspectives/ }) })

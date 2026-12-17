@@ -26,6 +26,9 @@ const FACTS = [
   { label: 'Retake after 30 days', icon: 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5' },
 ]
 
+/** A paid page adds its price as one more tag (Chirag, 2026-12-17); the bundle price lives on /pricing. */
+const PRICE_ICON = 'M2.5 8.6V3.1a.6.6 0 0 1 .6-.6h5.5l5 5a.9.9 0 0 1 0 1.2l-4.3 4.3a.9.9 0 0 1-1.2 0zM5.6 5.6v.1'
+
 /** Other assessments of the same area listed under the page. */
 const RELATED = 4
 
@@ -80,7 +83,7 @@ export default async function AssessmentPage({ params }: Props) {
               <p className={styles.tagline}>{assessment.tagline}</p>
               <p className={`t-lead ${styles.description}`}>{assessment.description}</p>
               <ul className={styles.facts} aria-label="About this assessment">
-                {FACTS.map(fact => (
+                {[...FACTS, ...(assessment.free ? [] : [{ label: `${PRICE.single} + GST`, icon: PRICE_ICON }])].map(fact => (
                   <li key={fact.label} className={styles.fact}>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d={fact.icon} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -90,38 +93,19 @@ export default async function AssessmentPage({ params }: Props) {
                 ))}
               </ul>
 
-              {assessment.free ? (
-                <div className={styles.actions}>
-                  <Button href={app(`/assessments/${assessment.slug}`)} size="lg" arrow>
-                    Start Assessment
-                  </Button>
-                  <Button href="/sample-result" variant="paper" size="lg">
-                    See a Sample Result
-                  </Button>
-                </div>
-              ) : (
-                <div className={styles.unlock}>
-                  <h2 className="t-h4">
-                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                      <rect x="3" y="8" width="12" height="8" rx="2.2" stroke="currentColor" strokeWidth="1.6" />
-                      <path d="M5.8 8V5.7a3.2 3.2 0 0 1 6.4 0V8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                    Unlock this assessment
-                  </h2>
-                  <p className="t-body">
-                    {PRICE.single} + GST for this one, or {PRICE.bundle} + GST for every assessment in its area, for 12 months. Sign in
-                    first, so your result has somewhere to live.
-                  </p>
-                  <div className={styles.actions}>
-                    <Button href={app(`/login?redirect=%2Fassessments%2F${assessment.slug}`)} arrow>
-                      Sign in to continue
-                    </Button>
-                    <Button href="/sample-result" variant="outline">
-                      See a Sample Result
-                    </Button>
-                  </div>
-                </div>
-              )}
+              {/* One button row on every page; a paid one signs in first so the result has an account to live in. */}
+              <div className={styles.actions}>
+                <Button
+                  href={assessment.free ? app(`/assessments/${assessment.slug}`) : app(`/login?redirect=%2Fassessments%2F${assessment.slug}`)}
+                  size="lg"
+                  arrow
+                >
+                  {assessment.free ? 'Start Assessment' : 'Sign in to continue'}
+                </Button>
+                <Button href="/sample-result" variant="paper" size="lg">
+                  See a Sample Result
+                </Button>
+              </div>
             </div>
 
             <Reveal on="load" from={{ y: 70, scale: 0.92 }} transition={bouncy(0.2, 1.2, 0.15)} className={styles.art} aria-hidden="true">

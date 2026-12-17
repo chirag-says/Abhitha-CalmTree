@@ -98,24 +98,10 @@
   margin-top: 6px;
 }
 
-.unlock {
-  display: grid;
-  gap: 10px;
-  max-width: 540px;
-  margin-top: 6px;
-  padding: 20px 24px;
-  border-radius: var(--r-tile);
-  background: var(--paper);
-}
-
-.unlock h2 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* The arch keeps one size, centred beside the copy and inside the panel. */
+/* The arch keeps one size and hangs from the top of the panel, so it stands in the same place on every assessment
+   page whatever the length of its name or description (Chirag, 2026-12-17). */
 .art {
+  align-self: start;
   justify-self: center;
   display: grid;
   width: min(100%, 340px);
@@ -238,9 +224,5 @@
   .actions a {
     display: flex;
     width: 100%;
-  }
-
-  .unlock {
-    padding: 20px;
   }
 }

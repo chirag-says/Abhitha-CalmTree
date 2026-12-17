@@ -132,62 +132,26 @@
   background: linear-gradient(180deg, rgba(20, 48, 31, 0.66) 0%, rgba(20, 48, 31, 0.58) 40%, rgba(20, 48, 31, 0.9) 100%);
 }
 
-/* Heading low on the left with its buttons under it; the lead spans both rows on the right and sits on the same
-   foot line as the last thing on the left. `align-content: end` keeps the rows together at the foot. */
+/* One column low on the left: the heading, then any lead and buttons. No text on the right (Chirag, 2026-12-17);
+   the heading keeps to the left 760px so it stays clear of the people in the pictures. */
 .coverInner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  grid-template-areas: 'title lead';
-  gap: 32px 64px;
+  gap: 32px;
   align-content: end;
-  align-items: end;
+  justify-items: start;
   min-height: 640px;
   padding-top: 168px;
   padding-bottom: 88px;
 }
 
-.coverInner:has(.coverActions) {
-  grid-template-areas:
-    'title lead'
-    'actions lead';
-}
-
 .coverTitle {
-  grid-area: title;
+  max-width: 760px;
   font-size: 100px;
   line-height: 0.98;
 }
 
 .coverActions {
-  grid-area: actions;
   margin-top: 0;
-}
-
-/* `stack`: the tablet's single column at every width, the lead kept to its 420px measure. Two classes beat the
-   one-class-plus-`:has` areas rule above; row gaps stay the per-width ones. */
-.coverStack .coverInner {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: none;
-}
-
-.coverStack .coverInner > * {
-  grid-area: auto;
-}
-
-.coverStack .coverLead {
-  max-width: 420px;
-}
-
-/* On a desktop the stack is a two-line heading, the lead and the buttons: two lines of lead and 24px rows keep it
-   inside the 640px every cover picture shares. */
-@media (min-width: 1200px) {
-  .coverStack .coverInner {
-    row-gap: 24px;
-  }
-
-  .coverStack .coverLead {
-    max-width: 540px;
-  }
 }
 
 .coverTitle :global(.t-em) {
@@ -200,7 +164,7 @@
 }
 
 .coverLead {
-  grid-area: lead;
+  max-width: 540px;
   font-size: 17px;
   line-height: 28px;
   color: rgba(251, 248, 241, 0.92);
@@ -253,23 +217,11 @@
     gap: 48px;
   }
 
-  /* One column, in reading order: heading, lead, buttons. The `:has` rule stays on its own: listed together with
-     `.coverInner`, the build folds both into one `:is()` whose stronger specificity beat the phone sizes below. */
   .coverInner {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: none;
     gap: 24px;
     min-height: 575px;
     padding-top: 136px;
     padding-bottom: 72px;
-  }
-
-  .coverInner:has(.coverActions) {
-    grid-template-areas: none;
-  }
-
-  .coverInner > * {
-    grid-area: auto;
   }
 
   .coverTitle {

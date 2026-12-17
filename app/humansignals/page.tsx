@@ -29,7 +29,6 @@ export default async function HumanSignalsPage({
       <PageHero
         layout="cover"
         title="Ideas, Insights and Perspectives on *People,* *Work* and *Life.*"
-        lead={LEAD}
         image={cover}
         focus="72% 42%"
       />

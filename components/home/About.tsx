@@ -46,12 +46,19 @@ export function About() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
-        gsap.from('[data-window]', {
-          clipPath: 'inset(100% 0% 0% 0% round 999px 999px 28px 28px)',
-          duration: 1.2,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '[data-window]', start: 'top 88%', once: true },
-        })
+        // Both ends written out in the same long form: with `from`, GSAP read the end from the browser's shortened
+        // `inset(0% round …)` and paired the numbers wrongly, so the right edge swung to 110% and hid the picture
+        // until the wipe finished (Chirag saw it on first visits, 2026-12-17).
+        gsap.fromTo(
+          '[data-window]',
+          { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 28px 28px)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 999px 999px 28px 28px)',
+            duration: 1.2,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: '[data-window]', start: 'top 88%', once: true },
+          },
+        )
         gsap.fromTo(
           '[data-drift]',
           { yPercent: 6, scale: 0.96 },

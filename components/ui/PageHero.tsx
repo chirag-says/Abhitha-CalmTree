@@ -12,9 +12,9 @@ const LONG_TITLE = 28
  * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art, `compact` is
  * `plain` at a smaller size for a page whose content has to show in the first screen (pricing).
  * `cover` is Fernway's page header (fernway.framer.website/experiences): a picture across the full width that holds
- * still as the page scrolls over it, the heading low on the left with any buttons under it, the lead at the foot of a
- * column on the right, and an optional paper strip of short points along its foot (Fernway's home page). Every cover's
- * picture is the same height, so the four pages that use it open alike.
+ * still as the page scrolls over it, one column low on the left (heading, then any lead and buttons, nothing on the
+ * right), and an optional paper strip of short points along its foot (Fernway's home page). Every cover's picture is
+ * the same height, so the four pages that use it open alike.
  */
 export function PageHero({
   eyebrow,
@@ -25,7 +25,6 @@ export function PageHero({
   image,
   focus,
   strip,
-  stack = false,
   children,
 }: {
   /** The small label over the heading. `cover` has none: its heading and picture name the page (Chirag, 2026-12-17). */
@@ -40,14 +39,12 @@ export function PageHero({
   focus?: string
   /** `cover`: short points along the foot. */
   strip?: readonly string[]
-  /** `cover`: heading, lead and buttons in one column on the left at every width, none on the right (Partners). */
-  stack?: boolean
   /** Buttons, chips or figures under the lead. */
   children?: React.ReactNode
 }) {
   if (layout === 'cover') {
     return (
-      <section className={`on-forest ${styles.cover} ${title.length > LONG_TITLE ? styles.coverLong : ''} ${stack ? styles.coverStack : ''}`}>
+      <section className={`on-forest ${styles.cover} ${title.length > LONG_TITLE ? styles.coverLong : ''}`}>
         {image && (
           <HeldMedia className={styles.media}>
             <Image src={image} alt="" fill preload sizes="100vw" className={styles.image} style={{ objectPosition: focus }} />
