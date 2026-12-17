@@ -8,6 +8,21 @@ const APP = 'https://www.calmtree.in'
 const announced = (page: Page) => page.getByRole('status').filter({ hasText: 'Annual cost' })
 const headcount = (page: Page) => page.getByRole('textbox', { name: 'Number of employees' })
 
+test('on a desktop the three individual prices show in the first screen of the pricing page, without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await visit(page, '/pricing')
+  const plans = page.locator('#individuals')
+  for (const price of ['Free', PRICE.single, PRICE.bundle]) {
+    // Polled: the cards rise into place as the page opens.
+    await expect
+      .poll(async () => {
+        const box = await plans.getByText(price, { exact: true }).first().boundingBox()
+        return box ? box.y + box.height : Infinity
+      }, { message: `${price} ends inside the first 900px` })
+      .toBeLessThanOrEqual(900)
+  }
+})
+
 test.describe('organisation price calculator', () => {
   // Published prices: calmtree.in /pricing, "Prices by organisation size" (docs/calmtree/CONTENT.md §3.8).
   const published: [string, string][] = [

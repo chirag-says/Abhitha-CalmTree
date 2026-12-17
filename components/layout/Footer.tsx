@@ -23,7 +23,7 @@ export function Footer() {
         <div className={styles.top}>
           <div className={styles.brand}>
             <Link href="/" className={styles.brandLink} aria-label="Calmtree home">
-              <LogoMark size={36} />
+              <LogoMark size={52} />
               <span className={styles.brandWord}>{SITE.name}</span>
             </Link>
             <p className={styles.tagline}>{SITE.tagline}</p>

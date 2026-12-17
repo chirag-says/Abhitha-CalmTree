@@ -25,18 +25,17 @@
 .brandLink {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: fit-content;
-  --logo-trunk: var(--lime);
 }
 
+/* The header's wordmark (calmtree.in: Plus Jakarta Sans 800), a size up. */
 .brandWord {
-  font-family: var(--display);
-  font-size: 30px;
-  font-weight: 500;
+  font-family: var(--sans);
+  font-size: 26px;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
-  font-variation-settings: 'SOFT' 100;
+  letter-spacing: -0.01em;
 }
 
 .tagline {

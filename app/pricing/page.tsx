@@ -32,17 +32,19 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="Pricing" title="Simple, Transparent *Pricing*" lead={INTRO} layout="plain">
-        <Button href="#individuals" variant="outline" size="sm">
-          For Individuals
-        </Button>
-        <Button href="#organisations" variant="outline" size="sm">
-          For Organisations
+      {/* Compact opening (Chirag, 2026-12-17: the prices are in the first screen). The plans are already the
+          individuals' section, so the opening links only to the organisations' prices further down. */}
+      <PageHero eyebrow="Pricing" title="Simple, Transparent *Pricing*" lead={INTRO} layout="compact">
+        <Button href="#organisations" variant="outline" size="sm" arrow>
+          Pricing for Organisations
         </Button>
       </PageHero>
 
       <Section id="individuals" flush>
-        <SectionHead title="For Individuals" lead="Explore, reflect and gain insights into what matters to you." />
+        <header className={styles.groupHead}>
+          <h2 className="t-h3">For Individuals</h2>
+          <p className="t-body">Explore, reflect and gain insights into what matters to you.</p>
+        </header>
         <Plans />
         <div className={styles.planTerms}>
           <p>All prices are exclusive of applicable taxes (GST extra).</p>

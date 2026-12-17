@@ -356,8 +356,6 @@
 
   .bar .logo {
     color: var(--forest);
-    --logo-canopy: var(--lime-deep);
-    --logo-trunk: var(--forest);
   }
 
   .menuButton:focus-visible {
@@ -374,8 +372,6 @@
 
   .wrap[data-sheet='true'] .bar .logo {
     color: var(--on-forest);
-    --logo-canopy: var(--lime);
-    --logo-trunk: var(--lime);
   }
 
   .wrap[data-sheet='true'] .menuButton:focus-visible {

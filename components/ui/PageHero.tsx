@@ -9,7 +9,8 @@ const LONG_TITLE = 28
 
 /**
  * Opening band of an inner page. `layout` changes the composition so pages do not all open the same way:
- * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art.
+ * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art, `compact` is
+ * `plain` at a smaller size for a page whose content has to show in the first screen (pricing).
  * `cover` is Fernway's page header (fernway.framer.website/experiences): a picture across the full width that holds
  * still as the page scrolls over it, the heading low on the left, the lead in a column on the right, and an optional
  * paper strip of short points along its foot (Fernway's home page).
@@ -29,7 +30,7 @@ export function PageHero({
   /** `*word*` is set in the display italic. `\n` breaks the line. */
   title: string
   lead?: string
-  layout?: 'split' | 'center' | 'plain' | 'cover'
+  layout?: 'split' | 'center' | 'plain' | 'compact' | 'cover'
   art?: React.ReactNode
   /** `cover`: the picture, and its `object-position` (the part kept when the band crops it). */
   image?: StaticImageData
@@ -89,7 +90,7 @@ export function PageHero({
           {lead && <p className={`t-lead ${styles.lead}`}>{lead}</p>}
           {children && <div className={styles.extra}>{children}</div>}
         </div>
-        {art && layout !== 'plain' && <div className={styles.art}>{art}</div>}
+        {art && layout !== 'plain' && layout !== 'compact' && <div className={styles.art}>{art}</div>}
       </div>
     </section>
   )
