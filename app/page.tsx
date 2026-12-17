@@ -7,7 +7,6 @@ import { FreeAssessments } from '@/components/home/FreeAssessments'
 import { GrowBand } from '@/components/home/GrowBand'
 import { Hero } from '@/components/home/Hero'
 import { HomeFaq } from '@/components/home/HomeFaq'
-import { OrgTeaser } from '@/components/home/OrgTeaser'
 import { SignalsTeaser } from '@/components/home/SignalsTeaser'
 import { StepStack } from '@/components/home/StepStack'
 import { TrustMarquee } from '@/components/home/TrustMarquee'
@@ -25,7 +24,7 @@ const STEPS = [
 // Section order: docs/calmtree/PLAN.md §5.
 export default function HomePage() {
   return (
-    <main id="main">
+    <main id="main" className={styles.home}>
       <Hero />
       <TrustMarquee />
       <About />
@@ -49,7 +48,6 @@ export default function HomePage() {
         steps={STEPS}
       />
       <GrowBand />
-      <OrgTeaser />
       <SignalsTeaser />
       <HomeFaq />
 

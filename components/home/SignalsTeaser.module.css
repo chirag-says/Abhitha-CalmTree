@@ -7,7 +7,7 @@
   grid-template-columns: 7fr 5fr;
   gap: 64px;
   align-items: end;
-  margin-bottom: 64px;
+  margin-bottom: 36px;
 }
 
 .title {
@@ -36,14 +36,14 @@
   grid-template-columns: 56px 120px minmax(0, 1fr) auto;
   gap: 24px;
   align-items: baseline;
-  padding-block: 32px;
+  padding-block: 18px;
   color: var(--forest);
 }
 
 .number {
   font-family: var(--display);
   font-style: italic;
-  font-size: 20px;
+  font-size: 17px;
   color: var(--leaf);
 }
 
@@ -61,20 +61,25 @@
 /* Capped so a long headline wraps before the place where the hover picture appears. */
 .words {
   display: grid;
-  gap: 8px;
+  gap: 4px;
   max-width: 640px;
   transition: transform 0.6s var(--ease-out);
 }
 
 .headline {
   display: block;
-  font-size: clamp(24px, 2.7vw, 38px);
+  font-size: clamp(19px, 1.7vw, 24px);
   text-wrap: balance;
 }
 
+/* One line of the article's summary, so the four reads and the heading fit in one screen. */
 .dek {
+  display: -webkit-box;
   max-width: 62ch;
-  font-size: 16px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink-soft);
 }
@@ -201,8 +206,8 @@
 @media (max-width: 1199.98px) {
   .head {
     grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 48px;
+    gap: 20px;
+    margin-bottom: 32px;
   }
 
   .aside {
@@ -212,7 +217,7 @@
   .link {
     grid-template-columns: 40px 104px minmax(0, 1fr) auto;
     gap: 20px;
-    padding-block: 28px;
+    padding-block: 18px;
   }
 }
 
@@ -224,9 +229,9 @@
       'chip thumb'
       'words thumb'
       'meta meta';
-    gap: 12px 16px;
+    gap: 10px 16px;
     align-items: start;
-    padding-block: 24px;
+    padding-block: 18px;
   }
 
   .number {
@@ -254,10 +259,6 @@
 
   .preview {
     display: none;
-  }
-
-  .dek {
-    font-size: 15px;
   }
 
   .topic {

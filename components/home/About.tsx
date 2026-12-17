@@ -7,9 +7,7 @@ import { Counter } from '@/components/ui/Counter'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { TextEffect } from '@/components/ui/TextEffect'
 import { gsap, MOTION_OK, useGSAP } from '@/lib/gsap'
-import far from '@/assets/art/hero/far.webp'
-import meadow from '@/assets/art/hero/meadow.webp'
-import tree from '@/assets/art/hero/tree.webp'
+import tree from '@/assets/art/scenes/about-tree.webp'
 import styles from './About.module.css'
 
 // Copy: calmtree.in /about (CONTENT.md §3.20). The figures are the ones the live site states throughout.
@@ -37,9 +35,10 @@ const FIGURES = [
 const CYCLE = ['Understand', 'Reflect', 'Grow']
 
 /**
- * About, in the Mindcare presentation the brief asks to keep: pill, large statement, picture on one side with the
- * three pillars on the other, a row of figures, a closing line. The picture is the hero's tree in an arched window;
- * it opens with a wipe and its layers drift at different speeds as the section passes.
+ * About, in the Mindcare presentation the brief asks to keep: pill, statement, picture on one side with the three
+ * pillars on the other, a row of figures, a closing line. The picture (a tree whose canopy carries the areas of life,
+ * two people talking under it) sits in an arched window; it opens with a wipe and rises a little as the section
+ * passes.
  */
 export function About() {
   const root = useRef<HTMLElement>(null)
@@ -53,14 +52,16 @@ export function About() {
           ease: 'expo.out',
           scrollTrigger: { trigger: '[data-window]', start: 'top 88%', once: true },
         })
-        const drift = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: '[data-window]', start: 'top bottom', end: 'bottom top', scrub: true },
-        })
-        drift
-          .fromTo('[data-drift="far"]', { yPercent: -10 }, { yPercent: 14 }, 0)
-          .fromTo('[data-drift="tree"]', { yPercent: 9, scale: 0.94 }, { yPercent: -5, scale: 1.04 }, 0)
-          .fromTo('[data-drift="sun"]', { yPercent: 60 }, { yPercent: -40 }, 0)
+        gsap.fromTo(
+          '[data-drift]',
+          { yPercent: 6, scale: 0.96 },
+          {
+            yPercent: -3,
+            scale: 1.02,
+            ease: 'none',
+            scrollTrigger: { trigger: '[data-window]', start: 'top bottom', end: 'bottom top', scrub: true },
+          },
+        )
 
         gsap.from('[data-cycle]', {
           yPercent: 110,
@@ -88,11 +89,14 @@ export function About() {
         </header>
 
         <div className={styles.body}>
-          <div className={styles.window} data-window aria-hidden="true">
-            <span className={styles.sun} data-drift="sun" />
-            <Image src={far} alt="" sizes="900px" className={styles.far} data-drift="far" />
-            <Image src={tree} alt="" sizes="(max-width: 809px) 70vw, 380px" className={styles.tree} data-drift="tree" />
-            <Image src={meadow} alt="" sizes="900px" className={styles.meadow} />
+          <div className={styles.window} data-window>
+            <Image
+              src={tree}
+              alt="Two people talking under a tree whose leaves hold symbols for the areas of life: thinking, balance, time, conversation, trust and calm."
+              sizes="(max-width: 809px) 80vw, 480px"
+              className={styles.tree}
+              data-drift
+            />
           </div>
 
           <div className={styles.side}>

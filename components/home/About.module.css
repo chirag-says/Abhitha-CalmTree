@@ -6,73 +6,46 @@
   display: grid;
   gap: 24px;
   justify-items: start;
-  max-width: 1040px;
-  margin-bottom: 80px;
+  max-width: 980px;
+  margin-bottom: 48px;
 }
 
 .title {
-  font-size: clamp(36px, 5.2vw, 76px);
+  font-size: clamp(30px, 3.6vw, 52px);
 }
 
 .body {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 80px;
-  align-items: start;
+  gap: 64px;
+  align-items: center;
 }
 
-/* The arched window: sky, far hills, the tree and the meadow, each on its own layer. */
+/* The arched window, filled with the picture's own cream so its square sits at the foot of the arch and the round
+   top only ever crosses plain background. */
 .window {
   position: relative;
   justify-self: center;
-  width: min(100%, 440px);
+  display: flex;
+  align-items: flex-end;
+  width: min(100%, 480px);
   aspect-ratio: 4 / 5;
   border-radius: var(--r-arch);
   overflow: hidden;
-  background: linear-gradient(180deg, #fdf3dc 0%, #fbe6d8 55%, #f6dbe0 100%);
+  background: #fdf3e0;
   clip-path: inset(0% 0% 0% 0% round 999px 999px 28px 28px);
 }
 
-.sun {
-  position: absolute;
-  top: 22%;
-  right: 16%;
-  width: 22%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f8c9a0;
-}
-
-.far {
-  position: absolute;
-  left: -70%;
-  bottom: 8%;
-  width: 240%;
-  max-width: none;
-  height: auto;
-}
-
 .tree {
-  position: absolute;
-  left: 9%;
-  bottom: 15%;
-  width: 82%;
+  display: block;
+  width: 100%;
   height: auto;
   transform-origin: 50% 100%;
 }
 
-.meadow {
-  position: absolute;
-  left: -40%;
-  bottom: -4%;
-  width: 200%;
-  max-width: none;
-  height: auto;
-}
-
 .side {
   display: grid;
-  gap: 40px;
+  gap: 28px;
   justify-items: start;
 }
 
@@ -86,7 +59,7 @@
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 24px;
-  padding-block: 24px;
+  padding-block: 18px;
   border-bottom: 1px solid var(--ink-line);
 }
 
@@ -95,7 +68,7 @@
   align-items: baseline;
   gap: 14px;
   font-family: var(--display);
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--forest);
@@ -110,14 +83,14 @@
 .figures {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 112px;
+  margin-top: 64px;
   border-top: 1px solid var(--ink-line);
 }
 
 .figure {
   display: grid;
   gap: 4px;
-  padding: 32px 32px 0 0;
+  padding: 24px 32px 0 0;
 }
 
 .figure + .figure {
@@ -128,7 +101,7 @@
 .number {
   display: flex;
   font-family: var(--display);
-  font-size: clamp(64px, 8.6vw, 128px);
+  font-size: clamp(48px, 5.4vw, 80px);
   line-height: 1;
   letter-spacing: -0.045em;
   color: var(--forest);
@@ -144,10 +117,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 112px;
+  margin-top: 56px;
   font-family: var(--display);
   font-style: italic;
-  font-size: clamp(34px, 5.4vw, 80px);
+  font-size: clamp(30px, 3.6vw, 52px);
   line-height: 1.15;
   letter-spacing: -0.03em;
   color: var(--forest);
@@ -172,13 +145,12 @@
 
 @media (max-width: 1199.98px) {
   .head {
-    margin-bottom: 56px;
+    margin-bottom: 40px;
   }
 
   .body {
     grid-template-columns: 4fr 6fr;
     gap: 40px;
-    align-items: start;
   }
 
   .pillar {
@@ -188,31 +160,31 @@
 
   .figures,
   .cycle {
-    margin-top: 80px;
+    margin-top: 48px;
   }
 }
 
 @media (max-width: 809.98px) {
   .head {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
 
   .body {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
   }
 
   .window {
-    width: min(78%, 320px);
+    width: min(86%, 340px);
   }
 
   .side {
-    gap: 32px;
+    gap: 24px;
   }
 
   .figures {
     grid-template-columns: 1fr;
-    margin-top: 64px;
+    margin-top: 40px;
   }
 
   .figure,
@@ -227,13 +199,13 @@
 
   .number {
     min-width: 2.4ch;
-    font-size: 56px;
+    font-size: 44px;
   }
 
   /* One line on a phone: three words and two dots across the full width. */
   .cycle {
     flex-wrap: nowrap;
-    margin-top: 56px;
+    margin-top: 40px;
     font-size: 7.4vw;
   }
 

@@ -1,60 +1,107 @@
 .band {
   margin-inline: calc(var(--gutter) / 2);
-  padding-block: clamp(96px, 11vw, 176px);
+  padding-block: 88px 72px;
   border-radius: var(--r-panel);
 }
 
-.inner {
+.track {
+  --dot: 44px;
   position: relative;
 }
 
-/* The stem runs the height of the three lines; each line carries one leaf on it. */
-.stem {
+/* The line runs the width of the content box at the height of the dots' centres and ends in a leaf. */
+.rail {
   position: absolute;
-  top: 0;
+  top: calc(var(--dot) / 2 - 1px);
   left: var(--gutter);
-  width: 60px;
-  height: 100%;
-  stroke: var(--lime);
-  stroke-width: 2;
-  stroke-dasharray: 1;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.7;
-}
-
-.lines {
-  display: grid;
-  gap: clamp(56px, 7vw, 112px);
-  padding-left: 120px;
+  right: calc(var(--gutter) + 14px);
+  height: 2px;
+  background: var(--forest-line);
 }
 
 .line {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 48px;
-  align-items: end;
+  position: absolute;
+  inset: 0;
+  background: var(--lime);
+  transform-origin: 0 50%;
 }
 
-.leaf {
+.tip {
   position: absolute;
-  left: -92px;
-  top: 0.2em;
-  overflow: visible;
+  top: 50%;
+  right: -16px;
+  translate: 0 -50%;
+  rotate: 45deg;
+  fill: var(--lime);
+}
+
+.stops {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 20px;
+  text-align: center;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  background: var(--forest);
+  color: var(--lime);
+  fill: currentColor;
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    scale 0.5s var(--ease-out);
+}
+
+.stop[data-reached] .dot {
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.stop[data-active] .dot {
+  scale: 1.15;
 }
 
 .phrase {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(44px, 7.4vw, 112px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--on-forest);
   font-variation-settings: 'SOFT' 60;
+  transition:
+    opacity 0.6s var(--ease-out),
+    translate 0.7s var(--ease-out);
 }
 
-.phrase [data-word] {
-  display: inline-block;
+/* A stop the line has not reached yet waits dimmed, a little to the left, and comes forward as the line arrives. */
+.stop:not([data-reached]) .phrase {
+  opacity: 0.35;
+  translate: -24px 0;
+}
+
+.pick {
+  border-radius: 8px;
+  text-align: inherit;
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 6px;
 }
 
 .em {
@@ -62,59 +109,93 @@
   color: var(--lime);
 }
 
+/* The sentence card: shown for the stop being read, the others hold their space so nothing moves. */
 .note {
-  padding-bottom: 0.9em;
-  font-size: 18px;
+  max-width: 30ch;
+  padding: 12px 18px;
+  border: 1px solid var(--forest-line);
+  border-radius: 16px;
+  background: rgba(251, 248, 241, 0.07);
+  font-size: 16px;
   line-height: 1.5;
   color: var(--on-forest-soft);
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.45s var(--ease-out),
+    translate 0.55s var(--ease-out);
+}
+
+.stop[data-active] .note {
+  opacity: 1;
+  translate: 0 0;
 }
 
 @media (max-width: 1199.98px) {
-  .lines {
-    padding-left: 88px;
-  }
-
-  .line {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .leaf {
-    left: -66px;
-    width: 34px;
-    height: 34px;
-  }
-
-  .stem {
-    width: 44px;
+  .band {
+    padding-block: 72px 64px;
   }
 
   .note {
-    max-width: 36ch;
-    padding-bottom: 0;
+    font-size: 15px;
   }
 }
 
+/* Phones: the line runs down the left, each stop beside it, every sentence shown. */
 @media (max-width: 809.98px) {
   .band {
     margin-inline: 8px;
+    padding-block: 56px;
   }
 
-  .lines {
-    padding-left: 52px;
+  .track {
+    --dot: 36px;
   }
 
-  .stem {
-    width: 32px;
+  .rail {
+    top: calc(var(--dot) / 2);
+    bottom: calc(var(--dot) / 2);
+    left: calc(var(--gutter) + var(--dot) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: var(--lime);
   }
 
-  .leaf {
-    left: -44px;
-    width: 26px;
-    height: 26px;
+  .tip {
+    display: none;
   }
 
-  .note {
-    font-size: 16px;
+  .stops {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .stop {
+    grid-template-columns: var(--dot) 1fr;
+    justify-items: start;
+    gap: 8px 16px;
+    text-align: left;
+  }
+
+  .phrase {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 2px;
+  }
+
+  .dot {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .note,
+  .stop:not([data-active]) .note {
+    grid-column: 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 1;
+    translate: none;
   }
 }

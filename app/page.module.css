@@ -1,3 +1,32 @@
+/* Home runs tighter than the inner pages (Chirag, 2026-12-17: less scrolling, smaller type): shorter section gaps,
+   smaller section headings and lead, and the shared StepStack and Closing read their home sizes from here. */
+.home {
+  --section: 104px;
+  --step-min: 290px;
+  --step-gap: 24px;
+  --closing-size: clamp(44px, 5.6vw, 84px);
+}
+
+.home :where(.t-h2) {
+  font-size: clamp(30px, 3.3vw, 48px);
+}
+
+.home :where(.t-lead) {
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+
+@media (max-width: 1199.98px) {
+  .home {
+    --section: 88px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .home {
+    --section: 64px;
+  }
+}
+
 /* Home: the areas band's heading sits left with its link at the right edge of the same baseline. */
 .areasHead {
   display: flex;

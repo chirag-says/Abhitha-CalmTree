@@ -239,14 +239,18 @@ test.describe('home page', () => {
     await expect(tiles).toHaveCount(10)
   })
 
-  test('picking a round on the year arc shows that round, by mouse or keyboard', async ({ page }) => {
+  // Reduced motion: the line is drawn in full and nothing scroll-driven can change the card while the test runs.
+  test('moving to a step on the growth line with the keyboard shows that step\'s sentence', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await visit(page, '/')
-    const pins = page.locator('[data-year] button')
-    await pins.nth(2).scrollIntoViewIfNeeded()
-    await pins.nth(2).focus()
-    await page.keyboard.press('Enter')
-    await expect(pins.nth(2)).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.locator('[data-year]').getByText('Round 3 of 4')).toBeVisible()
+    const pick = page.getByRole('button', { name: 'Keep Growing' })
+    const stop = page.locator('li').filter({ has: pick })
+    const sentence = stop.getByText('Build greater awareness, balance and resilience.')
+    await pick.scrollIntoViewIfNeeded()
+    await expect(sentence).toHaveCSS('opacity', '0')
+    await pick.focus()
+    await expect(stop).toHaveAttribute('data-active', 'true')
+    await expect(sentence).toHaveCSS('opacity', '1')
   })
 
   test('opening a question shows its answer and opening another closes the first', async ({ page }) => {
