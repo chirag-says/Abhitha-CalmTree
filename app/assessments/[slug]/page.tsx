@@ -7,9 +7,8 @@ import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
 import { Illustration, sceneFor } from '@/components/ui/Illustration'
 import { Magnet } from '@/components/ui/Magnet'
-import { Notes, type Note } from '@/components/ui/Notes'
 import { Reveal } from '@/components/ui/Reveal'
-import { Section, SectionHead } from '@/components/ui/Section'
+import { Section } from '@/components/ui/Section'
 import { TextEffect } from '@/components/ui/TextEffect'
 import { AREA_BY_KEY, areaHref } from '@/lib/content/areas'
 import { ASSESSMENTS, PRICE } from '@/lib/content/assessments'
@@ -17,24 +16,15 @@ import { bouncy } from '@/lib/motion'
 import { app } from '@/lib/site'
 import styles from './page.module.css'
 
-// Copy: calmtree.in /assessments/<slug> (CONTENT.md §3.12). The template is the same on all 100.
-const BENEFITS = [
-  { title: 'Understand Yourself', text: 'Recognise your strengths, patterns and blind spots.' },
-  { title: 'Gain Clarity', text: 'Make sense of your thoughts, feelings and responses.' },
-  { title: 'Get Practical Insights', text: 'Simple, actionable suggestions to help you grow.' },
-]
-
-const GETS = ['Your personal profile', 'Key insights in simple language', 'Practical growth suggestions']
-
-const REASSURANCE: readonly Note[] = [
-  {
-    title: 'Your Privacy Matters',
-    text: 'Your responses are confidential, securely stored and used only to generate your insights.',
-  },
-  { title: 'Educational Only', text: 'For self-reflection and personal growth.' },
-  { title: 'Not a Diagnosis', text: 'This is not a clinical or medical assessment.' },
-  { title: 'A Safe Space', text: 'Take it at your own pace, anytime, anywhere.' },
-  { title: 'Retake & Track', text: 'You can retake this assessment after 30 days to see your growth.' },
+// About this assessment, as small tags under the description (Chirag, 2026-12-17: the page is the opening, these
+// facts and the related assessments, nothing else). Wording: calmtree.in /assessments/<slug> (CONTENT.md §3.12),
+// the same on all 100. Each icon is one 16 × 16 stroke path.
+const FACTS = [
+  { label: '10 questions', icon: 'M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2zM6.4 5.6a1.6 1.6 0 1 1 2.2 1.5c-.4.2-.6.5-.6.9M8 9.2v.1' },
+  { label: '3–5 minutes', icon: 'M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM8 4.8V8l2.2 1.4' },
+  { label: 'Private and confidential', icon: 'M4 7.2h8v6.3H4zM5.8 7.2V5.4a2.2 2.2 0 0 1 4.4 0v1.8' },
+  { label: 'Not a diagnosis', icon: 'M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12ZM8 7.3v3.6M8 5.1v.1' },
+  { label: 'Retake after 30 days', icon: 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.5h-2.5' },
 ]
 
 /** Other assessments of the same area listed under the page. */
@@ -90,6 +80,16 @@ export default async function AssessmentPage({ params }: Props) {
               <TextEffect as="h1" text={assessment.name} effect="headingMount" className={`t-display ${styles.title}`} />
               <p className={styles.tagline}>{assessment.tagline}</p>
               <p className={`t-lead ${styles.description}`}>{assessment.description}</p>
+              <ul className={styles.facts} aria-label="About this assessment">
+                {FACTS.map(fact => (
+                  <li key={fact.label} className={styles.fact}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d={fact.icon} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {fact.label}
+                  </li>
+                ))}
+              </ul>
 
               {assessment.free ? (
                 <div className={styles.actions}>
@@ -136,68 +136,7 @@ export default async function AssessmentPage({ params }: Props) {
         </div>
       </section>
 
-      <section className={styles.benefits}>
-        <ol className="container">
-          {BENEFITS.map((benefit, index) => (
-            <Reveal
-              key={benefit.title}
-              as="li"
-              from={{ y: 28 }}
-              transition={bouncy(0, 0.9, index * 0.08)}
-              amount={0.5}
-              className={styles.benefit}
-            >
-              <span className={styles.benefitIndex} aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h2 className="t-h3">{benefit.title}</h2>
-              <p className="t-lead">{benefit.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
-
-      <Section tone="forest">
-        <div className={styles.about}>
-          <SectionHead title="About This *Assessment*" className={styles.aboutHead} />
-          <dl className={styles.facts}>
-            <div className={styles.fact}>
-              <dt>Questions</dt>
-              <dd className={styles.figure}>10</dd>
-            </div>
-            <div className={styles.fact}>
-              <dt>Time to Complete</dt>
-              <dd className={styles.figure}>
-                3 to 5 <span>minutes</span>
-              </dd>
-            </div>
-            <div className={`${styles.fact} ${styles.gets}`}>
-              <dt>What You’ll Get</dt>
-              <dd>
-                <ul>
-                  {GETS.map(item => (
-                    <li key={item}>
-                      <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                        <circle cx="9" cy="9" r="9" fill="var(--lime)" />
-                        <path d="M5.2 9.3l2.5 2.5 5-5.4" stroke="var(--forest)" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </Section>
-
-      <section className={styles.reassurance}>
-        <div className="container">
-          <Notes items={REASSURANCE} />
-        </div>
-      </section>
-
-      <Section tone="deep">
+      <Section>
         <div className={styles.related}>
           <div className={styles.relatedHead}>
             <AreaEmblem area={area.key} size={112} />
@@ -214,12 +153,6 @@ export default async function AssessmentPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </div>
-        <div className={styles.end}>
-          <BackLink />
-          <Button href="/sample-result" variant="outline" arrow>
-            See a Sample Result
-          </Button>
         </div>
       </Section>
     </main>
