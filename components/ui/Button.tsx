@@ -30,6 +30,39 @@ function Arrow() {
 }
 
 /**
+ * `swap` (calmly.framer.website's hero button): a worried face leads the label; on hover it spins away, the label
+ * slides over and a smiling face spins in at the other end. The padding moves the other way, so the button keeps its
+ * size and place. The faces are outline rings in the button's ink. The motion is CSS (Button.module.css, "Swap").
+ */
+function Face({ mouth }: { mouth: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <circle cx="12" cy="12" r="10.6" />
+      <circle cx="8.6" cy="9.6" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="15.4" cy="9.6" r="1.15" fill="currentColor" stroke="none" />
+      <path d={mouth} strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+const WORRIED = 'M7.2 16.4c.8-1.3 1.6-1.3 2.4 0s1.6 1.3 2.4 0 1.6-1.3 2.4 0 1.6 1.3 2.4 0'
+const SMILING = 'M7.8 13.6c2.1 3.4 6.3 3.4 8.4 0'
+
+function Swap({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <span className={`${styles.disc} ${styles.leading}`} aria-hidden="true">
+        <Face mouth={WORRIED} />
+      </span>
+      <span>{children}</span>
+      <span className={`${styles.disc} ${styles.trailing}`} aria-hidden="true">
+        <Face mouth={SMILING} />
+      </span>
+    </>
+  )
+}
+
+/**
  * Pill button with the label roll on hover. With `href` it is a link (other origins, such as the CalmTree app, are
  * plain anchors); without one it is a `<button>` of the given `type`, for forms.
  */
@@ -40,6 +73,7 @@ export function Button({
   variant = 'forest',
   size = 'md',
   arrow = false,
+  swap = false,
   className,
   onClick,
 }: {
@@ -49,19 +83,25 @@ export function Button({
   variant?: ButtonVariant
   size?: ButtonSize
   arrow?: boolean
+  /** Calmly's icon swap instead of the label roll and arrow. */
+  swap?: boolean
   className?: string
   onClick?: () => void
 }) {
   const shared = {
     onClick,
-    className: [styles.button, styles[variant], styles[size], arrow && styles.withArrow, className].filter(Boolean).join(' '),
+    className: [styles.button, styles[variant], styles[size], arrow && styles.withArrow, swap && styles.swap, className]
+      .filter(Boolean)
+      .join(' '),
     initial: 'rest',
     animate: 'rest',
     whileHover: 'hover',
     whileTap: { scale: 0.97 },
     transition: roll,
   }
-  const content = (
+  const content = swap ? (
+    <Swap>{children}</Swap>
+  ) : (
     <>
       <RollText transition={roll}>{children}</RollText>
       {arrow && <Arrow />}
