@@ -91,10 +91,10 @@
   overflow: clip;
 }
 
-/* Without a strip, the page below starts on plain paper: keep the space the other openings leave under themselves. */
-/* Every cover ends the way the Individuals one does (Chirag, 2026-12-17): the page's paper rises over the picture's
-   foot with rounded top corners. With points, the strip is that paper; without, an empty cap of the same radius.
-   The margin plus the cap keeps 96 / 72 / 56 px before the next section. */
+/* Every cover ends the way the Individuals one does (Chirag, 2026-12-17): the page's paper rises with rounded top
+   corners right where the picture's 640 / 575 / 520 px end. With points, the strip is that paper; without, an empty
+   cap of the same radius in the cover's own bottom padding, so it never eats into the picture. The cap plus the
+   margin keeps 96 / 72 / 56 px before the next section. */
 .cover {
   --cap: 56px;
 }
@@ -109,6 +109,7 @@
 }
 
 .cover:not(:has(.strip)) {
+  padding-bottom: var(--cap);
   margin-bottom: 40px;
 }
 
@@ -131,25 +132,35 @@
   background: linear-gradient(180deg, rgba(20, 48, 31, 0.66) 0%, rgba(20, 48, 31, 0.58) 40%, rgba(20, 48, 31, 0.9) 100%);
 }
 
+/* Heading low on the left with its buttons under it; the lead spans both rows on the right and sits on the same
+   foot line as the last thing on the left. `align-content: end` keeps the rows together at the foot. */
 .coverInner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;
-  gap: 24px 64px;
+  grid-template-areas: 'title lead';
+  gap: 32px 64px;
+  align-content: end;
   align-items: end;
   min-height: 640px;
   padding-top: 168px;
   padding-bottom: 88px;
 }
 
-.coverCopy {
-  display: grid;
-  gap: 32px;
-  justify-items: start;
+.coverInner:has(.coverActions) {
+  grid-template-areas:
+    'title lead'
+    'actions lead';
 }
 
 .coverTitle {
+  grid-area: title;
   font-size: 100px;
   line-height: 0.98;
+}
+
+.coverActions {
+  grid-area: actions;
+  margin-top: 0;
 }
 
 .coverTitle :global(.t-em) {
@@ -161,21 +172,11 @@
   line-height: 1;
 }
 
-.coverSide {
-  display: grid;
-  gap: 16px;
-  justify-items: start;
-}
-
 .coverLead {
+  grid-area: lead;
   font-size: 17px;
   line-height: 28px;
   color: rgba(251, 248, 241, 0.92);
-}
-
-/* Fernway's pill has a fill of its own, so it reads over the brightest part of any picture. */
-.coverEyebrow {
-  background: rgba(20, 48, 31, 0.55);
 }
 
 /* The paper strip that starts the next section, its rounded top laid over the picture. */
@@ -214,20 +215,6 @@
   color: var(--forest);
 }
 
-/* Fernway's one entrance in the header: the pill rises 24px as it fades in. The heading has its own (`headingMount`). */
-@media (prefers-reduced-motion: no-preference) {
-  .coverEyebrow {
-    animation: pill-rise 0.9s var(--ease-out) both;
-  }
-}
-
-@keyframes pill-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-}
-
 @media (max-width: 1199.98px) {
   .hero {
     padding-top: 136px;
@@ -239,11 +226,23 @@
     gap: 48px;
   }
 
+  /* One column, in reading order: heading, lead, buttons. The `:has` rule stays on its own: listed together with
+     `.coverInner`, the build folds both into one `:is()` whose stronger specificity beat the phone sizes below. */
   .coverInner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 24px;
     min-height: 575px;
     padding-top: 136px;
     padding-bottom: 72px;
+  }
+
+  .coverInner:has(.coverActions) {
+    grid-template-areas: none;
+  }
+
+  .coverInner > * {
+    grid-area: auto;
   }
 
   .coverTitle {
@@ -283,10 +282,6 @@
     min-height: 520px;
     padding-top: 112px;
     padding-bottom: 56px;
-  }
-
-  .coverCopy {
-    gap: 24px;
   }
 
   .coverTitle {

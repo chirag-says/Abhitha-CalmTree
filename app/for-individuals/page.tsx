@@ -26,7 +26,6 @@ export default function ForIndividualsPage() {
     <main id="main">
       <PageHero
         layout="cover"
-        eyebrow="Individuals"
         title={'For\n*Individuals*'}
         lead={LEAD}
         image={cover}

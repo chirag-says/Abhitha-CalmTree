@@ -29,17 +29,14 @@ export default function ForOrganisationsPage() {
     <main id="main">
       <PageHero
         layout="cover"
-        eyebrow="For organisations"
         title="Understand your workplace. Build stronger *teams*."
         lead={INTRO}
         image={cover}
         focus="65% 45%"
       >
-        <Magnet>
-          <Button href="#programme" variant="lime" size="lg" arrow className={styles.heroCta}>
-            Explore Workplace Programme
-          </Button>
-        </Magnet>
+        <Button href="#programme" variant="lime" size="lg" arrow className={styles.heroCta}>
+          Explore Workplace Programme
+        </Button>
       </PageHero>
 
       <section className={styles.benefits}>

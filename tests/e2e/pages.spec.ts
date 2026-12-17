@@ -23,6 +23,39 @@ test('on a desktop the three individual prices show in the first screen of the p
   }
 })
 
+test('on a desktop the picture on every page opening ends where the Individuals one does, with its buttons under the heading on the left', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  // Where the page's paper starts over the picture: the strip of points, or the rounded cap drawn as `::after`.
+  const paperTop = () =>
+    page.locator('main h1').evaluate(heading => {
+      const cover = heading.closest('section')!
+      const strip = cover.querySelector(':scope > div > ul')?.parentElement
+      if (strip) return Math.round(strip.getBoundingClientRect().top + scrollY)
+      const cap = parseFloat(getComputedStyle(cover, '::after').height)
+      return Math.round(cover.getBoundingClientRect().bottom + scrollY - cap)
+    })
+  await visit(page, '/for-individuals')
+  const individuals = await paperTop()
+  const openings = [
+    { path: '/for-organizations', button: 'Explore Workplace Programme' },
+    { path: '/partners', button: 'Become a Partner' },
+    { path: '/humansignals' },
+  ]
+  for (const { path, button } of openings) {
+    await visit(page, path)
+    expect(await paperTop(), `${path} paper starts where Individuals' does`).toBe(individuals)
+    if (!button) continue
+    // The first button starts on the heading's left edge and sits below it. Polled: the page opens with motion.
+    await expect
+      .poll(async () => {
+        const heading = await page.locator('main h1').boundingBox()
+        const box = await page.locator('main').getByRole('link', { name: button }).first().boundingBox()
+        return box && heading ? [Math.round(box.x - heading.x), box.y > heading.y] : null
+      }, { message: `${path}: "${button}" under the heading, on the left` })
+      .toEqual([0, true])
+  }
+})
+
 test.describe('organisation price calculator', () => {
   // Published prices: calmtree.in /pricing, "Prices by organisation size" (docs/calmtree/CONTENT.md §3.8).
   const published: [string, string][] = [

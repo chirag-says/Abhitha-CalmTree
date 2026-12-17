@@ -40,12 +40,10 @@ export const metadata: Metadata = {
 export default function PartnersPage() {
   return (
     <main id="main">
-      <PageHero layout="cover" eyebrow="Partner with us" title="Grow with *Calmtree.*" lead={INTRO} image={cover} focus="68% 38%">
-        <Magnet>
-          <Button href={CONTACT_HREF} variant="lime" size="lg" arrow>
-            Become a Partner
-          </Button>
-        </Magnet>
+      <PageHero layout="cover" title="Grow with *Calmtree.*" lead={INTRO} image={cover} focus="68% 38%">
+        <Button href={CONTACT_HREF} variant="lime" size="lg" arrow>
+          Become a Partner
+        </Button>
         <Button href={CONTACT_HREF} variant="outlineOnForest" size="lg">
           Enquire Now
         </Button>

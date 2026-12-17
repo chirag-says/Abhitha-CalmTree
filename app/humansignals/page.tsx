@@ -28,7 +28,6 @@ export default async function HumanSignalsPage({
     <main id="main">
       <PageHero
         layout="cover"
-        eyebrow="Human Signals"
         title="Ideas, Insights and Perspectives on *People,* *Work* and *Life.*"
         lead={LEAD}
         image={cover}

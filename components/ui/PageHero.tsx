@@ -12,8 +12,9 @@ const LONG_TITLE = 28
  * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art, `compact` is
  * `plain` at a smaller size for a page whose content has to show in the first screen (pricing).
  * `cover` is Fernway's page header (fernway.framer.website/experiences): a picture across the full width that holds
- * still as the page scrolls over it, the heading low on the left, the lead in a column on the right, and an optional
- * paper strip of short points along its foot (Fernway's home page).
+ * still as the page scrolls over it, the heading low on the left with any buttons under it, the lead at the foot of a
+ * column on the right, and an optional paper strip of short points along its foot (Fernway's home page). Every cover's
+ * picture is the same height, so the four pages that use it open alike.
  */
 export function PageHero({
   eyebrow,
@@ -26,7 +27,8 @@ export function PageHero({
   strip,
   children,
 }: {
-  eyebrow: string
+  /** The small label over the heading. `cover` has none: its heading and picture name the page (Chirag, 2026-12-17). */
+  eyebrow?: string
   /** `*word*` is set in the display italic. `\n` breaks the line. */
   title: string
   lead?: string
@@ -50,16 +52,9 @@ export function PageHero({
           </HeldMedia>
         )}
         <div className={`container ${styles.coverInner}`}>
-          <div className={styles.coverCopy}>
-            <Eyebrow className={styles.coverEyebrow}>{eyebrow}</Eyebrow>
-            <TextEffect as="h1" text={title} effect="headingMount" className={`t-display ${styles.coverTitle}`} />
-          </div>
-          {(lead || children) && (
-            <div className={styles.coverSide}>
-              {lead && <p className={styles.coverLead}>{lead}</p>}
-              {children && <div className={styles.extra}>{children}</div>}
-            </div>
-          )}
+          <TextEffect as="h1" text={title} effect="headingMount" className={`t-display ${styles.coverTitle}`} />
+          {lead && <p className={styles.coverLead}>{lead}</p>}
+          {children && <div className={`${styles.extra} ${styles.coverActions}`}>{children}</div>}
         </div>
         {strip && (
           <div className={styles.strip}>
@@ -85,7 +80,7 @@ export function PageHero({
     <section className={`${styles.hero} ${styles[layout]}`}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <Eyebrow>{eyebrow}</Eyebrow>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <TextEffect as="h1" text={title} effect="headingMount" className={`t-display ${styles.title}`} />
           {lead && <p className={`t-lead ${styles.lead}`}>{lead}</p>}
           {children && <div className={styles.extra}>{children}</div>}
