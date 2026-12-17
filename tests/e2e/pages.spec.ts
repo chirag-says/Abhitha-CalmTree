@@ -190,11 +190,32 @@ test.describe('sample result', () => {
   })
 })
 
-test.describe('for individuals opening', () => {
+test.describe('page openings', () => {
   // Fernway's page header (REFERENCES: fernway.framer.website/experiences): a band, not a full screen.
   const BENEFITS = ['Gain Clarity on what matters', 'Build Emotional Resilience', 'Make Better Life & Career Choices', 'Grow at Your Own Pace']
+  const COVERS = [
+    { path: '/for-organizations', heading: 'Understand your workplace. Build stronger teams.', actions: ['Explore Workplace Programme'] },
+    { path: '/partners', heading: 'Grow with Calmtree.', actions: ['Become a Partner', 'Enquire Now'] },
+    { path: '/humansignals', heading: 'Ideas, Insights and Perspectives on People, Work and Life.', actions: [] },
+  ]
 
-  test('on a desktop the opening ends before the fold, with all four benefits along its foot', async ({ page }) => {
+  for (const viewport of [
+    { name: 'phone', width: 390, height: 844 },
+    { name: 'desktop', width: 1440, height: 900 },
+  ]) {
+    for (const { path, heading, actions } of COVERS) {
+      test(`on a ${viewport.name}, ${path} opens on a band shorter than the screen with its buttons in view`, async ({ page }) => {
+        await page.setViewportSize(viewport)
+        await visit(page, path)
+        const opening = page.locator('main > section').first()
+        await expect(opening.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+        expect((await opening.boundingBox())!.height).toBeLessThan(viewport.height)
+        for (const action of actions) await expect(opening.getByRole('link', { name: action })).toBeInViewport()
+      })
+    }
+  }
+
+  test('on a desktop the Individuals opening ends before the fold, with all four benefits along its foot', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await visit(page, '/for-individuals')
     const opening = page.locator('main > section').first()

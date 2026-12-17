@@ -4,6 +4,9 @@ import { HeldMedia } from './HeldMedia'
 import { TextEffect } from './TextEffect'
 import styles from './PageHero.module.css'
 
+/** `cover`: a title longer than this many characters is set a size down, so it stays within about three lines. */
+const LONG_TITLE = 28
+
 /**
  * Opening band of an inner page. `layout` changes the composition so pages do not all open the same way:
  * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art.
@@ -38,7 +41,7 @@ export function PageHero({
 }) {
   if (layout === 'cover') {
     return (
-      <section className={`on-forest ${styles.cover}`}>
+      <section className={`on-forest ${styles.cover} ${title.length > LONG_TITLE ? styles.coverLong : ''}`}>
         {image && (
           <HeldMedia className={styles.media}>
             <Image src={image} alt="" fill preload sizes="100vw" className={styles.image} style={{ objectPosition: focus }} />
@@ -50,7 +53,12 @@ export function PageHero({
             <Eyebrow className={styles.coverEyebrow}>{eyebrow}</Eyebrow>
             <TextEffect as="h1" text={title} effect="headingMount" className={`t-display ${styles.coverTitle}`} />
           </div>
-          {lead && <p className={styles.coverLead}>{lead}</p>}
+          {(lead || children) && (
+            <div className={styles.coverSide}>
+              {lead && <p className={styles.coverLead}>{lead}</p>}
+              {children && <div className={styles.extra}>{children}</div>}
+            </div>
+          )}
         </div>
         {strip && (
           <div className={styles.strip}>

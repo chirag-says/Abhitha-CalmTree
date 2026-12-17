@@ -65,6 +65,11 @@
   overflow: clip;
 }
 
+/* Without a strip, the page below starts on plain paper: keep the space the other openings leave under themselves. */
+.cover:not(:has(.strip)) {
+  margin-bottom: 96px;
+}
+
 .media {
   position: absolute;
   inset: 0;
@@ -75,11 +80,13 @@
   object-fit: cover;
 }
 
-/* Fernway's shade, in the site's forest: darker at the top for the nav, lightest across the middle, deepest at the foot. */
+/* Fernway's shade, in the site's forest: darker at the top for the nav, lightest across the middle, deepest at the foot.
+   Denser than Fernway's 0.55 / 0.35 / 0.88: the illustrations are daylight scenes with bright windows, and text over
+   them measured below 4.5:1 at those values (.reference contrast probe, 2026-12-17). */
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 48, 31, 0.55) 0%, rgba(20, 48, 31, 0.35) 40%, rgba(20, 48, 31, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(20, 48, 31, 0.66) 0%, rgba(20, 48, 31, 0.58) 40%, rgba(20, 48, 31, 0.9) 100%);
 }
 
 .coverInner {
@@ -107,10 +114,26 @@
   color: var(--sage);
 }
 
+.coverLong .coverTitle {
+  font-size: 72px;
+  line-height: 1;
+}
+
+.coverSide {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
 .coverLead {
   font-size: 17px;
   line-height: 28px;
-  color: rgba(251, 248, 241, 0.82);
+  color: rgba(251, 248, 241, 0.92);
+}
+
+/* Fernway's pill has a fill of its own, so it reads over the brightest part of any picture. */
+.coverEyebrow {
+  background: rgba(20, 48, 31, 0.55);
 }
 
 /* The paper strip that starts the next section, its rounded top laid over the picture. */
@@ -185,6 +208,14 @@
     font-size: 72px;
   }
 
+  .coverLong .coverTitle {
+    font-size: 56px;
+  }
+
+  .cover:not(:has(.strip)) {
+    margin-bottom: 72px;
+  }
+
   .coverLead {
     max-width: 420px;
   }
@@ -218,6 +249,14 @@
 
   .coverTitle {
     font-size: 50px;
+  }
+
+  .coverLong .coverTitle {
+    font-size: 40px;
+  }
+
+  .cover:not(:has(.strip)) {
+    margin-bottom: 56px;
   }
 
   .strip {

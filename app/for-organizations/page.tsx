@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Dimensions } from '@/components/organisations/Dimensions'
 import { Programme } from '@/components/organisations/Programme'
-import { YearPanel } from '@/components/organisations/YearPanel'
 import { OrgCalculator } from '@/components/pricing/OrgCalculator'
 import { OrgPriceTable } from '@/components/pricing/OrgPriceTable'
 import { Button } from '@/components/ui/Button'
@@ -13,6 +12,7 @@ import { TextEffect } from '@/components/ui/TextEffect'
 import { ORG_BENEFITS, ORG_PRIVACY } from '@/lib/content/organisations'
 import { EASE_OUT_QUINT, tween } from '@/lib/motion'
 import { ORG_SIGNUP_HREF } from '@/lib/site'
+import cover from '@/assets/art/scenes/organisations-cover.webp'
 import styles from './page.module.css'
 
 // Copy: calmtree.in /for-organizations (CONTENT.md §3.3).
@@ -28,13 +28,15 @@ export default function ForOrganisationsPage() {
   return (
     <main id="main">
       <PageHero
+        layout="cover"
         eyebrow="For organisations"
         title="Understand your workplace. Build stronger *teams*."
         lead={INTRO}
-        art={<YearPanel />}
+        image={cover}
+        focus="65% 45%"
       >
         <Magnet>
-          <Button href="#programme" size="lg" arrow className={styles.heroCta}>
+          <Button href="#programme" variant="lime" size="lg" arrow className={styles.heroCta}>
             Explore Workplace Programme
           </Button>
         </Magnet>

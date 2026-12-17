@@ -30,7 +30,7 @@ export default function ForIndividualsPage() {
         title={'For\n*Individuals*'}
         lead={LEAD}
         image={cover}
-        focus="62% 45%"
+        focus="62% 40%"
         strip={BENEFITS}
       />
 

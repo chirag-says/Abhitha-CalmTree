@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { GrowScene } from '@/components/partners/GrowScene'
 import { Button } from '@/components/ui/Button'
 import { Magnet } from '@/components/ui/Magnet'
 import { PageHero } from '@/components/ui/PageHero'
@@ -10,6 +9,7 @@ import { TextEffect } from '@/components/ui/TextEffect'
 import { bouncy, EASE_OUT_QUINT, tween } from '@/lib/motion'
 import meadow from '@/assets/art/hero/meadow.webp'
 import tree from '@/assets/art/hero/tree.webp'
+import cover from '@/assets/art/scenes/partners-cover.webp'
 import styles from './page.module.css'
 
 // Copy: calmtree.in /partners (CONTENT.md §3.4). The live page publishes no terms, commission or process.
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
 export default function PartnersPage() {
   return (
     <main id="main">
-      <PageHero eyebrow="Partner with us" title="Grow with *Calmtree.*" lead={INTRO} layout="center" art={<GrowScene />}>
+      <PageHero layout="cover" eyebrow="Partner with us" title="Grow with *Calmtree.*" lead={INTRO} image={cover} focus="68% 38%">
         <Magnet>
-          <Button href={CONTACT_HREF} size="lg" arrow>
+          <Button href={CONTACT_HREF} variant="lime" size="lg" arrow>
             Become a Partner
           </Button>
         </Magnet>
-        <Button href={CONTACT_HREF} variant="outline" size="lg">
+        <Button href={CONTACT_HREF} variant="outlineOnForest" size="lg">
           Enquire Now
         </Button>
       </PageHero>

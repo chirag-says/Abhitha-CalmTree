@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { SignalsBrowser } from '@/components/signals/SignalsBrowser'
 import { Button } from '@/components/ui/Button'
-import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Magnet } from '@/components/ui/Magnet'
+import { PageHero } from '@/components/ui/PageHero'
 import { Section, SectionHead } from '@/components/ui/Section'
-import { TextEffect } from '@/components/ui/TextEffect'
 import { getSignals, SIGNAL_TOPICS, SIGNALS_ALL_HREF } from '@/lib/content/signals'
+import cover from '@/assets/art/scenes/signals-cover.webp'
 import styles from './humansignals.module.css'
 
 // Copy: calmtree.in /humansignals (CONTENT.md §3.5). Articles come from the feed in lib/content/signals.
@@ -26,18 +26,14 @@ export default async function HumanSignalsPage({
 
   return (
     <main id="main">
-      <section className={styles.masthead}>
-        <div className={`container ${styles.mastheadGrid}`}>
-          <Eyebrow>Human Signals</Eyebrow>
-          <TextEffect
-            as="h1"
-            text="Ideas, Insights and Perspectives on *People,* *Work* and *Life.*"
-            effect="headingMount"
-            className={`t-display ${styles.title}`}
-          />
-          <p className={`t-lead ${styles.lead}`}>{LEAD}</p>
-        </div>
-      </section>
+      <PageHero
+        layout="cover"
+        eyebrow="Human Signals"
+        title="Ideas, Insights and Perspectives on *People,* *Work* and *Life.*"
+        lead={LEAD}
+        image={cover}
+        focus="72% 42%"
+      />
 
       {signals.length > 0 ? (
         <SignalsBrowser signals={signals} initialTopic={initialTopic} />
