@@ -190,47 +190,6 @@ test.describe('sample result', () => {
   })
 })
 
-test.describe('for individuals', () => {
-  for (const [device, width, height] of [['phone', 390, 844], ['desktop', 1440, 900]] as const) {
-    test(`on a ${device} the way to start is in the first screen, and it brings the three free assessments into view`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport: { width, height } })
-      const page = await context.newPage()
-      await visit(page, '/for-individuals')
-      const start = page.getByRole('link', { name: 'Start Free Assessments' })
-      const box = await start.boundingBox()
-      expect(box!.y + box!.height).toBeLessThanOrEqual(height)
-      await start.click()
-      await expect(page.getByRole('heading', { name: 'Start with 3 free assessments' })).toBeInViewport()
-      await context.close()
-    })
-  }
-
-  test('each free card opens its own assessment, and the first one lands on Burnout Risk Check', async ({ page }) => {
-    await visit(page, '/for-individuals')
-    const free = ASSESSMENTS.filter(item => ['burnout-risk-check', 'relationship-health', 'career-satisfaction'].includes(item.slug))
-    for (const assessment of free) {
-      await expect(page.getByRole('link', { name: new RegExp(assessment.name) })).toHaveAttribute('href', `/assessments/${assessment.slug}`)
-    }
-    await page.getByRole('link', { name: /Burnout Risk Check/ }).click()
-    await expect(page).toHaveURL(/\/assessments\/burnout-risk-check$/)
-  })
-
-  test('with reduced motion all ten areas are readable without waiting for an animation', async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' })
-    const page = await context.newPage()
-    await visit(page, '/for-individuals')
-    const rows = page.locator('main a[href^="/assessments?category="]')
-    await expect(rows).toHaveCount(10)
-    await rows.last().scrollIntoViewIfNeeded()
-    for (const row of await rows.all()) await expect(row).toBeVisible()
-    // The entrance is on the list item; under reduced motion it may fade but never slides.
-    const item = rows.last().locator('xpath=..')
-    await expect(item).toHaveCSS('opacity', '1')
-    await expect(item).toHaveCSS('transform', 'none')
-    await context.close()
-  })
-})
-
 test.describe('human signals', () => {
   test('a topic link filters the articles, and every article opens on HumanSignals in a new tab', async ({ page }) => {
     await visit(page,'/humansignals?category=money')

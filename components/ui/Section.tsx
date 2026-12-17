@@ -31,16 +31,12 @@ export function Section({
   )
 }
 
-/**
- * Eyebrow pill, heading (words un-blur as it scrolls in; `*word*` is set italic) and an optional lead.
- * `split` sets the lead and any action in a column to the right of the heading, foot-aligned (Fernway's section head).
- */
+/** Eyebrow pill, heading (words un-blur as it scrolls in; `*word*` is set italic) and an optional lead. */
 export function SectionHead({
   eyebrow,
   title,
   lead,
   align = 'left',
-  split = false,
   as = 'h2',
   className,
   children,
@@ -49,37 +45,17 @@ export function SectionHead({
   title: string
   lead?: string
   align?: 'left' | 'center'
-  split?: boolean
   as?: 'h1' | 'h2'
   className?: string
   /** Extra content under the lead, such as a link or buttons. */
   children?: React.ReactNode
 }) {
-  const heading = (
-    <>
+  return (
+    <header className={[styles.head, styles[align], className].filter(Boolean).join(' ')}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <TextEffect as={as} text={title} effect="headingBlur" className={as === 'h1' ? 't-display' : 't-h2'} />
-    </>
-  )
-  const aside = (
-    <>
       {lead && <p className={`t-lead ${styles.lead}`}>{lead}</p>}
       {children}
-    </>
-  )
-  return (
-    <header className={[styles.head, styles[align], split && styles.split, className].filter(Boolean).join(' ')}>
-      {split ? (
-        <>
-          <div className={styles.headMain}>{heading}</div>
-          <div className={styles.aside}>{aside}</div>
-        </>
-      ) : (
-        <>
-          {heading}
-          {aside}
-        </>
-      )}
     </header>
   )
 }

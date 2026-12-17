@@ -6,13 +6,14 @@ import { MotionConfig, motion } from 'motion/react'
 import type { CSSProperties } from 'react'
 import { AREA_BY_KEY } from '@/lib/content/areas'
 import { PRICE, type Assessment } from '@/lib/content/assessments'
-import { rise } from '@/lib/motion'
+import { bouncy } from '@/lib/motion'
 import styles from './AssessmentRow.module.css'
 
 const MotionLink = motion.create(Link)
 
-// Fernway's experience rows: the shared `rise` entrance, once, as the row scrolls into view. The hover is in the CSS.
-const ENTER = rise()
+// Fernway's experience rows (fernway.framer.website/experiences, read from its bundle): each row rises 32px into
+// place on a 0.9s spring with no bounce, once, as it scrolls into view. The hover is in the CSS.
+const ENTER = bouncy(0, 0.9)
 
 /**
  * One assessment as a list row: its own picture in an oval, the name ruled across to its price, the question,
@@ -30,10 +31,10 @@ export function AssessmentRow({ assessment }: { assessment: Assessment }) {
         prefetch={false}
         className={styles.row}
         style={{ '--tint': `var(--${AREA_BY_KEY[area].tint})` } as CSSProperties}
-        initial={ENTER.from}
+        initial={{ opacity: 0, y: 32 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={ENTER.transition}
+        transition={ENTER}
       >
         <span className={styles.picture}>
           <Image src={`/art/assessments/${slug}.webp`} alt="" width={480} height={320} sizes="(max-width: 809px) 104px, 176px" />
