@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { AssessmentRow, assessmentListClass } from '@/components/assessments/AssessmentRow'
+import { AssessmentRow } from '@/components/assessments/AssessmentRow'
+import rowStyles from '@/components/assessments/AssessmentRow.module.css'
 import { AreaEmblem } from '@/components/ui/AreaEmblem'
 import { Button } from '@/components/ui/Button'
 import { Illustration, sceneFor } from '@/components/ui/Illustration'
@@ -206,7 +207,7 @@ export default async function AssessmentPage({ params }: Props) {
               All {siblings.length} in {area.name}
             </Link>
           </div>
-          <ul className={assessmentListClass}>
+          <ul className={rowStyles.list}>
             {related.map(item => (
               <li key={item.slug}>
                 <AssessmentRow assessment={item} />
