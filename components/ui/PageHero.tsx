@@ -1,10 +1,15 @@
+import Image, { type StaticImageData } from 'next/image'
 import { Eyebrow } from './Eyebrow'
+import { HeldMedia } from './HeldMedia'
 import { TextEffect } from './TextEffect'
 import styles from './PageHero.module.css'
 
 /**
  * Opening band of an inner page. `layout` changes the composition so pages do not all open the same way:
  * `split` puts the art beside the copy, `center` stacks it under centred copy, `plain` has no art.
+ * `cover` is Fernway's page header (fernway.framer.website/experiences): a picture across the full width that holds
+ * still as the page scrolls over it, the heading low on the left, the lead in a column on the right, and an optional
+ * paper strip of short points along its foot (Fernway's home page).
  */
 export function PageHero({
   eyebrow,
@@ -12,17 +17,61 @@ export function PageHero({
   lead,
   layout = 'split',
   art,
+  image,
+  focus,
+  strip,
   children,
 }: {
   eyebrow: string
   /** `*word*` is set in the display italic. `\n` breaks the line. */
   title: string
   lead?: string
-  layout?: 'split' | 'center' | 'plain'
+  layout?: 'split' | 'center' | 'plain' | 'cover'
   art?: React.ReactNode
+  /** `cover`: the picture, and its `object-position` (the part kept when the band crops it). */
+  image?: StaticImageData
+  focus?: string
+  /** `cover`: short points along the foot. */
+  strip?: readonly string[]
   /** Buttons, chips or figures under the lead. */
   children?: React.ReactNode
 }) {
+  if (layout === 'cover') {
+    return (
+      <section className={`on-forest ${styles.cover}`}>
+        {image && (
+          <HeldMedia className={styles.media}>
+            <Image src={image} alt="" fill preload sizes="100vw" className={styles.image} style={{ objectPosition: focus }} />
+            <span className={styles.shade} />
+          </HeldMedia>
+        )}
+        <div className={`container ${styles.coverInner}`}>
+          <div className={styles.coverCopy}>
+            <Eyebrow className={styles.coverEyebrow}>{eyebrow}</Eyebrow>
+            <TextEffect as="h1" text={title} effect="headingMount" className={`t-display ${styles.coverTitle}`} />
+          </div>
+          {lead && <p className={styles.coverLead}>{lead}</p>}
+        </div>
+        {strip && (
+          <div className={styles.strip}>
+            <ul className={`container ${styles.points}`}>
+              {strip.map(point => (
+                <li key={point} className={styles.point}>
+                  <span className={styles.pointIcon} aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                      <path d="M4.6 9.4l2.9 2.9 5.9-6.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+
   return (
     <section className={`${styles.hero} ${styles[layout]}`}>
       <div className={`container ${styles.inner}`}>

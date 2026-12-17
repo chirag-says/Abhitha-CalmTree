@@ -56,6 +56,113 @@
   max-width: 900px;
 }
 
+/* ---- `cover`: Fernway's page header, measured at 1440 / 810 / 390 px wide: 640 / 575 / 520 px tall, the copy
+   88 / 72 / 56 px off its foot, heading 100 / 72 / 50 px, lead 17/28 px in a 420 px column, the shade below. ---- */
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Fernway's shade, in the site's forest: darker at the top for the nav, lightest across the middle, deepest at the foot. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 48, 31, 0.55) 0%, rgba(20, 48, 31, 0.35) 40%, rgba(20, 48, 31, 0.88) 100%);
+}
+
+.coverInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 24px 64px;
+  align-items: end;
+  min-height: 640px;
+  padding-top: 168px;
+  padding-bottom: 88px;
+}
+
+.coverCopy {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.coverTitle {
+  font-size: 100px;
+  line-height: 0.98;
+}
+
+.coverTitle :global(.t-em) {
+  color: var(--sage);
+}
+
+.coverLead {
+  font-size: 17px;
+  line-height: 28px;
+  color: rgba(251, 248, 241, 0.82);
+}
+
+/* The paper strip that starts the next section, its rounded top laid over the picture. */
+.strip {
+  padding-block: 34px;
+  border-radius: 56px 56px 0 0;
+  background: var(--paper);
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest);
+}
+
+/* Fernway's one entrance in the header: the pill rises 24px as it fades in. The heading has its own (`headingMount`). */
+@media (prefers-reduced-motion: no-preference) {
+  .coverEyebrow {
+    animation: pill-rise 0.9s var(--ease-out) both;
+  }
+}
+
+@keyframes pill-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @media (max-width: 1199.98px) {
   .hero {
     padding-top: 136px;
@@ -65,6 +172,26 @@
   .split .inner {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .coverInner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 575px;
+    padding-top: 136px;
+    padding-bottom: 72px;
+  }
+
+  .coverTitle {
+    font-size: 72px;
+  }
+
+  .coverLead {
+    max-width: 420px;
+  }
+
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
   }
 }
 
@@ -76,5 +203,39 @@
 
   .copy {
     gap: 18px;
+  }
+
+  .coverInner {
+    gap: 20px;
+    min-height: 520px;
+    padding-top: 112px;
+    padding-bottom: 56px;
+  }
+
+  .coverCopy {
+    gap: 24px;
+  }
+
+  .coverTitle {
+    font-size: 50px;
+  }
+
+  .strip {
+    padding-block: 24px 28px;
+    border-radius: 32px 32px 0 0;
+  }
+
+  .points {
+    gap: 16px 12px;
+  }
+
+  .point {
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .pointIcon {
+    width: 36px;
+    height: 36px;
   }
 }

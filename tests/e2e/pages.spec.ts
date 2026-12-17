@@ -190,6 +190,30 @@ test.describe('sample result', () => {
   })
 })
 
+test.describe('for individuals opening', () => {
+  // Fernway's page header (REFERENCES: fernway.framer.website/experiences): a band, not a full screen.
+  const BENEFITS = ['Gain Clarity on what matters', 'Build Emotional Resilience', 'Make Better Life & Career Choices', 'Grow at Your Own Pace']
+
+  test('on a desktop the opening ends before the fold, with all four benefits along its foot', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await visit(page, '/for-individuals')
+    const opening = page.locator('main > section').first()
+    await expect(opening.getByRole('heading', { level: 1, name: 'For Individuals' })).toBeVisible()
+    const box = await opening.boundingBox()
+    expect(box!.height).toBeLessThan(800)
+    for (const benefit of BENEFITS) await expect(opening.getByRole('listitem').filter({ hasText: benefit })).toBeInViewport()
+  })
+
+  test('with reduced motion the opening picture scrolls away with the page instead of holding still', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } })
+    const page = await context.newPage()
+    await visit(page, '/for-individuals')
+    await page.evaluate(() => window.scrollTo(0, 400))
+    await expect.poll(() => page.locator('[data-held]').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(-400)
+    await context.close()
+  })
+})
+
 test.describe('human signals', () => {
   test('a topic link filters the articles, and every article opens on HumanSignals in a new tab', async ({ page }) => {
     await visit(page,'/humansignals?category=money')
