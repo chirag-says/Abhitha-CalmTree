@@ -1,0 +1,112 @@
+/* Fernway's path card: the photo scales 1 to 1.1 on hover on its spring, `--spring-lean` in globals.css. */
+.card {
+  --lean: var(--spring-lean);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 3 / 3.8;
+  overflow: hidden;
+  border-radius: var(--r-tile);
+  background: var(--forest);
+  color: var(--on-forest);
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+  transition: scale var(--lean);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Dense enough up to the label row on the shortest card (measured: 4.5:1 or better at 390, 810 and 1440 px). */
+  background: linear-gradient(0deg, rgba(12, 26, 17, 0.92) 0%, rgba(12, 26, 17, 0.74) 50%, rgba(12, 26, 17, 0) 80%);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding-top: 14px;
+  border-top: 1px solid var(--forest-line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-forest);
+}
+
+.body {
+  display: grid;
+  gap: 10px;
+  padding: 0 24px 24px;
+}
+
+/* Two lines held for every title, set at their foot: the label rules of cards in one row stay level. */
+.title {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2lh;
+  font-family: var(--display);
+  font-size: clamp(25px, 2.2vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'SOFT' 60;
+}
+
+.text {
+  max-width: 32ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--on-forest-soft);
+}
+
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.fact {
+  padding: 5px 12px;
+  border: 1px solid var(--forest-line);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--on-forest);
+}
+
+.fact:first-child {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--forest);
+}
+
+/* The arrow disc says "this opens"; it turns to face forward on hover. */
+.go {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  transition: rotate var(--lean);
+}
+
+@media (hover: hover) {
+  .card:is(:hover, :focus-visible) .image {
+    scale: 1.1;
+  }
+
+  .card:is(:hover, :focus-visible) .go {
+    rotate: 45deg;
+  }
+}

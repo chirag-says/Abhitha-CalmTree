@@ -919,3 +919,7 @@ export const ASSESSMENTS: readonly Assessment[] = [
     free: false,
   },
 ] as const
+
+/** How many assessments each area holds. */
+export const COUNT_BY_AREA = new Map<AreaKey, number>()
+for (const assessment of ASSESSMENTS) COUNT_BY_AREA.set(assessment.area, (COUNT_BY_AREA.get(assessment.area) ?? 0) + 1)

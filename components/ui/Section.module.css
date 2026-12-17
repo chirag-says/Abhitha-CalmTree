@@ -33,6 +33,31 @@
   max-width: 58ch;
 }
 
+.split {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 24px 64px;
+  max-width: none;
+}
+
+.headMain,
+.aside {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.split .lead {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1199.98px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 809.98px) {
   .head {
     gap: 16px;

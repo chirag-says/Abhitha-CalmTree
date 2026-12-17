@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, type Transition } from 'motion/react'
+import { MotionConfig, motion, type Transition } from 'motion/react'
 
 type Start = { opacity?: number; x?: number; y?: number; scale?: number }
 
@@ -8,6 +8,7 @@ type Start = { opacity?: number; x?: number; y?: number; scale?: number }
  * Plays an entrance once, matching the original's two triggers:
  * - `on="view"`: when `amount` of the element is visible (the original's threshold; 0 = any pixel).
  * - `on="load"`: at mount, regardless of position (the original's "appear" effects).
+ * A visitor who asks for reduced motion gets the fade without the movement.
  */
 export function Reveal({
   as = 'div',
@@ -36,15 +37,17 @@ export function Reveal({
       ? { animate: to }
       : { whileInView: to, viewport: { once: true, amount: amount === 0 ? ('some' as const) : amount } }
   return (
-    <Tag
-      className={className}
-      style={style}
-      initial={{ opacity: on === 'load' ? 0.001 : 0, x: 0, y: 0, scale: 1, ...from }}
-      transition={transition}
-      {...trigger}
-      {...rest}
-    >
-      {children}
-    </Tag>
+    <MotionConfig reducedMotion="user">
+      <Tag
+        className={className}
+        style={style}
+        initial={{ opacity: on === 'load' ? 0.001 : 0, x: 0, y: 0, scale: 1, ...from }}
+        transition={transition}
+        {...trigger}
+        {...rest}
+      >
+        {children}
+      </Tag>
+    </MotionConfig>
   )
 }

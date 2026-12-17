@@ -1,0 +1,120 @@
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 64px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.index > li {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto auto minmax(24px, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding-block: 10px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--forest) 18%, transparent);
+}
+
+.name {
+  font-family: var(--display);
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+  font-variation-settings: 'SOFT' 60;
+  transition: translate var(--spring-row);
+}
+
+/* The rule draws across from the left on hover, as on the assessment rows. */
+.rule {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--forest) 18%, transparent);
+}
+
+.rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--forest);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale var(--spring-row);
+}
+
+.count {
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ink-line);
+  border-radius: 50%;
+  color: var(--forest);
+  transition: background-color var(--spring-row), border-color var(--spring-row), color var(--spring-row);
+}
+
+@media (hover: hover) {
+  .row:is(:hover, :focus-visible) .name {
+    translate: 6px 0;
+  }
+
+  .row:is(:hover, :focus-visible) .rule::after {
+    scale: 1 1;
+  }
+
+  .row:is(:hover, :focus-visible) .arrow {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--paper);
+  }
+}
+
+/* Narrower: no room for the rule or the word, so the name takes the free width and stays on one line; the section
+   lead says what the numbers count. */
+@media (max-width: 1199.98px) {
+  .index {
+    gap: 0 40px;
+  }
+
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+
+  .rule,
+  .countWord {
+    display: none;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    min-height: 60px;
+  }
+
+  .name {
+    font-size: 20px;
+  }
+}
